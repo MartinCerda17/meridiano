@@ -1,0 +1,25 @@
+# Meridiano: guía para agentes
+
+Atlas 3D en español: países, recursos, comercio, imperios y dinosaurios sobre el mapa. Lee primero el [estándar de desarrollo](https://github.com/MartinCerda17/MartinCerda17.github.io/blob/main/ESTANDAR.md). Si las salas están juntas en tu computadora, es `../MuseoDeMundos/ESTANDAR.md`.
+
+## Reglas que no cambian
+
+- Trabaja en esta carpeta. No hagas copias, versiones paralelas ni respaldos.
+- No hagas commit, no publiques y no gastes créditos sin permiso de quien mantiene el museo, cada vez.
+- Edita `src`, nunca `docs/index.html`. Después: `npm run build`, `npm test` y mirar capturas en computadora y celular.
+- Ocupa poco y gasta poco: genera con código antes que agregar archivos, carga lo pesado cuando se pida y no dibujes si nada cambia.
+- Cada dato lleva una fuente que se pueda abrir. Lo imaginado se aclara en pantalla.
+- Textos en español de México, de tú y con frases cortas.
+
+## Lo propio de esta sala
+
+- `npm test` corre quince pruebas en minuto y medio. Para algunas: `npm test -- imperios sonido`.
+- El globo es un motor propio en WebGL 2, en `src/motor.js`. three.js solo se carga al abrir un objeto en 3D.
+- `src/epocas.js` es la interfaz de Historia y `src/caidas.js` cuenta cómo terminó cada imperio, con sus fuentes. `src/arcos.js` dibuja rutas y destinos: sus círculos respiran despacio, sin destellos.
+- `src/comun` (música, voz y botón «atrás») es una copia de Botánica. Se cambia allá y se reparte con `npm run motor`.
+- Una sección cambia su dirección con `write`, de `src/main.js`, nunca con `history` directamente. Lo que se abre encima se cuenta en `depth` y se cierra en `escape`; de ahí sale lo que hace «atrás».
+- Lo que hay en `docs` se genera, incluidos los datos de comercio. `datos` y `scripts` son el origen.
+- Topes: 2.6 MB la primera visita, 600 MB el sitio y nada de dibujo en reposo.
+- Comercio necesita servidor: `npm run abrir`. Lo demás abre con doble clic.
+- Con `#pruebas` en la dirección aparece `window.qa`, que usan las pruebas.
+- Los criterios de los datos están en [CONTRIBUTING.md](CONTRIBUTING.md) y las fuentes en [FUENTES.md](FUENTES.md).

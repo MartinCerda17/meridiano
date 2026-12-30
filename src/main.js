@@ -1,9 +1,11 @@
 import { epocas } from './epocas.js'
+import { sound } from './sonido.js'
 import { commerce, resourceTrade } from './comercio.js'
 import { dinosaurs } from './dinos.js'
 import { studyRound } from './estudiar.js'
 import { globe } from './globo.js'
 import { showModel, stop, thumbnails } from './objetos.js'
+import { regreso } from './comun/regreso.js'
 import { pieces } from './piezas.js'
 import {
   C,
@@ -81,6 +83,8 @@ import {
   Focus,
   ChartSpline,
   Activity,
+  Volume2,
+  VolumeX,
 } from 'lucide'
 const $ = (id) => document.getElementById(id),
   q = (s) => document.querySelector(s),
@@ -212,6 +216,14 @@ function stars() {
 }
 const logo =
   '<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.55" width="40" height="40"><g transform="rotate(24 23 23)"><circle cx="23" cy="23" r="18.4"/><ellipse cx="23" cy="23" rx="8.6" ry="18.4"/><path d="M5 23h36M8 12q15 7 30 0M8 34q15-7 30 0M23 4.5v37" stroke-width="1.15"/></g><path d="M6 24C-5 39 15 34 30 26S50 9 37 12" stroke-width="2"/><circle cx="36.5" cy="22" r="2.15" fill="currentColor"/></svg>'
+const music = sound(
+  () => {
+    const now = document.querySelector('nav .active')?.dataset.do
+    top()
+    nav(now || 'explore')
+  },
+  () => toast('No se pudo abrir la grabación'),
+)
 function top() {
   $('top').innerHTML =
     b('home', logo + '<span>Meridiano</span>', 'brand', 'Meridiano · Inicio') +
@@ -237,6 +249,7 @@ function top() {
       'search',
       'Buscar país o recurso',
     ) +
+    icon('sound', music.on ? Volume2 : VolumeX, music.on ? 'Quitar la música' : 'Poner música', 'savedBtn soundBtn', 20) +
     icon('saved', Bookmark, 'Guardados', 'savedBtn' + (state.saved.length ? ' marked' : ''), 20) +
     '</div>'
 }
@@ -502,6 +515,7 @@ function select(code, zoom = false) {
   if (!C[code]) return
   trading?.leave()
   close()
+  music.toca(1)
   state.c = C[code]
   state.tab = 'Resumen'
   country()
@@ -592,7 +606,44 @@ function close() {
   nav(section())
 }
 const section = () => (past?.active ? 'history' : trading?.active ? 'commerce' : dinos?.active ? 'dinos' : 'explore')
+// Cierra lo que esté más arriba: primero las ventanas, después la sección y al final la ficha del país.
+function escape() {
+  if (!pop.hidden) pop.hidden = true
+  else if (historyStack.length) historyStack.pop()()
+  else if (modal) close()
+  else if (past.active) act('explore')
+  else if (dinos.active) dinos.escape() || act('explore')
+  else if (trading.active) act('explore')
+  else if (state.c) act('closeCountry')
+}
+// El botón «atrás» del navegador hace lo mismo, una capa a la vez, y solo sale del atlas cuando no queda nada abierto.
+const depth = () =>
+  (modal ? 1 + historyStack.length : 0) +
+  (section() === 'explore' ? 0 : 1) +
+  (dinos?.active && dinos.deep ? 1 : 0) +
+  (state.c ? 1 : 0)
+const track = regreso({
+  capas: depth,
+  donde: () => address,
+  cierra: (n) => {
+    for (let i = 0; i < 20 && depth() > n; i++) escape()
+  },
+  ve: (to) => {
+    address = to
+    if (!restore() && (trading.active || dinos.active || past.active)) act('explore')
+  },
+})
+// Cada sección escribe aquí su dirección. Se guarda aparte porque, al cerrar algo, el historial retrocede y trae la suya.
+let address = location.hash.slice(1)
+function write(hash) {
+  address = hash.slice(1)
+  try {
+    history.replaceState(history.state, '', hash || location.pathname + location.search)
+  } catch {}
+}
+for (const type of ['click', 'pointerup', 'keyup', 'change']) window.addEventListener(type, track)
 function nav(name) {
+  track()
   for (let el of qa('nav button')) el.classList.toggle('active', el.dataset.do === name)
 }
 function dialog(name, title, content, cls = '', sub = '') {
@@ -1679,6 +1730,12 @@ function act(cmd, arg, el) {
       state.query = ''
       search()
       break
+    case 'sound':
+      music.alterna()
+      break
+    case 'voz':
+      music.alterna_voz(arg)
+      break
     case 'list':
     case 'saved':
       close()
@@ -1788,13 +1845,7 @@ document.addEventListener('keydown', (e) => {
     return
   }
   if (e.key === 'Escape') {
-    if (!pop.hidden) pop.hidden = true
-    else if (historyStack.length) historyStack.pop()()
-    else if (modal) close()
-    else if (past.active) act('explore')
-    else if (dinos.active) dinos.escape() || act('explore')
-    else if (trading.active) act('explore')
-    else if (state.c) act('closeCountry')
+    escape()
     return
   }
   if (
@@ -1854,14 +1905,15 @@ trading = commerce({
   matches,
   dialog,
   close,
+  write,
   nav,
   tools,
   state,
   layer,
   toast,
 })
-dinos = dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, nav, tools, state, layer, toast })
-past = epocas({G, $, I, b, icon, esc, ext, normalize, dialog, close, nav, tools, state, layer, toast})
+dinos = dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav, tools, state, layer, toast })
+past = epocas({G, $, I, b, icon, esc, ext, normalize, dialog, close, write, nav, tools, state, layer, toast, S: music})
 // Cada modo limpia la dirección al salir, así que se conserva la que pidió el usuario.
 function restore() {
   const hash = location.hash
@@ -1870,20 +1922,24 @@ function restore() {
     past.restore(hash)
     return true
   }
-  if(past.active){past.leave();country();history.replaceState(null,'',hash)}
+  if (past.active) {
+    past.leave()
+    country()
+    write(hash)
+  }
   const old = hash.startsWith('#comercio/') ? dinos : /^#dinos(\/|$)/.test(hash) ? trading : null
   if (old?.active) {
     old.leave()
-    history.replaceState(null, '', hash)
+    write(hash)
   }
   return dinos.restore() || trading.restore()
 }
 restore()
-window.addEventListener('hashchange', () => {
-  if (!restore() && (trading.active || dinos.active || past.active)) act('explore')
-})
+track()
+setTimeout(music.saluda, 900, 'saludo', 'meridiano')
 if (location.hash === '#pruebas')
   window.qa = {
+    music,
     G,
     C,
     R,

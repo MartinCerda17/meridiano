@@ -103,6 +103,7 @@ export function commerce({
   matches,
   dialog,
   close,
+  write,
   nav,
   tools,
   state,
@@ -244,9 +245,7 @@ export function commerce({
     )
   }
   function sync() {
-    try {
-      history.replaceState(null, '', active ? href() : location.pathname + location.search)
-    } catch {}
+    write(active ? href() : '')
   }
   async function enter(code, hs, dir = 'exp', route = '', at = '') {
     const ticket = ++seq

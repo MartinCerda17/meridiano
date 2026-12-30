@@ -92,7 +92,7 @@ for (const n of fs.readdirSync('fuentes/dinos'))
 
 const css = await build({
   stdin: {
-    contents: ['style', 'comercio', 'tiempo', 'dinos', 'epocas'].map((n) => read('src/' + n + '.css')).join('\n'),
+    contents: ['style', 'comercio', 'tiempo', 'dinos', 'epocas', 'comun/sonido'].map((n) => read('src/' + n + '.css')).join('\n'),
     loader: 'css',
   },
   minify: true,

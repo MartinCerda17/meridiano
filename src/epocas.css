@@ -1254,3 +1254,24 @@ button.hxNextUp:hover {
   object-fit: contain;
   opacity: 0.85;
 }
+.hxTale {
+  font-size: 15px !important;
+  line-height: 1.62 !important;
+  color: #e4ecf5 !important;
+  margin: 10px 0 16px !important;
+}
+.hxAction.voz[aria-pressed='true'] {
+  color: #14261d;
+  background: var(--epoch);
+}
+.hxAction.voz[aria-pressed='true'] svg {
+  color: inherit;
+}
+.soundBtn {
+  width: 32px;
+}
+@media (max-width: 380px) {
+  .hxTabs button svg {
+    display: none;
+  }
+}

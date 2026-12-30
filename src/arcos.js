@@ -184,9 +184,9 @@ export function arcs(G, places, onRoute) {
       A[i * 4] = prior + (width - prior) * k + (high ? 1.8 : 0)
       A[i * 4 + 1] = (hot && !high ? 0.17 : high || !index ? 1 : index < 7 ? 0.86 : 0.53) * (prior ? 1 : Math.max(0.04, k))
       A[i * 4 + 2] = seed
-      A[i * 4 + 3] = 1 / (4100 - 1330 * ratio)
+      A[i * 4 + 3] = 1 / (5400 - 1200 * ratio)
       B[i * 4] = prior ? 1.02 : k * 1.02
-      B[i * 4 + 1] = paused ? 1 : solo ? 2 + Math.round(4 * ratio) : 1 + Math.round(ratio * 2)
+      B[i * 4 + 1] = paused ? 1 : solo ? 2 + Math.round(2 * ratio) : 1 + Math.round(ratio * 2)
       B[i * 4 + 2] = high ? 1 : 0
       B[i * 4 + 3] = high ? 0.95 : index < 6 ? 0.55 : 0.2
     })
@@ -217,8 +217,13 @@ export function arcs(G, places, onRoute) {
     },
     center,
     clear,
-    // Para las pruebas: un punto visible del flujo y el avance de la animación.
-    look: () => ({ time, spot: paths[0] && spot(paths[0], STEPS / 2).slice(0, 2), n: paths.length }),
+    // Para las pruebas: un punto visible del flujo, su destino y el avance de la animación.
+    look: () => ({
+      time,
+      spot: paths[0] && spot(paths[0], STEPS / 2).slice(0, 2),
+      port: paths[0] && [STEPS, STEPS - 7].flatMap((n) => spot(paths[0], n).slice(0, 2)),
+      n: paths.length,
+    }),
     get paused() {
       return paused
     },

@@ -222,7 +222,7 @@ const moments = [
   [1920, 'Tras la Gran Guerra'],
 ]
 
-export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, lens, year, date, open }) {
+export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, lens, year, date, open, write }) {
   const panel = $('panel'),
     bar = $('viaje'),
     stories = atlas.filter((a) => course[a.id]),
@@ -286,11 +286,7 @@ export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, 
     G.paint()
     return now
   }
-  function link() {
-    try {
-      history.replaceState(null, '', '#historia/mundo/' + y)
-    } catch {}
-  }
+  const link = () => write('#historia/mundo/' + y)
   function list() {
     const next = events.find((x) => x.e.year > y),
       count = live.length

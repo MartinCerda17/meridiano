@@ -14,6 +14,7 @@ const types = {
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
   '.bin': 'application/octet-stream',
+  '.m4a': 'audio/mp4',
 }
 // Sirve docs/ igual que Pages y solo a esta computadora. Con puerto 0 el sistema elige uno libre.
 export async function serve(port = 0) {
@@ -23,8 +24,17 @@ export async function serve(port = 0) {
         file = path === '/' ? '/index.html' : path,
         type = types[extname(file)]
       if (!type || file.includes('..')) throw 0
-      const data = await readFile(join(root, file))
-      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': file === '/index.html' ? 'no-cache' : 'max-age=600' })
+      const data = await readFile(join(root, file)),
+        headers = { 'Content-Type': type, 'Cache-Control': file === '/index.html' ? 'no-cache' : 'max-age=600', 'Accept-Ranges': 'bytes' },
+        // Safari pide el audio por partes y no lo toca si recibe otra cosa.
+        part = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '')
+      if (part && +part[1] < data.length) {
+        const from = +part[1],
+          to = Math.min(part[2] ? +part[2] : Infinity, data.length - 1)
+        res.writeHead(206, { ...headers, 'Content-Range': `bytes ${from}-${to}/${data.length}` })
+        return res.end(data.subarray(from, to + 1))
+      }
+      res.writeHead(200, headers)
       res.end(data)
     } catch {
       res.writeHead(404).end()

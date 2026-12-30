@@ -1,6 +1,7 @@
 import { showModel } from './objetos.js'
 import { pieces } from './piezas.js'
 import atlas from './cronicas.js'
+import falls from './caidas.js'
 import { angle } from './mapa.js'
 import { land } from './globo.js'
 import { later } from './carga.js'
@@ -38,6 +39,7 @@ import {
   CalendarDays,
   Expand,
   Layers,
+  Sunset,
 } from 'lucide'
 const year = (y) => Math.abs(y) + (y < 0 ? ' a. C.' : '')
 const date = (e) => (e.approx ? 'c. ' : '') + year(e.year)
@@ -51,7 +53,8 @@ const connections = new Map([
   [1521, ['mexica', 'espanol']],
   [1533, ['inca', 'espanol']],
 ])
-const tabs = ['Viaje', 'Vida', 'Armas', 'Museo']
+const tabs = ['Viaje', 'Vida', 'Armas', 'Museo', 'La caída'],
+  END = 4
 const labels = ['Imperios', 'Civilizaciones antiguas']
 const colors = ['#ffb558', '#59ddc7', '#cf99ff', '#78bdff']
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -97,11 +100,13 @@ export function epocas({
   normalize,
   dialog,
   close,
+  write,
   nav,
   tools,
   state,
   layer,
   toast,
+  S,
 }) {
   const panel = $('panel'),
     bar = $('viaje'),
@@ -129,11 +134,7 @@ export function epocas({
   const color = (i = 0, e = event()) => (e.geo.length > 1 ? colors[i] : d.color)
   const parts = (e = event()) => e.geo.map((id, i) => [id, color(i, e)])
   const spot = (e) => [e.lat, e.lon]
-  const url = () => {
-    try {
-      history.replaceState(null, '', '#historia/' + d.id + '/' + event().year)
-    } catch {}
-  }
+  const url = () => write('#historia/' + d.id + '/' + event().year)
   const roots = () => {
     const { geo } = event()
     if (!geo.length) return `<span style="--h:${d.color}">Solo se señala el lugar del hito</span>`
@@ -386,6 +387,12 @@ export function epocas({
       if (!document.hidden) {
         if (step === d.trip.length - 1) {
           play(false)
+          // El viaje termina contando cómo cayó.
+          if (S.hay(d.id)) {
+            tab = END
+            panelUI()
+            S.cuenta(d.id)
+          }
           return
         }
         go(step + 1)
@@ -402,6 +409,7 @@ export function epocas({
     return `<button class="hxPhoto" data-do="hxPic:${i}" aria-label="Ampliar ${esc(d.photos[i][0])}"><img loading="lazy" alt="${esc(d.photos[i][0])}" src="${mini(d, i)}"><span>${I(Expand, 14)}</span></button>`
   }
   function panelUI() {
+    S.calla()
     const e = event()
     const pair = connections.get(e.year)
     const other = pair?.includes(d.id) ? item(pair.find((k) => k !== d.id)) : null
@@ -410,16 +418,19 @@ export function epocas({
      ${b('hxLocate', I(MapPin, 15) + e.site + I(LocateFixed, 15), 'hxText')}</div>
      <div class="hxLegend" id="hxLegend">${roots()}</div>
      <div class="hxPair">${b('hxAll', I(Route, 16) + 'Cronología', 'hxAction') + b('hxPeak', I(Globe2, 16) + 'Territorio', 'hxAction')}</div>
+     ${step === d.trip.length - 1 ? b('hxTab:' + END, I(Sunset, 17) + '<span>¿Y cómo terminó?<strong>' + falls[d.id][0] + '</strong></span>' + I(ChevronRight, 17), 'hxOther') : ''}
      ${other ? b('hxOther:' + other.id, I(ArrowLeftRight, 17) + '<span>Otra mirada a ' + year(e.year) + '<strong>' + other.name + '</strong></span>' + I(ChevronRight, 17), 'hxOther') : ''}
      <div class="hxLesson">${I(Lightbulb, 17)}<span>${d.ask}</span></div>`,
-      `<h3>Lenguas y escritura</h3><p>${d.language}</p><h3>Vida cotidiana</h3><p>${d.daily}</p><h3>Gobierno y economía</h3><p>${d.power}</p><h3>¿Qué cambió?</h3><p>${d.fall}</p>`,
-      `<div class="hxModelBox">${b('hxModel', '<img alt="" src="' + D.previews('epoca-' + d.id) + '"><div><small>EXPLORAR EN 3D</small><strong>' + pieces[d.id][0] + '</strong></div>' + I(ChevronRight, 18), 'hxModel')}</div><h3>Armas y ejércitos</h3><p>${d.arms}</p><h3>Conquistas y resistencias</h3>${d.trip.map(eventButton).join('')}<h3>Declive y continuidad</h3><p>${d.fall}</p>`,
+      `<h3>Lenguas y escritura</h3><p>${d.language}</p><h3>Vida cotidiana</h3><p>${d.daily}</p><h3>Gobierno y economía</h3><p>${d.power}</p>`,
+      `<div class="hxModelBox">${b('hxModel', '<img alt="" src="' + D.previews('epoca-' + d.id) + '"><div><small>EXPLORAR EN 3D</small><strong>' + pieces[d.id][0] + '</strong></div>' + I(ChevronRight, 18), 'hxModel')}</div><h3>Armas y ejércitos</h3><p>${d.arms}</p><h3>Conquistas y resistencias</h3>${d.trip.map(eventButton).join('')}`,
       `<div class="hxSmall">${d.photos.length} piezas de museo</div><div class="hxGallery">${d.photos.map((photo, i) => `<figure>${media(i)}<figcaption>${photo[0]}</figcaption></figure>`).join('')}</div><p class="hxFine">Toca una obra para ampliarla, leer su procedencia y consultar la ficha original.</p>`,
+      `<div class="hxSmall">Cómo terminó</div><h2>${falls[d.id][0]}</h2><p class="hxTale" data-cuento="${d.id}">${falls[d.id][1]}</p>
+     <div class="hxPair">${S.boton(d.id)}${b('hxStep:' + (d.trip.length - 1), I(MapPin, 16) + 'Último hito', 'hxAction')}</div><h3>Qué cambió</h3><p>${d.fall}</p><p class="hxFine">Fuentes: ${falls[d.id][2].map(([name, url]) => `<a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(', ')}.</p>`,
     ][tab]
     panel.innerHTML = `<div class="hxHeader"><div class="hxHeaderNav">${b('hxMenu', I(Landmark, 15) + labels[d.era] + I(ChevronDown, 15), 'hxBreadcrumb')}${button('Link', Link, 'Copiar enlace') + icon('explore', X, 'Volver al atlas', 'hxRound', 18)}</div>
    <div class="hxCover"><div><h1>${d.name}</h1><strong>${d.range}</strong></div><button data-do="hxPic:${cover[d.id] ?? 0}" aria-label="Ver pieza del museo"><img alt="" style="object-position:${lens[d.id] || '50% 50%'}" src="${mini(d)}">${I(Expand, 14)}</button></div>
    <p>${d.subtitle}</p></div>
-   <div class="hxTabs">${tabs.map((v, i) => b('hxTab:' + i, I([Compass, BookOpen, Swords, Images][i], 15) + v, tab === i ? 'chosen' : '')).join('')}</div>
+   <div class="hxTabs">${tabs.map((v, i) => b('hxTab:' + i, I([Compass, BookOpen, Swords, Images, Sunset][i], 15) + v, tab === i ? 'chosen' : '')).join('')}</div>
    <div class="hxBody">${pane}<div class="hxBottom">${b('hxInfo', I(Info, 14) + 'Fuentes y mapas', 'hxText') + b('hxMenu', 'Otros viajes' + I(ChevronRight, 14), 'hxText')}</div></div>`
     panel.scrollTop = 0
   }
@@ -503,6 +514,7 @@ export function epocas({
       world.leave()
       overlay()
     }
+    S.toca(2)
     d = a
     step = n >= 0 && n < d.trip.length ? n : d.peak
     tab = 0
@@ -546,6 +558,7 @@ export function epocas({
   function leave() {
     if (!active) return
     pause()
+    S.calla()
     world.leave()
     active = false
     G.overlay(null, null, null)
@@ -562,11 +575,10 @@ export function epocas({
       'Globo interactivo. Usa las flechas para girar, más y menos para cambiar la escala.',
     )
     tools()
-    if (location.hash.startsWith('#historia'))
-      history.replaceState(null, '', location.pathname + location.search)
+    write('')
     nav('explore')
   }
-  const world = centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, lens, year, date, open })
+  const world = centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, lens, year, date, open, write })
   function showWorld(year) {
     close()
     world.enter(year)

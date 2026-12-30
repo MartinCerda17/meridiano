@@ -134,6 +134,38 @@ const tamaños = async ({ p }) => {
   }
   console.log('Seis tamaños de pantalla sin choques OK')
 }
+// En el globo, ningún punto tapa el nombre de un sitio, los nombres no se enciman y el del sitio elegido siempre se lee.
+const nombres = async ({ p, url }) => {
+  const { click } = hand(p)
+  await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+  let seen = 0
+  for (const [w, h] of [[1280, 720], [390, 844]]) {
+    await p.setViewport({ width: w, height: h, deviceScaleFactor: 1 })
+    await p.goto('about:blank')
+    await p.goto(url + '#pruebas')
+    await p.waitForFunction('window.qa&&document.querySelector("#coords").textContent.length>0', { timeout: 15000 })
+    for (const d of list) {
+      await click('dinos')
+      await sleep(60)
+      await click('dnPick:' + d.id)
+      await p.waitForFunction((id) => qa.dinos.look().id === id && qa.dinos.look().sites.some((s) => s.at), { timeout: 5000 }, d.id)
+      await sleep(180)
+      const bad = await p.evaluate(() => {
+        const { sites, spot } = qa.dinos.look(),
+          boxes = sites.filter((s) => s.box),
+          cross = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]
+        return [
+          !sites[spot].box && 'sin nombre: ' + sites[spot].name,
+          ...boxes.flatMap((a) => sites.filter((s) => s.at && cross(a.box, [s.at[0] - 4, s.at[1] - 4, s.at[0] + 4, s.at[1] + 4])).map((s) => 'el punto de ' + s.name + ' tapa ' + a.name)),
+          ...boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => cross(a.box, b.box)).map((b) => a.name + ' sobre ' + b.name)),
+        ].filter(Boolean)
+      })
+      assert.deepEqual(bad, [], d.id + ' en ' + w + '×' + h)
+      seen++
+    }
+  }
+  console.log('Nombres de los sitios legibles en ' + seen + ' mapas OK')
+}
 // Lo primero que alguien toca puede ser el asteroide, antes de que llegue el mapa antiguo.
 const prisa = async ({ p }) => {
   const { click } = hand(p)
@@ -143,4 +175,4 @@ const prisa = async ({ p }) => {
   const { at } = await p.evaluate(() => qa.dinos.look())
   assert(Math.hypot(at[0] - 25.28, at[1] + 61.96) < 0.5, 'El asteroide cae en ' + at)
 }
-await check([], fichas, juego, tamaños, prisa)
+await check([], fichas, juego, tamaños, nombres, prisa)

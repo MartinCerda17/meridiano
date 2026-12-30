@@ -50,7 +50,7 @@ function around([a, b], dist, dir) {
   return [s / rad, o / rad]
 }
 
-export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, nav, tools, state, layer, toast }) {
+export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav, tools, state, layer, toast }) {
   const panel = $('panel'),
     canvas = $('fauna'),
     ctx = canvas.getContext('2d'),
@@ -242,13 +242,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, nav, tools,
     return `<div class="dnTop">${back ? icon('dnList', ArrowLeft, 'Ver todos', 'trIcon', 18) : `<span class="dnMark">${I(Bone, 17)}</span>`}<b>${title}</b>${id ? icon('dnLink', Link, 'Copiar enlace', 'trIcon', 16) : ''}${icon('explore', X, 'Volver al atlas', 'trIcon', 18)}</div>`
   }
   function sync() {
-    try {
-      history.replaceState(
-        null,
-        '',
-        active ? '#dinos' + (id ? '/' + id : '') : location.pathname + location.search,
-      )
-    } catch {}
+    write(active ? '#dinos' + (id ? '/' + id : '') : '')
   }
   // En celular el globo queda arriba de la ficha.
   const lift = () => innerWidth <= 820 && window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
@@ -740,26 +734,50 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, nav, tools,
     ctx.globalAlpha = m.a * m.born * m.name
     label(short(m.d), m.at, m.v + m.dy + 9, view.w < 520 ? 10 : 11.5)
   }
+  // Lugares de un nombre alrededor de su punto, del mejor al menos bueno: abajo, derecha, izquierda, arriba y los de en medio.
+  // Los últimos seis quedan más lejos y solo los usa el sitio elegido, que ya resalta por sí mismo.
+  const sides = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 0.4], [-1, 0.4], [1, -0.4], [-1, -0.4], [0.7, 1], [-0.7, 1], [0.7, -1], [-0.7, -1],
+    [1.1, 0.9], [-1.1, 0.9], [1.1, -0.9], [-1.1, -0.9], [0, 1.8], [0, -1.8]]
   function spots(d) {
-    const boxes = animals
-      .filter((m) => m.d === d && m.box)
-      .map(({ box: [l, t, r, q] }) => [l + 20, t, r - 20, q - 14])
-    const pulse = 0.5 + 0.5 * Math.sin(clock * 3)
+    const pulse = 0.5 + 0.5 * Math.sin(clock * 1.1),
+      { color } = eras[d.era],
+      dots = []
     d.sites.forEach((s, k) => {
       const [u, v, z] = view.xy(place(s))
       s.at = z > 0.04 ? [u, v] : null
       if (!s.at) return
-      const c = eras[d.era].color
-      if (k === spot) dotmark(u, v, 9 + pulse * 7, null, c + '66')
-      dotmark(u, v, k === spot ? 6 : 4.6, s[6] ? '#0b182699' : c, s[6] ? c : '#fffaf0')
-      const text = (ma < 1 ? '' : 'Hoy ') + s[2],
-        tw = view.measure(text, '600 12px Inter', '0px') + 8,
-        ly = v + 18,
-        box = [u - tw / 2, ly - 9, u + tw / 2, ly + 9]
-      if (boxes.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) return
-      boxes.push(box)
-      label(text, u, ly, 12, k === spot)
+      if (k === spot) dotmark(u, v, 9 + pulse * 4, null, color + '66')
+      dotmark(u, v, k === spot ? 6 : 4.6, s[6] ? '#0b182699' : color, s[6] ? color : '#fffaf0')
+      dots.push([u - 7, v - 7, u + 7, v + 7])
     })
+    const taken = animals
+      .filter((m) => m.d === d && m.box)
+      .map(({ box: [l, t, r, q] }) => [l + 20, t, r - 20, q - 14])
+      .concat(dots)
+    // Mientras un nombre quepa donde está, no cambia de lugar. Si no cabe en ninguno, no se escribe.
+    // El del sitio elegido se ve siempre: solo esquiva los puntos.
+    const order = [spot, ...d.sites.keys()].filter((k, i) => i === 0 || k !== spot)
+    for (const k of order) {
+      const s = d.sites[k]
+      s.box = null
+      if (!s.at) continue
+      const [u, v] = s.at,
+        text = (ma < 1 ? '' : 'Hoy ') + s[2],
+        half = view.measure(text, '600 12px Inter', '0px') / 2 + 4,
+        at = (n) => [u + sides[n][0] * (half + 9), v + sides[n][1] * 18],
+        fits = (n) => {
+          const [x, y] = at(n),
+            box = [x - half, y - 9, x + half, y + 9]
+          return (k === spot ? dots : taken).some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]) ? null : box
+        }
+      for (const n of [s.side || 0, ...sides.keys()])
+        if ((n < 12 || k === spot) && (s.box = fits(n))) {
+          s.side = n
+          taken.push(s.box)
+          label(text, ...at(n), 12, k === spot)
+          break
+        }
+    }
   }
   // Camino que recorrió el sitio junto con su placa, desde su época hasta hoy.
   function trail(d) {
@@ -1060,11 +1078,17 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, nav, tools,
     get active() {
       return active
     },
+    // Hay una ficha, un juego o un país abierto encima de la lista.
+    get deep() {
+      return !!(id || game || from)
+    },
     // Para las pruebas.
     look: () => ({
       ...{ id, ma, trip: !!trip, blast: !!blast, game, animals, guess },
       ready: Object.values(sheets).filter(Boolean).length,
       at: blast?.p,
+      sites: byID[id]?.sites.map(({ 2: name, at, box }) => ({ name, at, box })) || [],
+      spot,
     }),
   }
 }

@@ -36,7 +36,7 @@ const fluidez = async ({ open, url }) => {
 
   // El cuadro más lento de cada acción, en milisegundos.
   const worst = async (action) => {
-    await sleep(620)
+    await sleep(420)
     return p.evaluate(
       (action) =>
         new Promise((ok) => {
@@ -59,6 +59,7 @@ const fluidez = async ({ open, url }) => {
   const press = (cmd) => 'document.querySelector(\'[data-do="' + cmd + '"]\').click()'
   await sleep(1200)
   const slow = []
+  let longest = [0]
   for (const [name, action] of [
     ['elegir un país', "qa.G.go('RUS')"],
     ['acercarse mucho', 'qa.G.aim(62, -95, 3, 400)'],
@@ -77,8 +78,10 @@ const fluidez = async ({ open, url }) => {
   ]) {
     const ms = await worst(action)
     if (ms > 100) slow.push(name + ': ' + ms.toFixed(0) + ' ms')
+    if (ms > longest[0]) longest = [ms, name]
   }
   assert.deepEqual(slow, [], 'Se congela la pantalla')
+  console.log('La pausa más larga: ' + longest[0].toFixed(0) + ' ms, al ' + longest[1])
 
   // Arrastrar el globo casi no debe ocupar al procesador.
   const c = await p.createCDPSession()

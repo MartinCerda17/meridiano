@@ -207,22 +207,25 @@ void main(){
  over(c,mix(ink,vec3(1.),.10*b.z),clamp(w+.5-d,0.,1.)*grown);
  for(float n=0.;n<b.y;n++){
   float h=still>.5?.6:.012+.976*fract(a.z+time*a.w+n/b.y); if(h>b.x)continue;
+  float soft=still>.5?1.:smoothstep(0.,.05,h)*smoothstep(.99,.92,h); // nace y llega sin saltos
   float x=(t-h)*px,tail=x<0.?exp(x/(px*.052)):0.; vec3 tint=h<.5?gold:teal;
   if(still<.5){
-   over(c,vec3(1.),clamp(max(.5*E,w*.55)+.5-d,0.,1.)*tail*.80);
-   light+=tint*tail*exp(-d*d/(9.*E*E+w*w))*.42;
-   float z=length(vec2(x,v)); light+=tint*exp(-z*z/((w+3.2*E)*(w+3.2*E)))*.75;
-   over(c,vec3(1.,.996,.949),clamp(max(1.6*E,w*1.14)+.5-z,0.,1.));
+   over(c,vec3(1.),clamp(max(.5*E,w*.55)+.5-d,0.,1.)*tail*.80*soft);
+   light+=tint*tail*exp(-d*d/(9.*E*E+w*w))*.42*soft;
+   float z=length(vec2(x,v)); light+=tint*exp(-z*z/((w+3.2*E)*(w+3.2*E)))*.6*soft;
+   over(c,vec3(1.,.996,.949),clamp(max(1.6*E,w*1.14)+.5-z,0.,1.)*soft);
   }
   if(n<.5){ // punta de flecha
    float ax=x/E,ay=d/E,h2=(7.-ax)*.375,s=min(min((h2-ay)*.936,ax+5.-2.*(1.-ay/4.5)),7.-ax);
-   over(c,vec3(.043,.094,.149),clamp((s+1.)*E+.5,0.,1.)); over(c,vec3(1.),clamp(s*E+.5,0.,1.));
+   over(c,vec3(.043,.094,.149),clamp((s+1.)*E+.5,0.,1.)*soft); over(c,vec3(1.),clamp(s*E+.5,0.,1.)*soft);
   }
  }
  o=vec4(c.rgb+light*(1.-c.a*.9),c.a)*a.y*behind;
 }`
 
 // Señales redondas: puertos de un flujo o el lugar de un acontecimiento.
+// Cada una suelta una onda tranquila. Este es su periodo, en milisegundos como el reloj «time».
+export const WAVE = 5600
 const MARK =
   VERSION +
   `
@@ -235,7 +238,7 @@ in vec2 p; flat in vec4 K; flat in float z,f; uniform float E,time,still; out ve
 void over(inout vec4 c,vec3 k,float a){c=vec4(k*a,a)+c*(1.-a);}
 void main(){if(z<0.)discard; float d=length(p),s=E; vec4 c=vec4(0.);
  vec3 light=K.rgb*exp(-d*d/70.)*.42;
- if(still<.5)for(float n=0.;n<2.;n++){float t=fract(time/2.1+f+n*.5),r=5.+18.*t;over(c,K.rgb,clamp(.7*s+.5-abs(d-r)*s,0.,1.)*(1.-t)*(1.-t)*.9);}
+ if(still<.5){float t=fract(time/${WAVE}.+f),r=5.+15.*(1.-pow(1.-t,2.4));over(c,K.rgb,clamp(.65*s+.5-abs(d-r)*s,0.,1.)*smoothstep(0.,.22,t)*pow(1.-t,1.7)*.62);}
  over(c,vec3(.024,.082,.129),clamp((6.*K.a-d)*s+.5,0.,1.)); over(c,K.rgb,clamp((4.1*K.a-d)*s+.5,0.,1.));
  o=vec4(c.rgb+light*(1.-c.a),c.a)*smoothstep(0.,.05,z);}`
 const COPY = HEAD + 'uniform sampler2D src; uniform vec2 S; uniform float k; out vec4 o; void main(){o=texture(src,gl_FragCoord.xy/S*k);}'

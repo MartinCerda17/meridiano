@@ -1,5 +1,6 @@
 import { Region, vec, dot, angle, route, clamp } from './mapa.js'
 import { ink } from './globo.js'
+import { WAVE } from './motor.js'
 import { piece } from './carga.js'
 
 // Los contornos históricos son una colección aparte (GPL v3) que se descarga al entrar a Historia.
@@ -158,7 +159,8 @@ export function campaign(G) {
       A.set([1.5, 0.9, 0.02, 1 / 3600])
       B.set([grown * 1.02, 1, 0, 0.42])
       G.M.live(view, { A, B, time, still: reduced, order: path ? [0] : [], tint })
-      if (t > rest) motion.on = false
+      // Se detiene al cerrar una onda para no dejar un círculo a medias.
+      if (reduced || (t > rest && time % WAVE < 120)) motion.on = false
     },
   }
   return {

@@ -15,7 +15,10 @@ Gira la Tierra, elige uno de los 14 recorridos y pulsa ▶ para viajar desde el 
 - Toca **El mundo en el año…** para ver juntos todos los que existían en una fecha. Arrastra la regla desde 3500 a. C. hasta 2000, o empieza en [1500](https://martincerda17.github.io/meridiano/#historia/mundo/1500).
 - Abre [Tenochtitlan en 1521](https://martincerda17.github.io/meridiano/#historia/mexica/1521) y usa **Otra mirada** para pasar al relato español del mismo año. Prueba también [Constantinopla en 1453](https://martincerda17.github.io/meridiano/#historia/romano/1453).
 - En **Vida** encontrarás lenguas, costumbres, formas de gobierno y cambios políticos. En **Armas** puedes girar un objeto de estudio en 3D y explorar conquistas y resistencias.
+- **La caída** cuenta cómo terminó cada imperio, con sus fuentes a la mano. Seis de esas historias también se escuchan.
 - **Museo** incluye 47 imágenes ampliables con enlaces a las fichas de las colecciones. El botón de enlace de la cabecera permite compartir una parada con tu clase.
+
+La música es tranquila y empieza con el primer toque. El atlas te saluda una sola vez por visita. El botón de la bocina apaga todo, y el navegador lo recuerda.
 
 Los territorios son aproximaciones. La fecha del suceso y la época del contorno pueden diferir. Consulta [cómo leer los mapas](CARTOGRAFIA.md) y [las fuentes de Historia](FUENTES.md#historia).
 
@@ -77,13 +80,15 @@ npm run build
 npm run abrir
 ```
 
-`npm test` corre doce pruebas en paralelo y tarda alrededor de un minuto. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
+`npm test` corre quince pruebas en paralelo y tarda alrededor de minuto y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
 
 | Prueba | Qué comprueba |
 | --- | --- |
 | `datos`, `flujos`, `mapa` | Series, los 88 millones de registros de comercio y la geometría del globo |
 | `atlas`, `estudio`, `comercio`, `historia` | Países, capas, piezas 3D, preguntas y línea del tiempo del comercio |
 | `imperios`, `siglos`, `dinos` | Los 14 recorridos, el mundo en un año y los dinosaurios |
+| `sonido`, `calma` | Música, voz y botón de silencio, y que los puntos de destino respiren despacio |
+| `regreso` | Que «atrás» cierre ventanas, fichas y secciones antes de salir del atlas |
 | `peso`, `archivo` | Tamaño del sitio, fluidez, reposo del globo y apertura con doble clic |
 
 El globo usa WebGL 2 directamente. La biblioteca three.js se descarga la primera vez que se abre un objeto en 3D, y los mapas históricos al entrar a Historia.

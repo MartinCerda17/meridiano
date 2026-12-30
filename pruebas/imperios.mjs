@@ -59,7 +59,7 @@ await check([1280, 800], async ({ p, browser }) => {
       )
       assert.equal(await text('.hxStage h2'), e.title)
       assert.equal(await hash(), '#historia/' + a.id + '/' + e.year)
-      const other = await p.$('.hxOther')
+      const other = await p.$('[data-do^="hxOther:"]')
       if (other) {
         const dest = await other.evaluate((el) => el.dataset.do.split(':')[1])
         await press('hxOther:' + dest)

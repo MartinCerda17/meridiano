@@ -16,11 +16,21 @@ export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = pr
     headless: true,
     args: ['--no-first-run', '--disable-background-networking', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...args],
   })
+  // Pase lo que pase con la prueba, el navegador se cierra con ella: él y sus procesos auxiliares, que son su mismo grupo.
+  const proceso = browser.process()
+  const mata = () => {
+    try { process.kill(-proceso.pid, 'SIGKILL') } catch { proceso.kill('SIGKILL') }
+    // Sus tuberías abiertas no dejarían terminar la prueba.
+    proceso.stdout?.destroy(); proceso.stderr?.destroy()
+  }
+  process.on('exit', mata)
   const errors = []
   let p
   // Una hoja nueva con el atlas abierto. «errors» junta lo que falle en cualquiera.
   async function open(hash = '#pruebas') {
     p = await browser.newPage()
+    // Las pruebas entran sin bienvenida; de que suene una sola vez se encarga «visita», en la portada.
+    await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('museo:saludos', 'no') } catch { /* sin memoria */ } })
     await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr })
     p.on('pageerror', (e) => errors.push('página: ' + e.message))
     p.on('response', (r) => r.status() >= 400 && errors.push(r.status() + ' ' + r.url().slice(-80)))
@@ -40,7 +50,7 @@ export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = pr
     close() {
       local?.server.close()
       local?.server.closeAllConnections()
-      browser.process()?.kill('SIGKILL')
+      mata()
     },
   }
 }

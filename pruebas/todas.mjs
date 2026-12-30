@@ -1,10 +1,12 @@
 // Corre las pruebas de tres en tres. Cada una abre su propio servidor y sus propios navegadores.
+// «peso» mide los cuadros por segundo, así que corre al final y sola.
 //   npm test                 todas
 //   npm test -- datos mapa   solo las que se nombran
 import { spawn } from 'node:child_process'
-const all = ['datos', 'flujos', 'mapa', 'peso', 'dinos', 'atlas', 'historia', 'imperios', 'siglos', 'estudio', 'comercio', 'archivo']
+const all = ['datos', 'flujos', 'mapa', 'peso', 'dinos', 'calma', 'atlas', 'historia', 'imperios', 'siglos', 'sonido', 'estudio', 'comercio', 'regreso', 'archivo']
 const names = process.argv.slice(2),
-  queue = names.length ? names : [...all],
+  wanted = names.length ? names : all,
+  queue = wanted.filter((n) => n !== 'peso'),
   start = Date.now(),
   failed = []
 function run(name) {
@@ -14,7 +16,8 @@ function run(name) {
     let out = ''
     const stop = setTimeout(() => {
       out += '\nSe detuvo después de tres minutos.'
-      child.kill('SIGKILL')
+      child.kill('SIGTERM')
+      setTimeout(() => child.kill('SIGKILL'), 4000).unref()
     }, 180000)
     child.stdout.on('data', (d) => (out += d))
     child.stderr.on('data', (d) => (out += d))
@@ -31,5 +34,6 @@ await Promise.all(
     while (queue.length) await run(queue.shift())
   }),
 )
+if (wanted.includes('peso')) await run('peso')
 console.log('\n' + (failed.length ? 'Fallaron: ' + failed.join(', ') : 'Todas pasaron') + ' · ' + ((Date.now() - start) / 1000).toFixed(0) + ' s')
 process.exit(failed.length ? 1 : 0)
