@@ -1,0 +1,76 @@
+import puppeteer from 'puppeteer-core'
+import { serve } from '../scripts/servidor.mjs'
+// Abre el atlas en Chrome sin ventana. La dirección sale de MERIDIANO_URL (un sitio publicado o un
+// archivo local «file:») o, si no se indica, de un servidor temporal con el contenido de docs/.
+export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = process.env.MERIDIANO_URL } = {}) {
+  const local = where ? null : await serve(),
+    url = where || local.url
+  const browser = await puppeteer.launch({
+    executablePath:
+      process.env.CHROME_PATH ||
+      {
+        darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+      }[process.platform] ||
+      '/usr/bin/google-chrome',
+    headless: true,
+    args: ['--no-first-run', '--disable-background-networking', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...args],
+  })
+  const errors = []
+  let p
+  // Una hoja nueva con el atlas abierto. «errors» junta lo que falle en cualquiera.
+  async function open(hash = '#pruebas') {
+    p = await browser.newPage()
+    await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr })
+    p.on('pageerror', (e) => errors.push('página: ' + e.message))
+    p.on('response', (r) => r.status() >= 400 && errors.push(r.status() + ' ' + r.url().slice(-80)))
+    p.on('console', (m) => m.type() === 'error' && errors.push('consola: ' + m.text().slice(0, 200)))
+    await p.goto(url + hash)
+    await p.waitForFunction('window.D && document.querySelector("#coords").textContent.length>0', { timeout: 15000 })
+    await p.evaluate(() => document.fonts.ready)
+    return p
+  }
+  await open()
+  return {
+    browser,
+    p,
+    url,
+    errors,
+    open,
+    close() {
+      local?.server.close()
+      local?.server.closeAllConnections()
+      browser.process()?.kill('SIGKILL')
+    },
+  }
+}
+// Cuadros que dibuja el globo en seis décimas de segundo.
+export const drawn = (p) =>
+  p.evaluate(async () => {
+    const first = qa.G.frames()
+    await new Promise((r) => setTimeout(r, 600))
+    return qa.G.frames() - first
+  })
+export const sleep = (t) => new Promise((f) => setTimeout(f, t))
+// Corre las partes de una prueba, cada una en su propio navegador. Muestra lo que falló y siempre cierra.
+export async function check(options, ...parts) {
+  const t = Date.now()
+  const done = await Promise.all(
+    parts.map(async (run) => {
+      const lab = await launch(...options)
+      try {
+        await run(lab)
+        if (lab.errors.length) throw Error('Errores en la página:\n' + [...new Set(lab.errors)].join('\n'))
+        return true
+      } catch (e) {
+        console.error(e)
+        console.error('Dirección:', lab.p.url())
+        if (lab.errors.length) console.error('Errores en la página:', lab.errors.slice(0, 8))
+      } finally {
+        lab.close()
+      }
+    }),
+  )
+  if (done.every(Boolean)) console.log('Listo en ' + ((Date.now() - t) / 1000).toFixed(1) + ' s')
+  process.exit(done.every(Boolean) ? 0 : 1)
+}

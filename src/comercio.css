@@ -1,0 +1,606 @@
+/* Comercio de mercancías */
+.trading {
+  --aqua: #71e4cc;
+}
+.trading #panel {
+  max-height: calc(100% - 46px);
+  scrollbar-width: thin;
+}
+.trading #hint {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.trading #hint span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d8e2ed;
+}
+.trading #hint span:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 9px #ffc46370;
+}
+.trading #hint span:last-child:before {
+  background: var(--aqua);
+  box-shadow: 0 0 9px #75fddd70;
+}
+.trading #coords {
+  display: none;
+}
+.trHeader {
+  padding: 18px var(--space) 16px;
+  background: linear-gradient(145deg, #20374b55, #0e182455);
+  border-bottom: 1px solid var(--edge);
+}
+.trTop,
+.trTop span,
+.trInfo,
+.trTotal,
+.trTabs,
+.trPair,
+.trRow,
+.trOption,
+.trProduct,
+.trCountry {
+  display: flex;
+  align-items: center;
+}
+.trTop {
+  gap: 6px;
+}
+.trTop span {
+  font: 600 11px Inter;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+  margin-right: auto;
+  gap: 8px;
+}
+.trIcon {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: #bccee1;
+}
+.trIcon:hover,
+.trRow:hover,
+.trOption:hover,
+.trPartner:hover,
+.trMirror:hover {
+  background: #ffffff0c;
+  color: white;
+}
+.trCountry {
+  font: 500 32px/1.1 Serif;
+  gap: 13px;
+  letter-spacing: -0.8px;
+  margin: 6px 0 17px;
+  max-width: 100%;
+}
+.trCountry span {
+  overflow-wrap: anywhere;
+}
+.trCountry svg:last-child {
+  color: var(--muted);
+}
+.trCountry:hover svg,
+.trProduct:hover svg {
+  color: var(--gold);
+}
+.trCountry .flag {
+  width: 37px;
+  height: 26px;
+}
+.trTabs {
+  border: 1px solid #ffffff18;
+  border-radius: 11px;
+  padding: 3px;
+  background: #09131f;
+  margin-bottom: 15px;
+}
+.trTabs button {
+  height: 34px;
+  flex: 1;
+  color: #abbcd1;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 8px;
+}
+.trTabs button.active {
+  color: var(--gold);
+  background: #f3c4781c;
+}
+.trTabs button.active:last-child {
+  color: var(--aqua);
+  background: #71e4cc1c;
+}
+.trProduct {
+  width: 100%;
+  padding: 7px 13px 7px 5px;
+  gap: 10px;
+  background: linear-gradient(105deg, #27425b77, #17283a99);
+  border: 1px solid #c0def135;
+  border-radius: 14px;
+}
+.trProduct:hover,
+.trFind:hover {
+  border-color: #f3c478a8;
+}
+.trProduct > img {
+  width: 65px;
+  height: 59px;
+  object-fit: contain;
+  flex: none;
+}
+.trProduct > span {
+  min-width: 0;
+  flex: 1;
+}
+.trProduct small,
+.trProduct strong,
+.trOption strong,
+.trOption small {
+  display: block;
+  line-height: 1.35;
+}
+.trProduct small {
+  font-size: 11px;
+  color: #a5bed3;
+  margin-bottom: 4px;
+}
+.trProduct strong,
+.trOption strong,
+.trOption span:first-child small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.trProduct strong {
+  font-size: 14px;
+  font-weight: 580;
+}
+.trProduct svg {
+  color: #a8c5dd;
+}
+.trInfo,
+.trTotal {
+  justify-content: space-between;
+  gap: 5px;
+}
+.trInfo {
+  margin-top: 11px;
+}
+.trInfo button {
+  font-size: 11.5px;
+}
+.trInfo button:last-child {
+  color: var(--muted);
+}
+#trBody {
+  padding: 17px var(--space) 20px;
+}
+.trTotal small {
+  color: #b1c3d3;
+  font-size: 12px;
+}
+.trTotal strong {
+  font: 540 clamp(21px, 1.72vw, 27px) Inter;
+  letter-spacing: -0.6px;
+  display: block;
+  margin-top: 4px;
+}
+.trFind {
+  font-size: 11.5px;
+  border: 1px solid var(--edge);
+  padding: 9px;
+  border-radius: 9px;
+  color: #d7e6f4;
+  gap: 6px;
+}
+.trCaption {
+  color: #9eb1c5;
+  font-size: 11.5px;
+  margin: 17px 0 8px;
+}
+.trRow,
+.trOption {
+  width: 100%;
+  padding: 11px 4px;
+  border-bottom: 1px solid #ffffff12;
+  gap: 10px;
+  text-align: left;
+  min-height: 54px;
+}
+.trRow .flag,
+.trOption .flag {
+  width: 24px;
+  height: 17px;
+  border-radius: 3px;
+}
+.trRank {
+  font-size: 11px;
+  color: #8da3ba;
+  min-width: 12px;
+  text-align: center;
+}
+.trName,
+.trOption > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trName {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.trBar,
+.trBar i {
+  height: 3px;
+  display: block;
+  border-radius: 4px;
+}
+.trBar {
+  margin-top: 7px;
+  background: #cde5f414;
+}
+.trBar i {
+  background: linear-gradient(90deg, #e8b666, #ffd996);
+  min-width: 2px;
+}
+#panel:has([data-do='trDir:imp'].active) .trBar i {
+  background: var(--aqua);
+}
+.trVal {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 12.5px;
+  min-width: 84px;
+}
+.trVal small,
+.trOption small {
+  color: #9cb2c5;
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+}
+.trRow svg:last-child,
+.trOption svg:last-child {
+  color: #7693a9;
+}
+#trMore,
+.trMirror {
+  width: 100%;
+  text-align: center;
+  padding: 16px 0 4px;
+}
+.trMirror {
+  font-size: 12px;
+  color: var(--aqua);
+  padding: 13px 6px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+.trSource,
+.trNote,
+.trMessage,
+.trDetail p {
+  color: #a5b7cb;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.trSource {
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--edge);
+  font-size: 11.5px;
+}
+.trSource a {
+  color: #d3dfed;
+  display: inline;
+}
+.trSource a svg {
+  vertical-align: middle;
+}
+.trNote {
+  color: #e6c898;
+}
+.trMessage {
+  margin: 0 0 15px;
+  font-size: 14px;
+}
+.trDetail .primary,
+.toCommerce {
+  width: 100%;
+  padding: 11px;
+  height: auto;
+  text-align: center;
+  font-size: 13px;
+}
+.toCommerce {
+  margin-top: 9px;
+}
+.trPair {
+  margin: 20px 0;
+  gap: 9px;
+  align-items: stretch;
+}
+.trPair > svg {
+  align-self: center;
+  flex: none;
+  color: #afbfcc;
+}
+.trPartner {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #091521;
+  border: 1px solid #ffffff1c;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--gold);
+  padding: 16px 5px;
+  overflow-wrap: anywhere;
+}
+.trPartner:last-child {
+  color: var(--aqua);
+}
+.trAmount {
+  font: 540 clamp(20px, 1.6vw, 26px) Inter;
+  letter-spacing: -0.6px;
+}
+.trDetail p {
+  margin: 7px 0 18px;
+  font-size: 13px;
+}
+.trOption strong {
+  font-size: 14px;
+  font-weight: 520;
+}
+.trPicker .field {
+  position: sticky;
+  top: 0;
+  background: #08131f;
+  z-index: 1;
+  box-shadow: 0 -25px 0 0 #101d2e;
+}
+.trPicker .dbody {
+  padding-top: 0;
+}
+.trPicker .dhead {
+  border: 0;
+}
+.trPicker {
+  height: min(710px, 88dvh);
+}
+#trChoices {
+  margin-top: 10px;
+}
+#trNext {
+  margin-top: 16px;
+  width: 100%;
+}
+@media (min-width: 821px) and (max-width: 1390px) {
+  nav {
+    gap: clamp(11px, 1.6vw, 22px);
+  }
+  .search kbd {
+    display: none;
+  }
+  #top {
+    gap: 12px;
+  }
+}
+@media (min-width: 821px) and (max-width: 1210px) {
+  .search span {
+    display: none;
+  }
+  .search {
+    width: 36px;
+    padding: 0;
+  }
+  .actions {
+    gap: 9px;
+  }
+}
+@media (min-width: 821px) and (max-width: 950px) {
+  nav button svg {
+    display: none;
+  }
+  #top {
+    gap: 5px;
+  }
+}
+@media (min-width: 821px) and (max-height: 810px) {
+  .trHeader {
+    padding-block: 11px;
+  }
+  .trCountry {
+    margin: 0 0 12px;
+    font-size: 28px;
+  }
+  .trTabs {
+    margin-bottom: 10px;
+  }
+  .trProduct img {
+    height: 47px;
+  }
+  .trRow {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 820px) {
+  .trading #panel {
+    max-height: none;
+  }
+  .trading #hint {
+    font-size: 10.5px;
+    bottom: 15px;
+    gap: 6px;
+  }
+  .trading #view {
+    height: clamp(320px, 45dvh, 540px);
+  }
+  .trading #info span {
+    display: none;
+  }
+  .trHeader {
+    padding: 11px 16px 13px;
+  }
+  .trCountry {
+    font-size: 27px;
+    margin: 2px 0 12px;
+  }
+  .trTabs {
+    margin-bottom: 10px;
+  }
+  .trProduct img {
+    width: 55px;
+    height: 47px;
+  }
+  .trProduct small {
+    font-size: 10.5px;
+  }
+  .trProduct strong {
+    font-size: 13px;
+  }
+  #trBody {
+    padding: 13px 16px 20px;
+  }
+  .trPicker .field input {
+    font-size: 16px;
+  }
+  .trPicker .trOption {
+    gap: 6px;
+  }
+  .trOption strong {
+    font-size: 13px;
+  }
+  .trPicker .trOption small {
+    font-size: 10px;
+  }
+  .trVal {
+    font-size: 11px;
+    min-width: 72px;
+  }
+  .trRow {
+    gap: 7px;
+  }
+  .trSource {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 400px) {
+  nav button {
+    font-size: 9px;
+    letter-spacing: -0.1px;
+    min-width: 0;
+  }
+  .trFind {
+    font-size: 10.5px;
+    padding: 8px 6px;
+  }
+  .trRow svg:last-child,
+  .trOption svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  nav button {
+    font-size: 8px;
+  }
+  .trTotal strong,
+  .trAmount {
+    font-size: 18px;
+  }
+}
+#trLeaders {
+  margin: 16px 0 12px;
+  padding: 12px 0 9px;
+  border-block: 1px solid var(--edge);
+}
+#trLeaders > div,
+.trLeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#trLeaders > div {
+  font-size: 12px;
+  color: #a8bdce;
+  margin-bottom: 6px;
+}
+#trLeaders .goldlink {
+  font-size: 11px;
+  gap: 3px;
+}
+.trLeader {
+  padding: 6px 0;
+  font-size: 12px;
+  gap: 10px;
+}
+.trLeader span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.trLeader strong {
+  font-weight: 500;
+  color: #d8e4ef;
+  white-space: nowrap;
+}
+.trLeader:hover span {
+  text-decoration: underline;
+  color: var(--gold);
+}
+.trading #tip {
+  max-width: min(90vw, 420px);
+  line-height: 1.5;
+  font-size: 12px;
+}
+@media (max-width: 820px) {
+  .trading:has(.trDetail) #view {
+    height: clamp(300px, 42dvh, 510px);
+  }
+  .trPair {
+    margin: 11px 0;
+  }
+  .trPartner {
+    padding: 8px 4px;
+    flex-direction: row;
+    font-size: 11px;
+  }
+  .trPartner .flag {
+    width: 21px;
+    height: 15px;
+  }
+  .trPartner span {
+    min-width: 0;
+  }
+  .trading #hint {
+    background: #081622c9;
+    padding: 5px 9px;
+    border-radius: 12px;
+    bottom: 9px;
+  }
+}
+
+@media (max-width: 820px) {
+  html:has(.trading) {
+    scroll-padding-block: 68px calc(70px + env(safe-area-inset-bottom));
+  }
+  .trading {
+    padding-bottom: calc(65px + env(safe-area-inset-bottom));
+  }
+}

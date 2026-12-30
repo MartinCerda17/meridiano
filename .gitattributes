@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+docs/index.html linguist-generated=true
+datos/*.json linguist-generated=true
+fuentes/*.json linguist-generated=true
+LICENCIAS.txt linguist-generated=true
+docs/comercio/*.bin binary linguist-generated=true

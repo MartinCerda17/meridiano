@@ -1,0 +1,18 @@
+<!doctype html><html lang="es-MX"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#070e18"><meta name="description" content="Gira el globo, compara países y descubre cómo se conectan los recursos, la energía y la tecnología. Viaja por la historia de imperios y civilizaciones, conoce dinosaurios y practica con preguntas.">
+<meta property="og:title" content="Meridiano · Atlas interactivo">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explora el mundo en 3D. Viaja en el tiempo y descubre imperios, civilizaciones antiguas y rutas comerciales.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://martincerda17.github.io/meridiano/portada.png">
+<meta property="og:url" content="https://martincerda17.github.io/meridiano/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308101e'/%3E%3Cg fill='none' stroke='%23f3c478' stroke-width='1.6' transform='rotate(22 16 16)'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cellipse cx='16' cy='16' rx='5.5' ry='12'/%3E%3Cpath d='M4 16H28M6 9Q16 14 26 9M6 23Q16 18 26 23'/%3E%3C/g%3E%3C/svg%3E">
+<title>Meridiano · Atlas interactivo</title>
+<link rel="preload" href="atlas/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="{DATOS}"></script>
+<script defer src="{APP}"></script>
+<link rel="preload" href="{TIERRA}" as="script" fetchpriority="low">
+<style>/*CSS*/</style></head>
+<body><noscript>Meridiano necesita JavaScript y WebGL 2 para mostrar el globo interactivo.</noscript><canvas id="stars"></canvas><header id="top"></header>
+<main><div id="view"><canvas id="planet"></canvas><canvas id="labels" tabindex="0" aria-label="Globo interactivo. Usa las flechas para girar, más y menos para cambiar la escala."></canvas><canvas id="fauna" hidden></canvas><section id="tools"></section><div id="legend" hidden></div><div id="zoom"></div><div id="hint"></div><div id="coords"></div><section id="timeline" aria-label="Evolución del comercio" hidden></section><section id="eras" aria-label="Línea del tiempo de los dinosaurios" hidden></section><section id="viaje" hidden aria-label="Línea del tiempo histórica"></section><div id="hxMap" hidden></div></div>
+<aside id="panel" hidden></aside></main><div id="tip" hidden></div><div id="popover" hidden></div><div id="shade" hidden></div><div id="toast" role="status" hidden></div><div id="error"></div></body></html>
