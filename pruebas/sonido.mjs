@@ -45,7 +45,7 @@ try {
   await p.click('[data-do=sound]')
   await wait(500)
   assert.equal(await state(), 'running')
-  // Los catorce finales existen y caben en una pantalla.
+  // Todos los finales existen y caben en una pantalla.
   assert.deepEqual(Object.keys(falls).sort(), atlas.map((d) => d.id).sort())
   for (const [id, [title, text, from]] of Object.entries(falls)) assert(title.length < 52 && text.length > 240 && text.length < 400 && from.length > 1 && from.every((f) => /^https:/.test(f[1])), id)
   for (const [id, d] of Object.entries(VOCES)) {

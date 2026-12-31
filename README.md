@@ -10,15 +10,16 @@
 
 **[Viaja por el Imperio mongol](https://martincerda17.github.io/meridiano/#historia/mongol/1279)** · [Imperios y reinos](https://martincerda17.github.io/meridiano/#historia/imperios) · [Culturas y civilizaciones](https://martincerda17.github.io/meridiano/#historia/civilizaciones)
 
-Gira la Tierra, elige uno de los 26 recorridos y pulsa ▶ para viajar desde el principio. Hay 165 paradas en total. Cambia la velocidad entre 0.5× y 2× o toca un punto del mapa para volver a un hito. Activa la mira para seguir cada lugar de cerca. Toca el pequeño planisferio para girar hacia el otro lado del mundo.
+Gira la Tierra, elige uno de los 30 recorridos y pulsa ▶ para viajar desde el principio. Hay 189 paradas en total. Cambia la velocidad entre 0.5× y 2× o toca un punto del mapa para volver a un hito. Activa la mira para seguir cada lugar de cerca. Toca el pequeño planisferio para girar hacia el otro lado del mundo.
 
 - Al pasar de una fecha a otra, el territorio crece ante tus ojos: columnas a pie, a caballo, en camello, con elefantes o en barco salen hacia las tierras nuevas y el color avanza detrás. Un letrero dice de qué campaña se trata o que la ruta es ilustrativa. **Repetir** la cuenta otra vez y ▶ la pausa. Mira a [Pizarro camino del Cusco](https://martincerda17.github.io/meridiano/#historia/inca/1533).
 - Doce culturas tienen sus ciudades marcadas y una zona aproximada, dibujada a mano: Caral, el valle del Indo, la Creta minoica, los olmecas, Cartago, los mauryas, Teotihuacan, Aksum, el califato abasí, los vikingos, Polinesia y el Estado purépecha.
+- Cuatro historias combinan contornos de una colección histórica con zonas aproximadas: [Alejandro Magno](https://martincerda17.github.io/meridiano/#historia/alejandro/-326), el [califato omeya](https://martincerda17.github.io/meridiano/#historia/omeya/711), los [mogoles de la India](https://martincerda17.github.io/meridiano/#historia/mogoles/1632) y el [Imperio jemer](https://martincerda17.github.io/meridiano/#historia/jemer/1113). La pantalla dice cuál es cuál.
 - Toca **El mundo en el año…** para ver juntos todos los que existían en una fecha. Arrastra la regla desde 3500 a. C. hasta 2000, o empieza en [1500](https://martincerda17.github.io/meridiano/#historia/mundo/1500).
 - Abre [Tenochtitlan en 1521](https://martincerda17.github.io/meridiano/#historia/mexica/1521) y usa **Otra mirada** para pasar al relato español del mismo año. Prueba también [Constantinopla en 1453](https://martincerda17.github.io/meridiano/#historia/romano/1453).
 - En **Vida** encontrarás comida, inventos, lenguas, costumbres, formas de gobierno y cambios políticos. En **Armas** puedes girar un objeto de estudio en 3D y explorar conquistas y resistencias.
-- **La caída** cuenta cómo terminó cada imperio, con sus fuentes a la mano. Las catorce primeras también se escuchan; las de las doce culturas todavía no.
-- **Museo** incluye 47 imágenes ampliables con enlaces a las fichas de las colecciones. Las doce culturas aún no tienen fotografías: ahí se dice en qué museo están sus piezas. El botón de enlace de la cabecera permite compartir una parada con tu clase.
+- **La caída** cuenta cómo terminó cada imperio, con sus fuentes a la mano. Las catorce primeras también se escuchan; las otras dieciséis todavía no.
+- **Museo** incluye 59 imágenes ampliables con enlaces a las fichas de las colecciones. Doce culturas aún no tienen fotografías: ahí se dice en qué museo están sus piezas. El botón de enlace de la cabecera permite compartir una parada con tu clase.
 
 La música es tranquila y empieza con el primer toque. El atlas te saluda una sola vez por visita. El botón de la bocina apaga todo, y el navegador lo recuerda.
 
@@ -88,8 +89,8 @@ npm run abrir
 | --- | --- |
 | `datos`, `flujos`, `mapa` | Series, los 88 millones de registros de comercio y la geometría del globo |
 | `atlas`, `estudio`, `comercio`, `historia` | Países, capas, piezas 3D, preguntas y línea del tiempo del comercio |
-| `imperios`, `siglos`, `dinos` | Los 26 recorridos, el mundo en un año y los dinosaurios |
-| `culturas`, `marcha` | Fuentes, fechas, ciudades y campañas de cada relato; que la marcha corra, se pause, termine y no destelle |
+| `imperios`, `siglos`, `dinos` | Los 30 recorridos, el mundo en un año y los dinosaurios |
+| `culturas`, `marcha` | Fuentes, fechas, ciudades y campañas de cada relato; que la marcha corra, se pause, termine y no destelle, y que un enlace directo encuadre su mapa |
 | `sonido`, `calma` | Música, voz y botón de silencio, y que los puntos de destino respiren despacio |
 | `regreso` | Que «atrás» cierre ventanas, fichas y secciones antes de salir del atlas |
 | `peso`, `archivo` | Tamaño del sitio, fluidez, reposo del globo y apertura con doble clic |

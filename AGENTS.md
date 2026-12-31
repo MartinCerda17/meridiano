@@ -17,7 +17,7 @@ Atlas 3D en español: países, recursos, comercio, imperios y dinosaurios sobre 
 - El globo es un motor propio en WebGL 2, en `src/motor.js`. three.js solo se carga al abrir un objeto en 3D.
 - `src/epocas.js` es la interfaz de Historia y `src/caidas.js` cuenta cómo terminó cada imperio, con sus fuentes. `src/arcos.js` dibuja rutas y destinos: sus círculos respiran despacio, sin destellos.
 - `src/marcha.js` cuenta cómo crece un territorio: `rutas.js` calcula caminos y tinta, `figuras.js` dibuja la gente y los barcos, y `campanas.js` guarda las campañas reales con su fuente (`'imperio añoAnterior añoSiguiente'`). Lo supuesto lleva `ilustra`.
-- `src/culturas.js` son doce relatos con zonas dibujadas a mano en `src/zonas.js`. No son fronteras y la pantalla lo dice. Sus ciudades deben quedar dentro: `npm test -- culturas`.
+- `src/culturas.js` son dieciséis relatos con zonas dibujadas a mano en `src/zonas.js`. No son fronteras y la pantalla lo dice. Cuatro usan además contornos de `docs/epocas/tierras.js`; un nombre no puede estar en los dos lados. Sus ciudades deben quedar dentro: `npm test -- culturas`.
 - `src/comun` (música, voz y botón «atrás») es una copia de Botánica. Se cambia allá y se reparte con `npm run motor`.
 - Una sección cambia su dirección con `write`, de `src/main.js`, nunca con `history` directamente. Lo que se abre encima se cuenta en `depth` y se cierra en `escape`; de ahí sale lo que hace «atrás».
 - Lo que hay en `docs` se genera, incluidos los datos de comercio. `datos` y `scripts` son el origen.

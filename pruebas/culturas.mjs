@@ -1,7 +1,7 @@
 // Historia, sin navegador: que cada relato tenga fuentes, hitos en orden, ciudades dentro de su zona
 // y campañas que correspondan a dos hitos seguidos.
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import atlas from '../src/cronicas.js'
 import culturas from '../src/culturas.js'
 import falls from '../src/caidas.js'
@@ -13,7 +13,12 @@ const abre = (u, que) => assert(/^https?:\/\/[^\s]+\.[^\s]+/.test(u) && new URL(
 const zona = Object.fromEntries(
   Object.entries(zonas).map(([id, z]) => [id, Region.from({ type: 'MultiPolygon', coordinates: z.figuras.map((f) => [[...f, f[0]]]) })]),
 )
-assert(culturas.length >= 10 && culturas.length <= 12, 'Entre diez y doce culturas nuevas')
+// Algunos relatos usan contornos de Historical Basemaps en vez de una zona dibujada a mano.
+const tierras = readFileSync('docs/epocas/tierras.js', 'utf8'),
+  contornos = Object.fromEntries(JSON.parse(tierras.slice(tierras.indexOf('{'), tierras.lastIndexOf(';'))).features.map((f) => [f.properties.id, f]))
+for (const id of Object.keys(contornos)) assert(!zona[id], id + ': es zona y también contorno')
+for (const [id, f] of Object.entries(contornos)) zona[id] = Region.from(f.geometry)
+assert.equal(culturas.length, 16, 'Dieciséis relatos en culturas.js')
 assert.equal(new Set(atlas.map((a) => a.id)).size, atlas.length, 'Dos relatos con el mismo nombre')
 
 for (const a of atlas) {
@@ -24,6 +29,7 @@ for (const a of atlas) {
     assert(texto.length > 40 && texto.length < 260 && sitio, a.id + ': curiosidad «' + texto + '»')
     abre(u, a.id)
   }
+  for (let i = 0; i < a.photos.length; i++) for (const d of ['', 'mini/']) assert(existsSync(`docs/epocas/${d}${a.id}${i}.webp`), `${a.id}: falta la foto ${i}`)
   assert(falls[a.id], a.id + ' sin final')
 }
 
@@ -42,7 +48,7 @@ for (const a of culturas) {
   for (const e of a.trip) {
     assert(e.fuente?.length, `${a.id} ${e.year} sin fuente`)
     e.fuente.forEach((u) => abre(u, a.id + ' ' + e.year))
-    e.geo.forEach((id) => assert(zonas[id]?.nota, `${a.id}: zona ${id}`))
+    e.geo.forEach((id) => assert(zonas[id]?.nota ?? contornos[id]?.properties.nota, `${a.id}: zona ${id}`))
     hitos++
   }
   for (const [name, lat, lon] of a.cities) {

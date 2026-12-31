@@ -19,6 +19,8 @@ await check([1280, 800], async ({ p }) => {
   await go('#historia/mundo/1500')
   await p.waitForFunction(() => window.ATLAS_HISTORICO && document.querySelectorAll('.hxEraRow').length === 8, { timeout: 10000 })
   assert.equal(await text('#hxBig'), '1500')
+  // Recién abierto, el globo pinta también los contornos que llegaron después que las zonas dibujadas.
+  await p.waitForFunction(() => qa.past.look().entero, { timeout: 3000 })
   assert.equal((await p.$$eval('.hxEraRow em', (e) => e.filter((x) => x.textContent.length > 8))).length, 8, 'Cada historia explica su contorno')
   // Todas las historias entran y salen en sus fechas, y su regla coincide con el año.
   const { course } = await p.evaluate(() => {
@@ -44,6 +46,10 @@ await check([1280, 800], async ({ p }) => {
     assert.equal(await p.$$eval('.hxLanes i.lit', (e) => e.length), live.length)
     assert.equal(await p.$$eval('.hxEraRow', (e) => e.length), live.length)
   }
+  // La época del contorno que se anuncia es la de esa historia.
+  await go('#historia/mundo/-301')
+  await p.waitForFunction(() => qa.past.look().year === -301)
+  assert.match(await p.$eval('[data-do="hxGo:alejandro"] em', (e) => e.textContent), /300 a\. C\./)
   await go('#historia/mundo/-1300')
   await p.waitForFunction(() => document.querySelector('#hxBig').textContent === '1300 a. C.')
   await press('hxNext')
@@ -74,7 +80,7 @@ await check([1280, 800], async ({ p }) => {
   await llega()
   for (const [group, count] of [
     ['civilizaciones', 12],
-    ['imperios', 14],
+    ['imperios', 18],
   ]) {
     await go('#historia/' + group)
     await p.waitForFunction((n) => document.querySelectorAll('.hxCard').length === n, {}, count)

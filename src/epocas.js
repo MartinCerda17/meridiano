@@ -53,6 +53,7 @@ const item = (id) => atlas.find((a) => a.id === id)
 const connections = new Map([
   [-525, ['egipto', 'persa']],
   [-480, ['grecia', 'persa']],
+  [-332, ['egipto', 'alejandro']],
   [-146, ['romano', 'cartago']],
   [-30, ['egipto', 'romano']],
   [1258, ['mongol', 'abasi']],
@@ -102,6 +103,10 @@ const alias = {
   vikingos: 'nórdicos noruega dinamarca suecia islandia',
   polinesia: 'maorí hawái rapa nui isla de pascua tonga samoa tahití',
   purepecha: 'purépechas tarascos michoacán mexico',
+  alejandro: 'magno macedonia macedonios helenístico seléucidas ptolomeo',
+  omeya: 'omeyas umayyad damasco córdoba al-ándalus andalus islam árabe españa',
+  mogoles: 'mogol mughal india akbar babur taj mahal shah jahan delhi agra',
+  jemer: 'jemeres khmer camboya angkor wat',
 }
 const src = (a, i = cover[a.id] ?? 0) => 'epocas/' + a.id + i + '.webp'
 // Sin fotografía con licencia libre, la portada es su objeto en 3D.
@@ -112,6 +117,8 @@ const sitios = {
   'uv.mx': 'Universidad Veracruzana', 'unesco.org': 'UNESCO', 'mpg.de': 'Instituto Max Planck', 'au.dk': 'Universidad de Aarhus', 'encyclopedia.com': 'Encyclopedia.com', 'ebsco.com': 'EBSCO',
   'nationalgeographic.org': 'National Geographic', 'vikingeskibsmuseet.dk': 'Museo de Barcos Vikingos', 'canada.ca': 'Parques de Canadá', 'hawaii.edu': 'Universidad de Hawái', 'hokulea.com': 'Hōkūleʻa',
   'brown.edu': 'Universidad Brown', 'stanford.edu': 'Universidad Stanford', 'universalis.fr': 'Universalis', 'un.org': 'ONU', 'lacma.org': 'LACMA', 'tepapa.govt.nz': 'Te Papa', 'eurekalert.org': 'EurekAlert',
+  'nam.ac.uk': 'Museo Nacional del Ejército británico', 'vam.ac.uk': 'Museo Victoria y Alberto', 'fordham.edu': 'Universidad Fordham', 'franpritchett.com': 'Ain-i Akbari', 'tajmahal.gov.in': 'Taj Mahal, sitio oficial',
+  'lumenlearning.com': 'Lumen Learning', 'medievalists.net': 'Medievalists.net',
 }
 function cita(urls) {
   if (!urls?.length) return ''
@@ -178,6 +185,7 @@ export function epocas({
     esTierra,
     retoma = false,
     acabó = 0,
+    pendiente = false,
     pronto
   const event = () => d.trip[step]
   // Las zonas de una cultura comparten color; varios contornos de un imperio se distinguen.
@@ -190,7 +198,7 @@ export function epocas({
     if (!geo.length) return `<span style="--h:${d.color}">Solo se señala el lugar del hito</span>`
     return (
       geo.map((id, i) => `<span style="--h:${color(i)}"><i></i>${notes(id) || 'Cargando contorno…'}</span>`).join('') +
-      (zonal(geo[0]) ? '<small class="hxAprox">Zona aproximada, dibujada a mano. No es una frontera.</small>' : '')
+      (geo.some(zonal) ? '<small class="hxAprox">Zona aproximada, dibujada a mano. No es una frontera.</small>' : '')
     )
   }
   // Planisferio de referencia
@@ -333,7 +341,7 @@ export function epocas({
     if (d.cities) ciudades({ xy, w, h, sprite, stamp, measure, used, puestos })
     return entra
   }
-  // Ciudades principales de las culturas con zona aproximada.
+  // Ciudades principales de los relatos de culturas.js.
   function ciudades({ xy, w, h, sprite, stamp, measure, used, puestos }) {
     let caben = w < 520 ? 4 : 8
     for (const [name, lat, lon] of d.cities) {
@@ -456,8 +464,11 @@ export function epocas({
     )
   // Vista donde cabe todo el territorio de un hito. Los imperios de medio mundo tienen la suya.
   // En el celular se deja aire arriba, para que los botones no tapen el nombre del lugar.
+  // Al entrar por un enlace, los contornos pueden venir en camino: se encuadra cuando llegan.
   function vista(e) {
     const puntos = []
+    pendiente = !e.geo.every(region)
+    if (pendiente) return d.center
     for (const id of e.geo)
       for (const { rings } of region(id).polygons)
         for (const r of rings) for (let i = 0; i < r.length; i += 2 * Math.max(1, Math.floor(r.length / 60))) puntos.push(vec([r[i + 1], r[i]]))
@@ -691,6 +702,7 @@ export function epocas({
     S.calla()
     const e = event()
     const pair = connections.get(e.year)
+    const otras = (d.museum ?? []).filter(([, , url]) => !d.photos.some((f) => f[1] === url))
     const other = pair?.includes(d.id) ? item(pair.find((k) => k !== d.id)) : null
     const pane = [
       `<div class="hxStage"><div class="hxSmall">${date(e)} · Hito ${step + 1} de ${d.trip.length}</div><h2>${e.title}</h2><p>${e.text}</p>${cita(e.fuente)}
@@ -709,8 +721,8 @@ export function epocas({
         `<h3>Para contar en la cena</h3>${d.facts.map((f) => cena(f, false)).join('')}`,
       `<div class="hxModelBox">${b('hxModel', '<img alt="" src="' + D.previews('epoca-' + d.id) + '"><div><small>EXPLORAR EN 3D</small><strong>' + pieces[d.id][0] + '</strong></div>' + I(ChevronRight, 18), 'hxModel')}</div>${parte('Armas y ejércitos', 'arms')}<h3>${d.cities ? 'Cronología' : 'Conquistas y resistencias'}</h3>${d.trip.map(eventButton).join('')}`,
       !d.photos.length
-        ? `<div class="hxSmall">Dónde ver sus piezas</div>${d.museum.map(([name, where, url]) => `<a class="hxPieza" target="_blank" rel="noopener" href="${url}">${I(Landmark, 16)}<span><strong>${name}</strong>${where}</span>${I(ChevronRight, 15)}</a>`).join('')}<p class="hxFine">Todavía no hay fotografías con licencia abierta de esta cultura en la sala. El objeto en 3D es un modelo de estudio.</p>`
-        : `<div class="hxSmall">${d.photos.length} piezas de museo</div><div class="hxGallery">${d.photos.map((photo, i) => `<figure>${media(i)}<figcaption>${photo[0]}</figcaption></figure>`).join('')}</div><p class="hxFine">Toca una obra para ampliarla, leer su procedencia y consultar la ficha original.</p>`,
+        ? `<div class="hxSmall">Dónde ver sus piezas</div>${visitas(d.museum)}<p class="hxFine">Todavía no hay fotografías con licencia abierta de esta cultura en la sala. El objeto en 3D es un modelo de estudio.</p>`
+        : `<div class="hxSmall">${d.photos.length} piezas de museo</div><div class="hxGallery">${d.photos.map((photo, i) => `<figure>${media(i)}<figcaption>${photo[0]}</figcaption></figure>`).join('')}</div><p class="hxFine">Toca una obra para ampliarla, leer su procedencia y consultar la ficha original.</p>${otras.length ? '<div class="hxSmall">También puedes ver</div>' + visitas(otras) : ''}`,
       `<div class="hxSmall">Cómo terminó</div><h2>${falls[d.id][0]}</h2><p class="hxTale" data-cuento="${d.id}">${falls[d.id][1]}</p>
      <div class="hxPair">${S.boton(d.id)}${b('hxStep:' + (d.trip.length - 1), I(MapPin, 16) + 'Último hito', 'hxAction')}</div>${parte('Qué cambió', 'fall')}${d.now ? parte('Qué queda hoy', 'now') : ''}<p class="hxFine">Fuentes: ${falls[d.id][2].map(([name, url]) => `<a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(', ')}.</p>`,
     ][tab]
@@ -721,6 +733,8 @@ export function epocas({
    <div class="hxBody">${pane}<div class="hxBottom">${b('hxInfo', I(Info, 14) + 'Fuentes y mapas', 'hxText') + b('hxMenu', 'Otros viajes' + I(ChevronRight, 14), 'hxText')}</div></div>`
     panel.scrollTop = 0
   }
+  // Piezas en otros museos. Las que ya tienen fotografía no se repiten.
+  const visitas = (list) => list.map(([name, where, url]) => `<a class="hxPieza" target="_blank" rel="noopener" href="${url}">${I(Landmark, 16)}<span><strong>${name}</strong>${where}</span>${I(ChevronRight, 15)}</a>`).join('')
   const parte = (name, k) => `<h3>${name}</h3><p>${d[k]}</p>${cita(d.fuentes?.[k])}`
   const cena = ([text, name, link], titulo = true) =>
     `<div class="hxCena">${I(Utensils, 17)}<span>${titulo ? '<small>Para contar en la cena</small>' : ''}${text} <a target="_blank" rel="noopener" href="${link}">${name}</a></span></div>`
@@ -779,6 +793,9 @@ export function epocas({
     )
   }
   function info() {
+    const areas = d.trip.flatMap((e) => e.geo),
+      zonas = areas.some(zonal),
+      contornos = areas.some((id) => !zonal(id))
     sheet(
       'Cómo leer este viaje',
       `<div class="hxReading"><h3>${d.name}</h3><p>${d.fall}</p>
@@ -786,9 +803,9 @@ export function epocas({
   <p>El punto blanco señala el lugar del hito. Puede estar fuera del territorio, como en un asedio fallido. Los puntos pequeños son paradas anteriores y la línea punteada conecta dos paradas. No reconstruye la ruta real de un ejército.</p>
   <p>Cuando un territorio crece, unas columnas pequeñas marchan hacia las zonas nuevas. Si la campaña se conoce, pasan por sus lugares y el letrero dice cuál es. Si no, la ruta es ilustrativa: va del lugar anterior al centro de cada zona nueva. Las figuras no están a escala ni reproducen uniformes.</p>
   <p>Las áreas en color pueden representar dominio, tributo, reivindicaciones coloniales o un ámbito cultural. Se simplifican costas, enclaves y límites discutidos. El relieve de la Tierra es actual. Toca el planisferio para girar hacia otra región.</p>
-  ${d.cities ? '<p>Esta cultura no tiene todavía un contorno publicado en la sala. Su zona se dibujó a mano alrededor de sus sitios principales: por eso no lleva borde y su orilla se difumina. Las partes más tenues indican trato o influencia, no gobierno. Los cuadritos son sus ciudades.</p>' : ''}
+  ${zonas ? '<p>' + (contornos ? 'Algunas etapas de este recorrido no tienen un contorno confiable en la colección. Su zona' : 'Esta cultura no tiene todavía un contorno publicado en la sala. Su zona') + ' se dibujó a mano alrededor de sus sitios principales: por eso no lleva borde y su orilla se difumina. Las partes más tenues indican trato o influencia, no gobierno.</p>' : ''}${d.cities ? '<p>Los cuadritos son sus ciudades.</p>' : ''}
   <h3>Fuentes de este recorrido</h3>${d.refs.map((r) => ext(r)).join('')}
-  ${d.cities ? '' : ext(['Cartografía · Historical Basemaps', 'https://github.com/aourednik/historical-basemaps'])}
+  ${contornos ? ext(['Cartografía · Historical Basemaps', 'https://github.com/aourednik/historical-basemaps']) : ''}
   ${ext(['Selección y modificaciones de los mapas', 'https://github.com/MartinCerda17/meridiano/blob/main/CARTOGRAFIA.md'])}
   ${d.photos.length ? `<h3>Objetos e imágenes</h3><p>Las fotografías y reproducciones se conservan en el atlas bajo CC0. La ficha de cada obra distingue las piezas de época de las representaciones posteriores.</p>${d.photos.map((a) => ext(a)).join('')}` : ''}</div>`,
     )
@@ -850,6 +867,7 @@ export function epocas({
         if (!active) return
         lands.refresh()
         world.active ? world.refresh() : mapLegend()
+        if (pendiente && !world.active) frame()
         later(rótulo)
       })
       .catch(() => {

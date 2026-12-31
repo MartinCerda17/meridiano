@@ -360,7 +360,62 @@ add("my2", 1200, "Maya city-states", "Algunos centros del Posclásico hacia 1200
 add("ha", -200, "Han Empire", "Han occidental hacia 200 a. C.")
 add("ha2", -1, "Han", "Han occidental hacia 1 a. C.")
 add("ha3", 100, "Han", "Han oriental hacia 100")
-
+add("alx", -323, "Empire of Alexander", "Conquistas de Alejandro hacia 323 a. C.")
+# El mapa de 300 a. C. aún muestra a Antígono, vencido en Ipso en 301. Aquí sus tierras pasan a los vencedores.
+# A Seleuco se le quita lo que cedió a los mauryas hacia 303. Chipre y las ciudades griegas quedan fuera.
+ante = regions(-300, "Kingdom of Antigonus")
+add("alk", -300, "Kingdom of Kassander", "Macedonia y el norte de Grecia, de Casandro")
+save(
+    "all",
+    regions(-300, "Kingdom of Lysimachus").union(
+        ante.intersection(draw(25.9, 36.6, 25.9, 41.5, 33.5, 41.5, 34.5, 39.5, 33.5, 37.4, 32.6, 35.9, 29, 35.9, 28.5, 36.4))
+    ),
+    -300,
+    "Tracia y Asia Menor, de Lisímaco, esquema",
+)
+save(
+    "alp",
+    regions(-300, "Ptolemaic Kingdom").union(
+        ante.intersection(draw(33.9, 30, 33.9, 33.3, 35, 34.6, 35.9, 34.6, 36.7, 33.4, 36.7, 29.5))
+    ),
+    -300,
+    "Egipto y el sur del Levante, de Ptolomeo, esquema",
+)
+save(
+    "als",
+    regions(-300, "Seleucid Kingdom")
+    .union(
+        ante.intersection(
+            draw(33.5, 41.5, 34.5, 39.5, 33.5, 37.4, 32.6, 35.9, 35.2, 35.9, 35, 34.6, 35.9, 34.6, 36.7, 33.4, 36.7, 29.5, 44, 29.5, 44, 41.5)
+        )
+    )
+    .difference(draw(61.8, 24, 63.5, 29, 65.4, 33, 68.3, 35.3, 71, 36.4, 76, 37.5, 76, 22, 61.8, 22)),
+    -300,
+    "De Siria a Bactriana, de Seleuco, esquema",
+)
+# El mapa de 700 conserva a los sasánidas, vencidos en 651, y omite el Magreb: los omeyas van en src/zonas.js.
+# El mapa de 1600 repite el contorno mogol de 1530, que además incluye Cachemira. Este esquema junta lo que Akbar sumó.
+save(
+    "moa",
+    regions(1530, "Mughal Empire|Islamic and Hindu states|Bengal|Rajputana").intersection(
+        draw(64, 38.5, 64, 27, 68, 23.5, 69, 20.5, 74, 20.2, 80, 21.2, 84.5, 20.2, 87.5, 21, 92.6, 21.5, 94, 28, 84, 38.5)
+    ),
+    1530,
+    "Dominios de Akbar y reinos rajputs aliados, hacia 1605, esquema",
+)
+add("mog", 1700, "Mughal Empire", "Dominios mogoles hacia 1700")
+add("je1", 1000, "Khmer Empire", "Dominios jemeres hacia 1000")
+add("je2", 1200, "Khmer Empire", "Dominios y zonas de influencia hacia 1200")
+add("je5", 1200, "Champa City States", "Champa, provincia jemer de 1203 a 1220")
+save(
+    "je6",
+    regions(1200, "Khmer Empire").intersection(
+        draw(101.6, 8, 101.6, 14.3, 102.2, 15.4, 103.4, 16.3, 109, 16.3, 109, 8)
+    ),
+    1200,
+    "Hacia 1296, ya sin Lopburi ni el centro de Tailandia, esquema",
+)
+add("je4", 1400, "Khmer Empire", "Dominios jemeres hacia 1400")
 
 def trim(x):
     if isinstance(x, float):
