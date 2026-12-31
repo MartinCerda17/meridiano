@@ -7,7 +7,8 @@
 //   atlas/placas.js       reparto de placas tectónicas (Dinosaurios)
 //   atlas/objetos.js      modelos 3D con three.js (Recursos e Historia)
 //
-// Comercio (flujos/), Historia (epocas/) y Dinosaurios (dinos/) tienen sus propias carpetas.
+// Comercio (flujos/), Historia (epocas/), Dinosaurios (dinos/) y los estados de cada país (estados/)
+// tienen sus propias carpetas.
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
@@ -15,6 +16,7 @@ import { build } from 'esbuild'
 import { pack } from './scripts/arcos.mjs'
 import { plateMap } from './scripts/placas.mjs'
 import { series } from './scripts/series.mjs'
+import { divisions } from './scripts/divisiones.mjs'
 
 const read = (p) => fs.readFileSync(p, 'utf8'),
   json = (p) => JSON.parse(read(p)),
@@ -73,7 +75,7 @@ const pieces = {
 }
 const data = write(
   'datos.js',
-  'window.D=' + parsed({ ...world, countries: series(world.countries), map: pack(geo), pieces }),
+  'window.D=' + parsed({ ...world, countries: series(world.countries), map: pack(geo), pieces, estados: divisions(parsed) }),
 )
 const app = write('app.js', await bundle({ entryPoints: ['src/inicio.js'] }))
 

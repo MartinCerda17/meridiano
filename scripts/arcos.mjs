@@ -1,5 +1,5 @@
 // Compacta el mapa TopoJSON: las diferencias entre puntos caben casi siempre en un byte.
-export function pack(geo) {
+export function bytes(arcs) {
   const bytes = []
   const number = (n) => {
     n >>>= 0
@@ -9,13 +9,16 @@ export function pack(geo) {
     }
     bytes.push(n)
   }
-  number(geo.arcs.length)
-  for (const arc of geo.arcs) {
+  number(arcs.length)
+  for (const arc of arcs) {
     number(arc.length)
     for (const p of arc) for (const d of p) number((d << 1) ^ (d >> 31))
   }
+  return Buffer.from(bytes).toString('base64')
+}
+export function pack(geo) {
   return {
-    packed: Buffer.from(bytes).toString('base64'),
+    packed: bytes(geo.arcs),
     ...geo.transform,
     shapes: geo.objects.countries.geometries.map((g) => [
       g.id ?? '',

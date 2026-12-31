@@ -1318,6 +1318,133 @@ summary {
 .compareVal + .compareVal strong {
   color: var(--gold);
 }
+/* Estados, provincias y regiones */
+.partsBtn {
+  border-color: #f3c47870;
+  color: var(--gold);
+  gap: 8px;
+}
+#panel.divs .hero {
+  min-height: 128px;
+  padding-top: 52px;
+}
+#panel.divs .heroControl {
+  left: 16px;
+  justify-content: space-between;
+}
+#panel.divs .countryName > div {
+  margin: 0 0 5px;
+}
+#panel.divs .countryName .flag {
+  width: 22px;
+  height: 15px;
+  border-radius: 3px;
+}
+#panel.divs .countryName h1 {
+  font-size: 32px;
+}
+#panel.divs .countryName h1.long {
+  font-size: 25px;
+}
+.partHint {
+  color: #b9c6d6;
+  font-size: 13px;
+  padding: 16px 0 10px;
+}
+.partNote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #d8e0ea;
+  background: #f3c47812;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 9px 12px;
+  margin: 4px 0 12px;
+}
+.partKind {
+  font-size: 13px;
+  color: #b9c6d6;
+  padding-top: 14px;
+}
+.partNote a,
+.divs .cardFoot a {
+  color: var(--gold);
+  white-space: nowrap;
+}
+.partRow {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 8px 7px 4px;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--edge);
+}
+.partRow span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.partRow small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 2px;
+  color: #a9b8ca;
+}
+.partRow b {
+  font-weight: 450;
+  font-size: 12px;
+  color: #a9b8ca;
+  white-space: nowrap;
+}
+.partRow:hover {
+  color: var(--gold);
+  background: #f3c4780d;
+}
+.partRow i,
+.pills.parts i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+.pills.parts {
+  margin: 0;
+}
+.pills.parts button {
+  gap: 8px;
+}
+.stat.twin strong {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: normal;
+  letter-spacing: -0.02em;
+  min-height: 1.6em;
+}
+.stat.twin .flag {
+  width: 24px;
+  height: 17px;
+  border-radius: 3px;
+  flex: none;
+}
+.divs .stat:hover strong,
+.divs .stat:hover .statlabel {
+  color: inherit;
+}
+.divs .cardFoot small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #93a5ba;
+}
+.divs .cardFoot .primary {
+  margin-bottom: 14px;
+}
 @media (max-height: 820px) and (min-width: 821px) {
   :root {
     --nav: 66px;

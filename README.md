@@ -58,9 +58,13 @@ La edición cubre 226 economías o zonas de 2017 a 2024. Hay 5,069 categorías c
 
 Abre **Estudiar** para practicar con cinco preguntas. Cada respuesta incluye una fuente.
 
+## Estados y provincias
+
+Toca un país dos veces, o usa el botón que aparece sobre el mapa, para ver cómo se divide: 176 países y más de tres mil estados, provincias y regiones. Toca uno para conocer su superficie, con quién colinda y qué país mide casi lo mismo. Si un país cambió sus divisiones después del mapa, la ficha lo dice. [Fuentes y criterios](FUENTES.md#estados-provincias-y-regiones).
+
 ## Cómo usarlo
 
-Arrastra para girar, acerca con la rueda o con dos dedos y selecciona un país. Haz clic en una cifra para consultar la serie histórica. El buscador admite nombres, capitales y códigos. Se abre con `/`, `Ctrl K` o `⌘ K`.
+Arrastra para girar, acerca con la rueda o con dos dedos y selecciona un país. Haz clic en una cifra para consultar la serie histórica. El buscador admite nombres, capitales, códigos y estados. Se abre con `/`, `Ctrl K` o `⌘ K`.
 
 El atlas contiene 197 fichas principales y 47 territorios o zonas adicionales, 63 indicadores y 29 temas con modelos ilustrativos. La cobertura varía según el año y la fuente. Los datos incluidos en esta edición abarcan de 2000 a 2025. Las fichas minerales usan la edición de 2026 del USGS.
 
@@ -70,7 +74,7 @@ Descarga el repositorio completo y conserva entera la carpeta `docs/`. Con doble
 
 Para consultar también Comercio, abre **Abrir Meridiano.command** en una Mac o ejecuta `npm run abrir` en cualquier sistema. Ambos necesitan [Node.js 22](https://nodejs.org) o posterior. Hace falta porque el navegador impide que una página abierta con doble clic lea los bloques de datos.
 
-La carpeta `docs/` ocupa cerca de 450 MB y casi todo son los ocho años de comercio. En el sitio web, la primera visita baja unos 2 MB y cada consulta descarga solo los bloques que necesita. Los países guardados se conservan en el navegador.
+La carpeta `docs/` ocupa cerca de 460 MB y casi todo son los ocho años de comercio. En el sitio web, la primera visita baja unos 2 MB y cada consulta descarga solo los bloques que necesita. Los países guardados se conservan en el navegador.
 
 ## Desarrollo
 

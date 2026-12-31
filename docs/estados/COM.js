@@ -1,0 +1,1 @@
+window.ESTADOS_COM=JSON.parse('{"code":"COM","uno":"isla","varios":"islas","m":0,"packed":"Awms1A383gQ+JQgZvwEUByIXEAJCXBs8KwyS2g3I3wQBeQ8ZfYABdS49LnYbMggqPAMiOBY+pwEP6tEN4uIEIDsRJykJQ0hhIDVOASIcLALoAR48UBImJQ/NAVjXAQ==","d":[["Anjouan",0,450.3,[-12.21,44.44,0.071],[[[1]]]],["Gran Comora",0,1028.7,[-11.73,43.32,0.096],[[[2]]]],["Mohéli",0,199.7,[-12.31,43.71,0.048],[[[0]]]]]}')

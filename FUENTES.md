@@ -69,6 +69,15 @@ El mapa usa la silueta de los países de hoy para que se reconozcan. Cada país 
 - Semiconductores. [SIA y BCG](https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf), [TSMC, informe de 2024](https://investor.tsmc.com/sites/ir/annual-report/2024/2024%20Annual%20Report%20E.pdf) y [ASML](https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made). El mapa destaca ejemplos de funciones industriales.
 - Las fortalezas son una selección editorial basada en presencia industrial, desgloses del USGS y posición relativa en indicadores. La selección se puede revisar en [datos.js](src/datos.js). No se asigna una puntuación general de poder. Las ilustraciones 3D son didácticas y no están a escala.
 
+## Estados, provincias y regiones
+
+- Contornos de [Natural Earth, Admin 1 – States, Provinces, 1:10m](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), versión 5.1.1 de 2022, de [dominio público](https://www.naturalearthdata.com/about/terms-of-use/). El archivo se leyó una vez y no está en el repositorio: mide 14.2 MB.
+- [estados.mjs](scripts/estados.mjs) lo une y lo simplifica. En algunos países junta el nivel más fino en la división que la gente conoce: Francia, Italia y Filipinas en regiones, España en comunidades autónomas, Reino Unido en sus cuatro naciones, Irlanda en condados. Las fronteras interiores se simplifican a 0.0035 grados y la costa a 0.011.
+- Los países de menos de 1,000 km² no llevan divisiones, porque no se distinguen ni con el mayor acercamiento.
+- Los nombres en español y el tipo de cada división están en [datos/estados.json](datos/estados.json). Parten de Natural Earth y se revisaron país por país. Cuando un país cambió sus divisiones después de ese mapa, su ficha lo dice y enlaza la fuente.
+- La superficie se calcula con los contornos sin simplificar, sobre una esfera de 6,371 km de radio. Es aproximada: no descuenta lagos y puede diferir de la cifra oficial.
+- Natural Earth dibuja quién administra cada territorio, no quién tiene la razón. Los lugares en disputa llevan una aclaración con su fuente.
+
 ## Geografía e imágenes
 
 - 197 fichas principales, incluidos los 193 miembros de Naciones Unidas, la Santa Sede, Palestina, Taiwán y Kosovo. Se suman 47 territorios y zonas. Los límites son de referencia y la inclusión de una ficha no implica una posición diplomática.

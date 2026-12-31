@@ -62,9 +62,9 @@ export function globe(select, renderLegend) {
     labels = [],
     dpr = 1
   // Valores que se acercan poco a poco a su meta. Así ninguna capa aparece de golpe.
-  const now = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 0, hot: 0, flash: 0, air: 0, costa: 0 },
-    goal = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 1, hot: 0, flash: 0, air: 1, costa: 0 },
-    pace = { listo: 420, thematic: 150, capa: 150, border: 120, sel: 90, hot: 45, flash: 420, air: 300, costa: 90 }
+  const now = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 0, hot: 0, flash: 0, air: 0, costa: 0, div: 0, part: 0 },
+    goal = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 1, hot: 0, flash: 0, air: 1, costa: 0, div: 0, part: 0 },
+    pace = { listo: 420, thematic: 150, capa: 150, border: 120, sel: 90, hot: 45, flash: 420, air: 300, costa: 90, div: 260, part: 130 }
 
   function resize() {
     w = node.clientWidth
@@ -98,11 +98,13 @@ export function globe(select, renderLegend) {
     pad = 3
   const paper = document.createElement('canvas'),
     pen = paper.getContext('2d')
-  // Une regiones en una textura. «parts» es [[región, color], …].
-  function area(parts, { most = 2048, sharp = 230 } = {}) {
+  // Une regiones en una textura. «parts» es [[región, color], …]. Con «inside» se recortan con la costa de
+  // esas otras regiones y «grow» las ensancha antes, en grados: así dos mapas de distinto detalle encajan
+  // sin dejar una orilla vacía. «minus» quita a los vecinos lo que creció de más.
+  function area(parts, { most = 2048, sharp = 230, inside, minus = [], grow = 0, edges = true } = {}) {
     let box
     const placed = parts.map(([r, color]) => {
-      const m0 = (r.zona?.orilla ?? 0) * 1.6,
+      const m0 = (r.zona?.orilla ?? 0) * 1.6 + grow,
         b = [r.box[0] - m0 * 1.3, r.box[1] - m0, r.box[2] + m0 * 1.3, r.box[3] + m0]
       let shift = 0
       if (box) shift = Math.round(((box[0] + box[2]) / 2 - (b[0] + b[2]) / 2) / 360) * 360
@@ -124,6 +126,23 @@ export function globe(select, renderLegend) {
       sy = (ch - pad * 2) / tall
     paper.width = cw
     paper.height = ch
+    const cut = (list) => {
+      pen.beginPath()
+      for (const r of list) {
+        const shift = Math.round(((W + E) / 2 - (r.box[0] + r.box[2]) / 2) / 360) * 360
+        r.trace(pen, W - pad / sx, N + pad / sy, sx, sy, shift)
+      }
+    }
+    if (grow) {
+      pen.lineWidth = grow * 2 * sy
+      pen.lineJoin = 'round'
+      for (const [r, color, shift] of placed) {
+        pen.beginPath()
+        r.trace(pen, W - pad / sx, N + pad / sy, sx, sy, shift)
+        pen.strokeStyle = color
+        pen.stroke()
+      }
+    }
     for (const [r, color, shift] of placed) {
       if (r.zona) {
         blot(r, color, W - pad / sx, N + pad / sy, sx, sy, shift)
@@ -134,8 +153,22 @@ export function globe(select, renderLegend) {
       pen.fillStyle = color
       pen.fill('evenodd')
     }
+    if (minus.length) {
+      pen.globalCompositeOperation = 'destination-out'
+      // Uno por uno: dos vecinos encimados no deben anularse.
+      for (const r of minus) {
+        cut([r])
+        pen.fill('evenodd')
+      }
+    }
+    if (inside) {
+      pen.globalCompositeOperation = 'destination-in'
+      cut(inside)
+      pen.fill('evenodd')
+    }
+    pen.globalCompositeOperation = 'source-over'
     const tex = M.image(paper, { mips: true, flat: true }),
-      points = strokes(placed.flatMap(([r]) => (r.zona ? [] : r.lines)))
+      points = edges ? strokes(placed.flatMap(([r]) => (r.zona ? [] : r.lines))) : []
     return {
       tex,
       box: [((W + E) / 2) * rad, (N + pad / sy) * rad, sx / (cw * rad), sy / (ch * rad)],
@@ -264,7 +297,7 @@ export function globe(select, renderLegend) {
   }
   function release(a) {
     if (!a) return
-    M.gl.deleteTexture(a.tex)
+    if (a.tex) M.gl.deleteTexture(a.tex)
     if (a.lines) M.drop(a.lines)
   }
   function nation(code) {
@@ -284,6 +317,92 @@ export function globe(select, renderLegend) {
           break
         }
     return a
+  }
+
+  // Estados y provincias del país elegido: un mosaico, sus fronteras interiores y el que está elegido.
+  // Mientras se ve, lo que se toca dentro del país son sus divisiones. Se nombran «·» y su número.
+  const GROW = 0.09
+  let parts = null
+  const split = () => (parts && parts.code === active && !historical && !scenario && !onProject && !(ma > 0) ? parts : null)
+  // Lado aproximado en la pantalla de algo que mide «km2».
+  const side = (km2) => (Math.sqrt(km2) * R) / 6371
+  function forget(k) {
+    if (!parts?.[k]) return
+    release(parts[k])
+    parts[k] = null
+  }
+  function divide(set, onPart) {
+    if (parts) {
+      M.drop(parts.lines)
+      for (const k of ['all', 'one', 'over']) forget(k)
+    }
+    parts = null
+    now.div = now.part = goal.div = goal.part = 0
+    if (set) {
+      parts = {
+        ...set,
+        onPart,
+        all: area(set.list.map((d) => [d.region, d.color]), { inside: lookup[set.code], grow: GROW, edges: false }),
+        lines: M.lines(strokes(set.inner)),
+        one: null,
+        over: null,
+        chosen: -1,
+        hover: -1,
+      }
+      goal.div = 1
+    }
+    seen.clear()
+    clear()
+  }
+  function choose(i) {
+    if (!parts || parts.chosen === i) return
+    forget('one')
+    parts.chosen = i
+    now.part = goal.part = 0
+    if (i >= 0) {
+      const d = parts.list[i],
+        [w, s, e, n] = d.region.box,
+        near = parts.list.filter((x) => x !== d && x.region.box[0] < e + 1 && x.region.box[2] > w - 1 && x.region.box[1] < n + 1 && x.region.box[3] > s - 1)
+      parts.one = area([[d.region, '#fff']], { inside: lookup[parts.code], minus: near.map((x) => x.region), grow: GROW, edges: false })
+      parts.one.lines = d.inner.length ? M.lines(strokes(d.inner)) : null
+      goal.part = 1
+    }
+    point('')
+    hint(-1)
+    paint()
+  }
+  // Contorno de la división que está bajo el cursor.
+  function hint(i) {
+    if (!parts || parts.hover === i) return
+    if (parts.over) M.drop(parts.over.lines)
+    parts.over = null
+    parts.hover = i
+    if (i >= 0 && i !== parts.chosen) parts.over = { lines: M.lines(strokes(parts.list[i].region.lines)) }
+    paint()
+  }
+  function partAt(u, v, reach) {
+    const { list } = parts
+    // Las más pequeñas, como una capital, se tocan cerca de su centro aunque midan unos cuantos pixeles.
+    let near = reach,
+      best = -1
+    for (const d of list) {
+      if (side(d.km2) > 15) continue
+      const [a, b, z] = view.xy(d.p),
+        far = Math.hypot(a - u, b - v)
+      if (z > 0 && far < near) {
+        near = far
+        best = d.i
+      }
+    }
+    if (best >= 0) return best
+    // En la orilla del mar los dos mapas pueden diferir unos pixeles: se prueba también alrededor.
+    for (const r of [0, 4, 8])
+      for (let k = 0; k < (r ? 8 : 1); k++) {
+        const at = view.where(u + r * Math.cos((k * Math.PI) / 4), v + r * Math.sin((k * Math.PI) / 4)),
+          hit = at && list.find((d) => d.region.contains(at[1], at[0]))
+        if (hit) return hit.i
+      }
+    return -1
   }
 
   let getValue, onProject, onPick, onHit, importColor
@@ -357,8 +476,10 @@ export function globe(select, renderLegend) {
     if (settle || (ma > 0 && past)) scene = past?.set(ma, !!settle) ?? null
     const deep = clamp(ma / 14, 0, 1) * (past ? 1 : 0)
     const show = !historical && !scenario
-    const a = show && active ? nation(active) : null,
-      b = show && hover && hover !== active ? nation(hover) : null
+    const set = split(),
+      one = set?.one,
+      a = show && active ? nation(active) : null,
+      b = show && hover && hover !== active ? nation(hover) : (set?.over ?? null)
     const near = view.R * dpr > 1500
     if (near && !detailed) detailed = M.lines(strokes(land.arcs))
     const edge = (layer ? THEME : BORDER).slice()
@@ -366,15 +487,23 @@ export function globe(select, renderLegend) {
     const sel = now.sel,
       tint = layer ? ink('#ffdd8721') : importColor ? ink('#38d8b89f') : ink('#ffb538ce')
     tint[3] *= sel
+    // Con sus estados a la vista, el país deja el dorado y se vuelve un mosaico que deja ver el relieve.
+    const field = set?.all ?? a,
+      paint0 = set ? [1, 1, 1, 0.5 * now.div] : tint,
+      gold = [...ink('#ffb538').slice(0, 3), 0.86 * now.part],
+      fill1 = one ? gold : b?.tex ? [1, 0.973, 0.831, 0.24 * now.hot] : [0, 0, 0, 0],
+      zone1 = one ?? (b?.tex ? b : null)
     const s = {
       lines: [
         { data: grid, width: 0.65, channel: [1, 0, 0, 0] },
         edge[3] > 0.01 && { data: near ? detailed : coarse, width: zoom > 2 ? 1 : 0.81, channel: [0, 1, 0, 0] },
-        a && { data: a.lines, width: 1.7, channel: [0, 0, 1, 0] },
+        set && { data: set.lines, width: zoom > 2 ? 1.05 : 0.8, channel: [0, 0.95 * now.div, 0, 0] },
+        a && { data: a.lines, width: set ? 1.35 : 1.7, channel: [0, 0, 1, 0] },
+        one?.lines && { data: one.lines, width: 1.8, channel: [0, 0, now.part, 0] },
         b && { data: b.lines, width: 1.15, channel: [0, 0, 0, 1] },
       ].filter(Boolean),
       line0: a ? ink(importColor ? '#8ff9e6' : '#ffdb70') : [0, 0, 0, 0],
-      line1: b ? [...ink('#fff2b6').slice(0, 3), now.hot] : [0, 0, 0, 0],
+      line1: b ? [...ink('#fff2b6').slice(0, 3), b.tex ? now.hot : 1] : [0, 0, 0, 0],
       uniforms: {
         listo: now.listo,
         thematic: now.thematic,
@@ -388,13 +517,13 @@ export function globe(select, renderLegend) {
         glow: now.air,
         grid: GRID,
         border: edge,
-        ink0: a ? tint : [0, 0, 0, 0],
-        ink1: b ? [1, 0.973, 0.831, 0.24 * now.hot] : [0, 0, 0, 0],
-        z0: a?.tex,
-        z1: b?.tex,
-        box0: a?.box || [0, 0, 1, 1],
-        box1: b?.box || [0, 0, 1, 1],
-        shine0: a ? [...ink(importColor ? '#54ead3' : '#ff9f12').slice(0, 3), 1.35 * sel + 2.4 * now.flash] : [0, 0, 0, 0],
+        ink0: a ? paint0 : [0, 0, 0, 0],
+        ink1: fill1,
+        z0: field?.tex,
+        z1: zone1?.tex,
+        box0: field?.box || [0, 0, 1, 1],
+        box1: zone1?.box || [0, 0, 1, 1],
+        shine0: a ? [...ink(importColor ? '#54ead3' : '#ff9f12').slice(0, 3), (set ? 0.75 : 1.35) * sel + 2.4 * now.flash] : [0, 0, 0, 0],
         shine1: [1, 0.9, 0.6, 0.35 * now.hot],
         rim: 0,
         spread: 1,
@@ -448,10 +577,14 @@ export function globe(select, renderLegend) {
     lastNames = t
     let changing = false
     labels = []
-    const tag = c && view.xy(c.p)
+    // Con sus estados a la vista, el letrero es del estado elegido; de lejos vuelve a ser el del país.
+    const set = split(),
+      inside = set && side(C[active].area) > 130,
+      mark = inside ? (set.chosen >= 0 ? { ...set.list[set.chosen], id: '·' + set.chosen } : null) : c
+    const tag = mark && view.xy(mark.p)
     if (tag && tag[2] > 0.05 && tag[0] > -8 && tag[0] < w + 8 && tag[1] > -5 && tag[1] < h + 5) {
       const [a, b] = tag,
-        ww = measure(c.name, '600 14px Inter', '0px') + 54,
+        ww = measure(mark.name, '600 14px Inter', '0px') + (mark.iso ? 54 : 30),
         left = a > ww + 50,
         tx = clamp(left ? a - ww - 42 : a + 42, 6, Math.max(6, w - ww - 6)),
         ty = clamp(b - 37, 4, h - 39)
@@ -479,17 +612,17 @@ export function globe(select, renderLegend) {
         disc(4.7, '#fffcee', '#ffb926', 2)
       })
       stamp(pin, a - 22, b - 22)
-      let f = flags.get(c.id)
-      if (!f) {
+      let f = mark.iso && flags.get(mark.id)
+      if (mark.iso && !f) {
         f = new Image()
         f.onload = () => {
-          sprites.delete('tag' + c.id)
+          sprites.delete('tag' + mark.id)
           paint()
         }
-        f.src = D.flag(c.iso)
-        flags.set(c.id, f)
+        f.src = D.flag(mark.iso)
+        flags.set(mark.id, f)
       }
-      const plate = sprite('tag' + c.id, ww + 32, 66, (k) => {
+      const plate = sprite('tag' + (inside ? active : '') + mark.id, ww + 32, 66, (k) => {
         k.translate(16, 16)
         k.shadowColor = '#0008'
         k.shadowBlur = 14
@@ -502,7 +635,7 @@ export function globe(select, renderLegend) {
         k.lineWidth = 1.1
         k.strokeStyle = '#f3cb78'
         k.stroke()
-        if (f.naturalWidth) {
+        if (f?.naturalWidth) {
           k.save()
           k.beginPath()
           k.roundRect(11, 10, 21, 14, 2)
@@ -512,14 +645,15 @@ export function globe(select, renderLegend) {
         }
         k.font = '600 14px Inter'
         k.fillStyle = '#ffdd95'
-        k.fillText(c.name, 39, 17.5)
+        k.fillText(mark.name, mark.iso ? 39 : 15, 17.5)
       })
       stamp(plate, tx - 16, ty - 16)
-      labels.push([tx, ty, tx + ww, ty + 34, c.id])
+      labels.push([tx, ty, tx + ww, ty + 34, mark.id])
     }
     if (!showNames) return false
     const tight = w < 550,
       extra = (zoom > 1.6 ? 1 : 0) - (tight ? 1.6 : 0)
+    if (inside) changing = partNames(set, boxes, step) || changing
     for (const c of items) {
       if (c.id === active || !c.area) continue
       const [u, v, z] = view.xy(c.p),
@@ -605,6 +739,75 @@ export function globe(select, renderLegend) {
     ctx.globalAlpha = 1
     return changing
   }
+  // Un nombre en un renglón o partido en dos, por el espacio o guion más cercano a la mitad.
+  function breaks(name) {
+    const cuts = [...name.matchAll(/ |-/g)].map((m) => m.index).filter((i) => i > 2 && i < name.length - 3)
+    if (!cuts.length || name.length < 9) return [[name]]
+    const at = cuts.reduce((a, b) => (Math.abs(b - name.length / 2) < Math.abs(a - name.length / 2) ? b : a))
+    return [[name], [name.slice(0, name[at] === '-' ? at + 1 : at), name.slice(at + 1)]]
+  }
+  // Los nombres de los estados aparecen cuando caben dentro de su propio contorno.
+  function partNames(set, boxes, step) {
+    let changing = false
+    for (const d of set.order ?? (set.order = set.list.toSorted((a, b) => b.km2 - a.km2))) {
+      if (d.i === set.chosen) continue
+      const key = '·' + d.i,
+        before = seen.get(key) || 0,
+        [u, v, z] = view.xy(d.p),
+        size = clamp(9.4 + side(d.km2) / 60, 9.6, 12.5),
+        font = '560 ' + size.toFixed(1) + 'px Inter'
+      let box = null,
+        rows
+      if (z > 0.2 && u > 8 && u < w - 8 && v > 10 && v < h - 10) {
+        // «room» es la distancia del centro a su frontera más cercana, en grados.
+        const wide = Math.max(d.room * rad * R * 3.1, side(d.km2) * 0.92),
+          tall = d.room * rad * R * 1.9
+        // Un nombre largo se intenta en un renglón y luego en dos.
+        for (rows of (d.rows ??= breaks(d.name))) {
+          const ww = Math.max(...rows.map((t) => measure(t, font, '0px'))),
+            hh = size * (1.18 * rows.length - 0.18)
+          if (ww + 4 > wide || hh > tall) continue
+          const a = u - ww / 2,
+            b = v - hh / 2
+          if (boxes.some((k) => a < k[2] + 3 && b < k[3] + 3 && a + ww > k[0] - 3 && b + hh > k[1] - 3)) continue
+          box = [a, b, a + ww, b + hh]
+          break
+        }
+      }
+      // Mientras se desvanece conserva la forma que tenía.
+      if (box) d.shown = rows
+      else rows = d.shown ?? [d.name]
+      const alpha = box ? Math.min(1, before + step) : before - step
+      if (alpha !== before && (box || before)) changing = true
+      if (alpha <= 0) {
+        seen.delete(key)
+        continue
+      }
+      seen.set(key, alpha)
+      if (box) {
+        boxes.push(box)
+        labels.push([box[0] - 2, box[1] - 3, box[2] + 2, box[3] + 3, key])
+      }
+      const s = sprite(active + key + size.toFixed(1) + rows.length, Math.max(...rows.map((t) => measure(t, font, '0px'))) + 14, size * 1.18 * rows.length + 14, (k) => {
+        k.font = font
+        k.textAlign = 'center'
+        k.shadowColor = '#010814'
+        k.shadowBlur = 4
+        k.lineWidth = 2.4
+        k.strokeStyle = '#05101b99'
+        const cx = k.canvas.width / dpr / 2,
+          cy = k.canvas.height / dpr / 2,
+          at = (i) => cy + (i - (rows.length - 1) / 2) * size * 1.18
+        rows.forEach((t, i) => k.strokeText(t, cx, at(i)))
+        k.fillStyle = '#fbfaf4'
+        rows.forEach((t, i) => k.fillText(t, cx, at(i)))
+      })
+      ctx.globalAlpha = alpha * 0.96
+      stamp(s, u - s.w / 2, v - s.h / 2)
+    }
+    ctx.globalAlpha = 1
+    return changing
+  }
   const oceans = [
     [-16, -105, 'Pacífico'],
     [-18, -22, 'Atlántico'],
@@ -665,7 +868,12 @@ export function globe(select, renderLegend) {
         hit = c.id
       }
     }
-    return hit || land.countries.find((r) => r.code && r.contains(pt[1], pt[0]))?.code
+    const code = hit || land.countries.find((r) => r.code && r.contains(pt[1], pt[0]))?.code
+    if ((!code || code === active) && split() && side(C[active].area) > 130) {
+      const i = partAt(u, v, e.pointerType === 'mouse' ? 8 : 13)
+      if (i >= 0) return '·' + i
+    }
+    return code
   }
   function point(code) {
     if (code === hover) return
@@ -681,6 +889,7 @@ export function globe(select, renderLegend) {
   }
   function clear() {
     point('')
+    hint(-1)
     out.style.cursor = 'grab'
     $('tip').hidden = true
     paint()
@@ -861,12 +1070,17 @@ export function globe(select, renderLegend) {
       nextHover = e.timeStamp + 15
       const rect = out.getBoundingClientRect(),
         target = onHit?.(e.clientX - rect.left, e.clientY - rect.top),
-        c = target ? null : pick(e),
+        found = target ? null : pick(e),
+        part = found?.[0] === '·' ? parts.list[+found.slice(1)] : null,
+        c = part ? null : found,
         tip = $('tip')
       point(c || '')
-      out.style.cursor = target || c ? 'pointer' : 'grab'
+      hint(part ? part.i : -1)
+      out.style.cursor = target || c || part ? 'pointer' : 'grab'
       const text = target
         ? target.tip
+        : part
+          ? part.name
         : c && (layer || c !== active)
           ? C[c].name + (layer && getValue ? ' · ' + getValue(c) : '')
           : ''
@@ -890,6 +1104,7 @@ export function globe(select, renderLegend) {
         hit = onHit?.(e.clientX - rect.left, e.clientY - rect.top)
       vel = [0, 0]
       if (hit) onPick(hit)
+      else if (c?.[0] === '·') parts.onPart(+c.slice(1))
       else if (c) select(c)
     } else if (e.timeStamp - d.t > 80 || reduce) vel = [0, 0]
     wake()
@@ -1044,6 +1259,18 @@ export function globe(select, renderLegend) {
       showNames = v
       seen.clear()
       paint()
+    },
+    // Estados y provincias. «onPart» recibe el número de la división que alguien toca.
+    divide,
+    choose,
+    // Acomoda la cámara para que un recuadro [oeste, sur, este, norte] ocupe «part» de la vista.
+    fit([W, S, E, N], part = 0.86, duration = 900) {
+      const a = (S + N) / 2,
+        // Hacia los polos un recuadro se angosta: cuenta su lado más ancho.
+        wide = ((E - W) / 2) * Math.cos(Math.min(Math.abs(S), Math.abs(N), S * N < 0 ? 0 : 90) * rad),
+        half = (d) => Math.sin(Math.min(d, 80) * rad),
+        k = Math.min((w * part) / 2 / half(Math.max(wide, 0.05)), (h * part * 0.92) / 2 / half(Math.max((N - S) / 2, 0.05)))
+      aim(a, (W + E) / 2, clamp(k / base, 1, 30), duration)
     },
     bump,
     reset() {

@@ -7,6 +7,7 @@ import { globe } from './globo.js'
 import { showModel, stop, thumbnails } from './objetos.js'
 import { regreso } from './comun/regreso.js'
 import { pieces } from './piezas.js'
+import { divided, howMany, divisions, directory as places, frame } from './estados.js'
 import {
   C,
   all,
@@ -151,6 +152,9 @@ const state = {
   filter: 'Todos',
   cat: 'Todos',
   full: 'Economía',
+  // Estados y provincias: el mapa abierto y el número de la división elegida.
+  divs: null,
+  part: -1,
 }
 try {
   state.saved = JSON.parse(localStorage.getItem('meridiano.star') || '[]').filter((x) => C[x])
@@ -257,6 +261,7 @@ function tools() {
   $('tools').innerHTML =
     b('layers', I(Layers, 17) + '<span>Capas del mapa</span>' + I(ChevronDown, 15), 'glass layers') +
     icon('random', Shuffle, 'Descubrir un país al azar', 'glass surprise', 17)
+  pill()
   $('zoom').innerHTML =
     '<div class="glass zoomGroup">' +
     icon('plus', Plus, 'Acercar', '', 19) +
@@ -271,6 +276,14 @@ function tools() {
       'beforeend',
       '<div id="info">' + b('about', I(Info, 15) + '<span>Fuentes y método</span>') + '</div>',
     )
+}
+// Botón sobre el mapa para entrar a los estados del país elegido.
+function pill() {
+  $('parts')?.remove()
+  const n = state.c && divided(state.c.id)
+  if (!n || state.tab === 'Estados' || section() !== 'explore') return
+  $('tools').insertAdjacentHTML('beforeend', b('parts', I(Map, 16) + '<span>' + (n[2] ? 'Ver ' + n[1] : howMany(state.c.id)) + '</span>', 'glass partsBtn', 'Ver las divisiones de ' + state.c.name))
+  $('tools').lastElementChild.id = 'parts'
 }
 let count = 0
 function spark(c, k, color = '#67d5be') {
@@ -435,7 +448,10 @@ function mark(c) {
 function country(reset = true) {
   const c = state.c
   card.hidden = !c
+  card.classList.toggle('divs', !!c && state.tab === 'Estados')
+  pill()
   if (!c) return
+  if (state.tab === 'Estados') return partsCard(reset)
   const extra = !['Resumen', 'Economía', 'Educación'].includes(state.tab)
   const tabBar =
     ['Resumen', 'Economía', 'Educación']
@@ -502,6 +518,163 @@ function country(reset = true) {
   if (reset) card.scrollTop = 0
   if (!reset && q('.scrollRows')) q('.scrollRows').scrollTop = old
 }
+// ---------- Estados, provincias y regiones
+const onParts = () => state.tab === 'Estados'
+function partsCard(reset = true) {
+  const c = state.c,
+    set = state.divs,
+    x = set?.list[state.part],
+    [n] = divided(c.id),
+    name = x ? x.name : howMany(c.id),
+    km = (v) => fmt(v, v < 10 ? 1 : 0) + ' km²'
+  const head =
+    '<div class="hero slim ' +
+    (D.img[c.id] ? 'photo' : 'fabric') +
+    '"><div class="heroImage" style="background-image:url(' +
+    (D.img[c.id] || D.flag(c.iso)) +
+    ')"></div><div class="heroControl">' +
+    icon(x ? 'partAll' : 'tab:Resumen', ArrowLeft, x ? 'Ver toda la lista' : 'Volver a la ficha', 'round', 18) +
+    icon('closeCountry', X, 'Cerrar ficha', 'round', 18) +
+    '</div><div class="countryName"><div>' +
+    flag(c) +
+    esc(c.name) +
+    '</div><h1 aria-live="polite" class="' +
+    (name.length > 20 ? 'long' : 'medium') +
+    '">' +
+    esc(name) +
+    '</h1></div></div>'
+  let body = '<p class="empty">Abriendo el mapa…</p>'
+  if (x) {
+    const twin = lookalike(x.km2, c)
+    body =
+      '<div class="stats">' +
+      fact('Superficie', km(x.km2), 'aproximada') +
+      fact('Del país', (x.share < 0.01 ? '<1' : fmt(x.share * 100, x.share < 0.1 ? 1 : 0)) + ' %', 'por superficie') +
+      fact('Por tamaño', x.rank + '.º', 'de ' + n) +
+      (twin ? fact('Mide casi como', flag(twin) + esc(twin.name), km(twin.area), 'twin') : fact('Tipo', esc(x.type), '', 'twin')) +
+      '</div>' +
+      (x.other && twin ? '<p class="partKind">Es ' + esc(x.type) + '.</p>' : '') +
+      (x.notice ? '<p class="partNote">' + esc(x.notice[0]) + ' ' + ext([x.notice[1], x.notice[2]]) + '</p>' : '') +
+      (x.next.size
+        ? '<div class="subhead"><h3>Junto a</h3></div><div class="pills parts">' +
+          [...x.next].map((k) => b('part:' + k, '<i style="background:' + set.list[k].color + '"></i>' + esc(set.list[k].name))).join('') +
+          '</div>'
+        : '')
+  } else if (set)
+    body =
+      '<p class="partHint">Toca el mapa o elige de la lista.</p>' +
+      (set.nota ? '<p class="partNote">' + esc(set.nota) + ' ' + ext(set.fuente) + '</p>' : '') +
+      '<div class="scrollRows partRows">' +
+      set.list
+        .map((d) =>
+          b(
+            'part:' + d.i,
+            '<i style="background:' + d.color + '"></i><span>' + esc(d.name) + (d.other ? '<small>' + esc(d.type) + '</small>' : '') + '</span><b>' + km(d.km2) + '</b>',
+            'partRow',
+          ),
+        )
+        .join('') +
+      '</div>'
+  const list = card.querySelector('.partRows')
+  if (list) state.partScroll = list.scrollTop
+  card.innerHTML =
+    head +
+    '<div class="countryBody">' +
+    body +
+    '</div><div class="cardFoot">' +
+    (x ? b('partAll', I(Map, 17) + 'Ver toda la lista', 'primary') : '') +
+    '<small>Mapa de ' +
+    ext(['Natural Earth, 2022', 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/']) +
+    ' Superficie calculada con ese mapa.</small></div>'
+  if (reset) card.scrollTop = 0
+  if (q('.partRows')) q('.partRows').scrollTop = state.partScroll || 0
+}
+const fact = (label, value, small, cls = '') =>
+  '<div class="stat ' + cls + '"><span class="statlabel">' + label + '</span><strong>' + value + '</strong><span class="statbottom"><small>' + small + '</small></span></div>'
+// El país con la superficie más parecida, si la diferencia es menor a una décima parte.
+function lookalike(km2, own) {
+  let best = null,
+    gap = 0.1
+  for (const c of all) {
+    if (c === own || !c.main || c.area < 300) continue
+    const d = Math.abs(c.area / km2 - 1)
+    if (d < gap) {
+      gap = d
+      best = c
+    }
+  }
+  return best
+}
+function openParts(code, wanted = null) {
+  if (!divided(code)) return select(code)
+  if (state.c !== C[code] || section() !== 'explore' || modal) select(code)
+  if (state.layer) layer('')
+  state.tab = 'Estados'
+  state.divs = null
+  state.part = -1
+  state.partScroll = 0
+  write('#estados/' + code)
+  country()
+  divisions(code).then(
+    (set) => {
+      if (state.c !== C[code] || !onParts() || state.divs) return
+      state.divs = set
+      G.divide(set, (i) => showPart(i, false))
+      const x = set.list.find((d) => d.slug === wanted) ?? set.list[wanted]
+      if (x) showPart(x.i)
+      else {
+        country()
+        G.fit(set.box)
+      }
+      track()
+    },
+    () => {
+      if (state.c !== C[code] || !onParts()) return
+      closeParts()
+      country()
+      toast('No se pudo abrir el mapa. Revisa tu conexión')
+    },
+  )
+}
+// «fly» acerca la cámara: al tocar el mapa no hace falta, porque ya se está viendo.
+function showPart(i, fly = true) {
+  const set = state.divs,
+    x = set?.list[i]
+  if (!x) return
+  music.toca(1)
+  state.part = i
+  G.choose(i)
+  write('#estados/' + set.code + '/' + x.slug)
+  country()
+  if (fly) {
+    G.fit(near(frame(x), set.box))
+    if (innerWidth <= 820) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  track()
+}
+// Recuadro de una división con aire alrededor, para que se vea con quién colinda.
+function near([w, s, e, n], [W, S, E, N]) {
+  const x = Math.max((e - w) * 0.55, Math.min(1.2, (E - W) * 0.09)),
+    y = Math.max((n - s) * 0.55, Math.min(1, (N - S) * 0.09))
+  return [w - x, s - y, e + x, n + y]
+}
+function allParts() {
+  state.part = -1
+  G.choose(-1)
+  write('#estados/' + state.c.id)
+  country()
+  G.fit(state.divs.box)
+  track()
+}
+function closeParts() {
+  if (!onParts()) return
+  state.tab = 'Resumen'
+  state.divs = null
+  state.part = -1
+  G.divide(null)
+  write('')
+  track()
+}
 function geoInfo(c) {
   return (
     '<div class="geoInfo"><span>Superficie de referencia<b>' +
@@ -515,6 +688,9 @@ function select(code, zoom = false) {
   if (!C[code]) return
   trading?.leave()
   close()
+  closeParts()
+  // El segundo toque sobre el mismo país abre sus estados.
+  if (zoom && divided(code)) return openParts(code)
   music.toca(1)
   state.c = C[code]
   state.tab = 'Resumen'
@@ -614,6 +790,8 @@ function escape() {
   else if (past.active) act('explore')
   else if (dinos.active) dinos.escape() || act('explore')
   else if (trading.active) act('explore')
+  else if (onParts() && state.part >= 0) allParts()
+  else if (onParts()) act('tab', 'Resumen')
   else if (state.c) act('closeCountry')
 }
 // El botón «atrás» del navegador hace lo mismo, una capa a la vez, y solo sale del atlas cuando no queda nada abierto.
@@ -621,7 +799,8 @@ const depth = () =>
   (modal ? 1 + historyStack.length : 0) +
   (section() === 'explore' ? 0 : 1) +
   (dinos?.active && dinos.deep ? 1 : 0) +
-  (state.c ? 1 : 0)
+  (state.c ? 1 : 0) +
+  (onParts() ? (state.part >= 0 ? 2 : 1) : 0)
 const track = regreso({
   capas: depth,
   donde: () => address,
@@ -630,7 +809,9 @@ const track = regreso({
   },
   ve: (to) => {
     address = to
-    if (!restore() && (trading.active || dinos.active || past.active)) act('explore')
+    if (restore()) return
+    if (trading.active || dinos.active || past.active) act('explore')
+    else if (onParts()) act('tab', 'Resumen')
   },
 })
 // Cada sección escribe aquí su dirección. Se guarda aparte porque, al cerrar algo, el historial retrocede y trae la suya.
@@ -724,11 +905,20 @@ function search() {
   dialog(
     'search',
     'Buscar',
-    field('query', 'País, capital, recurso o código', state.query || '') + '<div id="hits"></div>',
+    field('query', 'País, estado, capital o recurso', state.query || '') + '<div id="hits"></div>',
     'find',
   )
-  let input = $('query')
+  let input = $('query'),
+    index = []
   input.focus()
+  // La lista de estados llega aparte; mientras tanto ya se puede buscar lo demás.
+  places().then(
+    (list) => {
+      index = list
+      if (input.isConnected && input.value) update()
+    },
+    () => {},
+  )
   function update() {
     state.query = input.value
     const v = normalize(input.value)
@@ -755,6 +945,13 @@ function search() {
           ).includes(v),
         )
       : [R.lithium, R.chips, R.copper]
+    // Primero los que empiezan igual, luego los demás; entre iguales, el más corto.
+    const ps = v.length > 1
+      ? index
+          .filter((x) => x.key.includes(v))
+          .sort((a, b) => Number(b.key.startsWith(v)) - Number(a.key.startsWith(v)) || Number(b.key.includes(' ' + v)) - Number(a.key.includes(' ' + v)) || a.name.length - b.name.length)
+          .slice(0, 8)
+      : []
     $('hits').innerHTML =
       (rs.length
         ? '<h5>Recursos y sectores</h5>' +
@@ -768,7 +965,13 @@ function search() {
             )
             .join('')
         : '') +
-        (countries.length ? '<h5>Países y territorios</h5>' + countries.map(nation).join('') : '') ||
+        (countries.length ? '<h5>Países y territorios</h5>' + countries.map(nation).join('') : '') +
+        (ps.length
+          ? '<h5>Estados, provincias y regiones</h5>' +
+            ps
+              .map((x) => b('place:' + x.code + '/' + x.slug, flag(C[x.code]) + '<span>' + esc(x.name) + '<small>' + esc(C[x.code].name) + '</small></span>' + I(ChevronRight, 15), 'nation'))
+              .join('')
+          : '') ||
       '<p class="empty">No se encontraron resultados.</p>'
   }
   input.oninput = update
@@ -1394,7 +1597,9 @@ function about() {
       link('Natural Earth', 'https://www.naturalearthdata.com/') +
       ' vía ' +
       link('World Atlas', 'https://github.com/topojson/world-atlas') +
-      '. Las áreas en disputa aparecen según la cartografía de origen. La inclusión de una ficha no expresa una posición diplomática.</p><p>Capitales, coordenadas y superficie de referencia de ' +
+      '. Las áreas en disputa aparecen según la cartografía de origen. La inclusión de una ficha no expresa una posición diplomática.</p><p>Estados, provincias y regiones de ' +
+      link('Natural Earth, 2022', 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/') +
+      ', con nombres en español revisados país por país. Si un país cambió después, su ficha lo dice. La superficie es aproximada: se calcula con ese mapa.</p><p>Capitales, coordenadas y superficie de referencia de ' +
       link('mledoze/countries · ODbL', 'https://github.com/mledoze/countries') +
       '. Banderas de ' +
       link('flag-icons · MIT', 'https://github.com/lipis/flag-icons') +
@@ -1585,7 +1790,28 @@ function act(cmd, arg, el) {
     trading.leave()
     country()
   }
+  // Los estados se cierran al entrar a otra sección o al poner una capa sobre el mapa.
+  if (['history', 'dinos', 'commerce', 'worldTrade', 'home', 'onmap', 'closeCountry', 'compare'].includes(cmd) || (cmd === 'layer' && arg)) {
+    const was = onParts()
+    closeParts()
+    if (was && ['layer', 'onmap', 'compare'].includes(cmd)) country()
+  }
   switch (cmd) {
+    case 'parts':
+      openParts(arg || state.c.id)
+      break
+    case 'part':
+      showPart(+arg)
+      break
+    case 'partAll':
+      allParts()
+      break
+    case 'place': {
+      const [code, name] = arg.split('/')
+      close()
+      openParts(code, name)
+      break
+    }
     case 'history':
       if (past.active) {close();past.handle('hxMenu');break}
       dinos.leave()
@@ -1664,6 +1890,7 @@ function act(cmd, arg, el) {
       if (trading.active) trading.center()
       else if (past.active) past.center()
       else if (dinos.active) dinos.center()
+      else if (state.divs) G.fit(state.part < 0 ? state.divs.box : near(frame(state.divs.list[state.part]), state.divs.box))
       else G.reset()
       break
     case 'screen':
@@ -1696,6 +1923,7 @@ function act(cmd, arg, el) {
       }
       popup(
         el,
+        (divided(state.c.id) ? b('parts', divided(state.c.id)[1][0].toUpperCase() + divided(state.c.id)[1].slice(1)) : '') +
         Object.keys(S)
           .slice(2)
           .map((k) => b('tab:' + k, k))
@@ -1707,6 +1935,8 @@ function act(cmd, arg, el) {
       full()
       break
     case 'tab':
+      if (onParts()) G.go(state.c.id)
+      closeParts()
       state.tab = arg
       country()
       break
@@ -1888,7 +2118,9 @@ G = globe(
       ? trading.pick(id)
       : dinos.active
         ? dinos.country(id)
-        : select(id, state.c?.id === id && G.state().zoom < 1.5),
+        : onParts() && state.c?.id === id
+          ? act('center')
+          : select(id, state.c?.id === id),
   legend,
 )
 trading = commerce({
@@ -1931,6 +2163,12 @@ function restore() {
   if (old?.active) {
     old.leave()
     write(hash)
+  }
+  const place = /^#estados\/([A-Z]{3})(?:\/([a-z0-9-]+))?$/.exec(hash)
+  if (place && divided(place[1])) {
+    for (const s of [trading, dinos]) if (s.active) s.leave()
+    openParts(place[1], place[2])
+    return true
   }
   return dinos.restore() || trading.restore()
 }
