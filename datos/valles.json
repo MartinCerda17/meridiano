@@ -1,0 +1,32 @@
+{
+  "regiones": {
+    "ischigualasto": ["Ischigualasto", "Ischigualasto", "Argentina", 230, 0, ["Ischigualasto"]],
+    "chinle": ["el Bosque Petrificado", "el Bosque Petrificado", "Estados Unidos", 210, 0, ["Chinle"]],
+    "trossingen": ["Trossingen", "Trossingen", "Alemania", 210, 0, ["Trossingen"]],
+    "kayenta": ["Kayenta", "la formación Kayenta", "Estados Unidos", 184, 1, ["Kayenta"]],
+    "oxford": ["Oxfordshire", "Oxfordshire", "Reino Unido", 166, 1, ["Oxfordshire"]],
+    "morrison": ["Morrison", "la formación Morrison", "Estados Unidos", 150, 1, ["Morrison"]],
+    "djadokhta": ["Djadokhta", "la formación Djadokhta", "Mongolia", 75, 2, ["Djadokhta"]],
+    "kemkem": ["Kem Kem", "Kem Kem", "Marruecos", 97, 2, ["Ifezouane", "Douira"]],
+    "dinosaurpark": ["Dinosaur Park", "Dinosaur Park", "Canadá", 76, 2, ["Dinosaur Park"]],
+    "hellcreek": ["Hell Creek", "Hell Creek", "Estados Unidos", 67, 2, ["Hell Creek"]],
+    "bernissart": ["Bernissart", "Bernissart", "Bélgica", 125, 2, ["Bernissart"]],
+    "yixian": ["Yixian", "la formación Yixian", "China", 125, 2, ["Yixian"]],
+    "cloverly": ["Cloverly", "la formación Cloverly", "Estados Unidos", 110, 2, ["Cloverly"]]
+  },
+  "viven": {
+    "ischigualasto": ["herrerasaurus", "eoraptor"],
+    "chinle": ["coelophysis"],
+    "trossingen": ["plateosaurus", "liliensternus"],
+    "kayenta": ["dilophosaurus"],
+    "oxford": ["cetiosaurus", "megalosaurus"],
+    "morrison": ["diplodocus", "brachiosaurus", "stegosaurus", "allosaurus", "ceratosaurus"],
+    "djadokhta": ["protoceratops", "velociraptor"],
+    "kemkem": ["spinosaurus", "carcharodontosaurus"],
+    "dinosaurpark": ["parasaurolophus", "styracosaurus", "gorgosaurus"],
+    "hellcreek": ["triceratops", "ankylosaurus", "pachycephalosaurus", "edmontosaurus", "tyrannosaurus"],
+    "bernissart": ["iguanodon"],
+    "yixian": ["yutyrannus", "psittacosaurus", "sinosauropteryx"],
+    "cloverly": ["deinonychus", "tenontosaurus", "sauropelta"]
+  }
+}

@@ -7,6 +7,8 @@ export const center = (c) => (c.id === 'CHL' ? [-18, -65] : c.p)
 // Colores con opacidad en el formato de la tarjeta gráfica.
 export const ink = (hex) => [1, 3, 5, 7].map((i) => (hex.length > i ? parseInt(hex.slice(i, i + 2), 16) / 255 : 1))
 export const land = unpack(D.map)
+// Lo más lejos que se ve el globo antes de que empiece a resistirse.
+const FAR = 0.68
 
 export function globe(select, renderLegend) {
   const node = $('view'),
@@ -62,24 +64,30 @@ export function globe(select, renderLegend) {
     labels = [],
     dpr = 1
   // Valores que se acercan poco a poco a su meta. Así ninguna capa aparece de golpe.
-  const now = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 0, hot: 0, flash: 0, air: 0, costa: 0, div: 0, part: 0 },
-    goal = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 1, hot: 0, flash: 0, air: 1, costa: 0, div: 0, part: 0 },
-    pace = { listo: 420, thematic: 150, capa: 150, border: 120, sel: 90, hot: 45, flash: 420, air: 300, costa: 90, div: 260, part: 130 }
+  const now = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 0, hot: 0, flash: 0, air: 0, costa: 0, div: 0, part: 0, liga: 0, malla: 1 },
+    goal = { listo: 0, thematic: 0, capa: 0, border: 1, sel: 1, hot: 0, flash: 0, air: 1, costa: 0, div: 0, part: 0, liga: 0, malla: 1 },
+    pace = { listo: 420, thematic: 150, capa: 150, border: 120, sel: 90, hot: 45, flash: 420, air: 300, costa: 90, div: 260, part: 130, liga: 110, malla: 260 }
 
+  // Centro y radio del globo en su lugar de siempre.
+  const seat = (mobile) => [
+    w * 0.5 + (mobile ? 0 : Math.min(17, w * 0.019)),
+    h * (mobile ? 0.51 : 0.49),
+    Math.min(w * (mobile ? 0.454 : 0.446), h * (mobile ? 0.434 : 0.439)),
+  ]
   function resize() {
     w = node.clientWidth
     h = node.clientHeight
     dpr = Math.min(2, Math.max(1.3, window.devicePixelRatio))
-    x = w * 0.5
-    y = h * 0.49
     const mobile = innerWidth < 821
-    if (!mobile) x += Math.min(17, w * 0.019)
-    else y = h * 0.51
-    base = Math.min(w * (mobile ? 0.454 : 0.446), h * (mobile ? 0.434 : 0.439))
+    ;[x, y, base] = seat(mobile)
     // En pantallas grandes el mapa sigue por detrás de la ficha y de las barras.
     const frame = mobile ? node : node.parentElement
-    const W = Math.max(w, frame.clientWidth),
+    let W = Math.max(w, frame.clientWidth),
       H = Math.max(h, frame.clientHeight)
+    // En un vuelo los lienzos se acomodan a la ventana completa y se mide desde su esquina.
+    if (trip) [W, H] = [innerWidth, innerHeight]
+    const corner = trip ? node.getBoundingClientRect() : null
+    for (const el of [$('planet'), out, $('fauna')]) el.style.translate = corner ? -corner.left + 'px ' + -corner.top + 'px' : ''
     $('planet').style.width = W + 'px'
     $('planet').style.height = H + 'px'
     M.size(W, H, dpr)
@@ -89,9 +97,117 @@ export function globe(select, renderLegend) {
       out.height = Math.round(h * dpr)
     }
     sprites.clear()
+    if (trip) hold(trip.at)
     paint()
   }
   let full = [1, 1]
+
+  // ---------- más allá del mapa ----------
+  // En el tope de lejanía el globo se resiste, como una liga. «liga» va de 0 a 1 y al llegar a 1 el globo se suelta.
+  // Nadie se va sin querer: el primer jalón solo avisa, y hace falta otro, ya con el aviso a la vista.
+  const LIGA = 0.62
+  let outside = null, // { puede(), estira(k), suelta() }, de quien usa el globo
+    strain = 0, // lo jalado de más, en la misma escala que el acercamiento
+    armed = false,
+    told = -1e9,
+    shown = 0,
+    rest = 0
+  const target = () => (innerWidth < innerHeight ? innerWidth * 0.3 : innerHeight * 0.17),
+    squeeze = () => 1 - (1 - clamp(target() / (base * FAR), 0.74, 0.9)) * now.liga * (2 - now.liga),
+    warned = () => performance.now() - told < 7000
+  function pull(more, hold = 650) {
+    if (!outside?.puede() || trip) return false
+    if (!warned()) {
+      told = performance.now()
+      armed = false
+    }
+    strain = Math.max(0, strain + more)
+    if (!armed) strain = Math.min(strain, LIGA * 0.45)
+    goal.liga = Math.min(1, strain / LIGA)
+    clearTimeout(rest)
+    rest = setTimeout(relax, hold)
+    wake()
+    if (strain >= LIGA) {
+      clearTimeout(rest)
+      outside.suelta()
+    }
+    return true
+  }
+  function relax() {
+    clearTimeout(rest)
+    strain = goal.liga = 0
+    armed = false
+    wake()
+  }
+  // Vuelos de pantalla completa: además de girar y cambiar de tamaño, el globo cambia de lugar.
+  // «u» y «v» son el centro y «R» el radio, en pixeles de la ventana.
+  let trip = null
+  function spot() {
+    const r = trip ? { left: 0, top: 0 } : node.getBoundingClientRect()
+    return { lat, lon, u: r.left + x, v: r.top + y, R: base * zoom * squeeze() }
+  }
+  function hold(at) {
+    trip.at = at
+    lat = at.lat
+    lon = at.lon
+    x = at.u
+    y = at.v
+    zoom = at.R / base
+    now.liga = goal.liga = strain = 0
+    dirty = true
+  }
+  // Va de «from» a «to» y se queda ahí hasta que alguien llame a «home». Cumple su promesa al llegar.
+  function voyage(to, { from = spot(), ms = 1200, curve = (k) => k * k * (3 - 2 * k) } = {}) {
+    vel = [0, 0]
+    fly = glide = guide = drag = null
+    rotating = false
+    const turn = ((((to.lon - from.lon) % 360) + 540) % 360) - 180
+    return new Promise((done) => {
+      // El reloj empieza con el primer cuadro: la página puede estar preparada desde antes de que alguien la vea.
+      trip = { from, at: from, to: { ...to, lon: from.lon + turn }, ms: reduce ? 1 : ms, curve, t: 0, done }
+      resize()
+    })
+  }
+  function sail(t) {
+    if (!trip.done) return
+    trip.t ||= t
+    const { from: a, to: b, curve } = trip,
+      k = clamp((t - trip.t) / trip.ms, 0, 1),
+      q = curve(k),
+      mix = (i) => a[i] + (b[i] - a[i]) * q
+    hold({ lat: mix('lat'), lon: mix('lon'), u: mix('u'), v: mix('v'), R: a.R * (b.R / a.R) ** q })
+    if (k === 1) {
+      const { done } = trip
+      trip.done = null
+      done()
+    }
+  }
+  // En dónde queda el globo, en la ventana: pequeño y al centro, o en su lugar de siempre.
+  const tucked = () => ({ u: innerWidth / 2, v: innerHeight / 2, R: target() })
+  function usual(z = 1) {
+    const r = node.getBoundingClientRect()
+    ;[w, h] = [node.clientWidth, node.clientHeight]
+    const [a, b, size] = seat(innerWidth < 821)
+    return { u: r.left + a, v: r.top + b, R: size * z }
+  }
+  // Para irse, el mapa se quita sus líneas y queda solo la Tierra; al volver las recupera.
+  function bare(on) {
+    goal.malla = on ? 0 : 1
+    goal.border = on || historical ? 0 : 1
+    goal.sel = on ? 0 : 1
+    wake()
+  }
+  // De vuelta al mapa de siempre, sin rastro del vuelo.
+  function home(z = 1) {
+    trip = null
+    relax()
+    bare(false)
+    now.liga = 0
+    vel = [0, 0]
+    fly = glide = guide = drag = null
+    zoom = clamp(z, FAR, 18)
+    resize()
+  }
 
   // Recortes de países: relleno y contorno se preparan una vez y se guardan.
   const areas = new Map(),
@@ -515,7 +631,7 @@ export function globe(select, renderLegend) {
         era: deep,
         old: scene,
         glow: now.air,
-        grid: GRID,
+        grid: now.malla < 1 ? [...GRID.slice(0, 3), GRID[3] * now.malla] : GRID,
         border: edge,
         ink0: a ? paint0 : [0, 0, 0, 0],
         ink1: fill1,
@@ -822,8 +938,9 @@ export function globe(select, renderLegend) {
     coords = $('coords')
   let settling = false
   function draw(t) {
+    if (shown !== now.liga) outside?.estira((shown = now.liga))
     dirty = false
-    R = base * zoom
+    R = base * zoom * squeeze()
     if (R < 2) return
     view.set(lat, lon, x, y, R)
     render()
@@ -900,7 +1017,7 @@ export function globe(select, renderLegend) {
   }
 
   // Un solo reloj para todo. Dibuja como máximo una vez por cuadro y se detiene cuando no hay cambios.
-  const moving = () => !!(fly || glide || guide || drag || rotating || Math.hypot(...vel) > 0.001)
+  const moving = () => !!(trip?.done || fly || glide || guide || drag || rotating || Math.hypot(...vel) > 0.001)
   let quality = 1,
     beat = 16.7,
     slow = 0,
@@ -931,7 +1048,8 @@ export function globe(select, renderLegend) {
     const before = moving()
     if (before) rhythm(gap)
     ran = before
-    if (guide) {
+    if (trip) sail(t)
+    else if (guide) {
       // Quien narra lleva la cámara hasta que alguien toque el globo.
       const at = guide(t)
       if (at) [lat, lon, zoom] = at
@@ -990,6 +1108,7 @@ export function globe(select, renderLegend) {
     wake()
   }
   function aim(a, b, z = 1, duration = 720) {
+    if (trip) return
     vel = [0, 0]
     glide = guide = null
     clear()
@@ -997,7 +1116,7 @@ export function globe(select, renderLegend) {
       a: lat,
       b: lon,
       z: zoom,
-      to: clamp(z, 0.68, 30),
+      to: clamp(z, FAR, 30),
       da: a - lat,
       db: ((((b - lon) % 360) + 540) % 360) - 180,
       d: reduce ? 1 : duration,
@@ -1029,6 +1148,7 @@ export function globe(select, renderLegend) {
       const [a, b] = ptr.values()
       scale = zoom / Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY))
       pinch = true
+      armed = warned() && zoom < FAR * 1.15
       drag = null
       return
     }
@@ -1041,12 +1161,11 @@ export function globe(select, renderLegend) {
     if (pinch) {
       if (ptr.size === 2) {
         const [a, b] = ptr.values(),
-          box = out.getBoundingClientRect()
-        magnify(
-          clamp(scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), 0.68, 18),
-          (a.clientX + b.clientX) / 2 - box.left,
-          (a.clientY + b.clientY) / 2 - box.top,
-        )
+          box = out.getBoundingClientRect(),
+          want = scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+        magnify(clamp(want, FAR, 18), (a.clientX + b.clientX) / 2 - box.left, (a.clientY + b.clientY) / 2 - box.top)
+        // Con dos dedos la liga sigue la distancia entre ellos, de ida y de vuelta.
+        if (want < FAR || strain) pull(Math.max(0, Math.log(FAR / want)) - strain, 1e6)
         paint()
       }
       return
@@ -1094,6 +1213,7 @@ export function globe(select, renderLegend) {
   function end(e) {
     ptr.delete(e.pointerId)
     if (!ptr.size) pinch = false
+    if (strain) relax()
     if (!drag) return
     const d = drag
     drag = null
@@ -1114,20 +1234,35 @@ export function globe(select, renderLegend) {
   out.addEventListener('pointerleave', () => {
     if (!drag) clear()
   })
+  // Una misma pasada de rueda termina cuando descansa casi medio segundo: así, varios empujones seguidos del dedo
+  // son una sola. El impulso que le queda al panel
+  // táctil no cuenta como otro jalón.
+  let rolled = 0,
+    since = 0
   out.addEventListener(
     'wheel',
     (e) => {
       e.preventDefault()
+      if (trip) return
+      const step = -clamp(e.deltaY * (e.ctrlKey ? 0.012 : 0.00165), -0.3, 0.3),
+        want = (glide?.to ?? zoom) * Math.exp(step)
+      if (e.timeStamp - rolled > 420) {
+        since = 0
+        armed = warned() && zoom < FAR * 1.02
+      }
+      rolled = e.timeStamp
+      if (want < FAR) {
+        since ||= e.timeStamp
+        if (warned() && e.timeStamp - since > 1300 && Math.abs(e.deltaY) >= 40) armed = true
+        pull(Math.log(FAR / want))
+        if (trip) return
+      } else if (strain) relax()
       fly = guide = null
       vel = [0, 0]
       clear()
       const b = out.getBoundingClientRect()
       glide = {
-        to: clamp(
-          (glide?.to ?? zoom) * Math.exp(-clamp(e.deltaY * (e.ctrlKey ? 0.012 : 0.00165), -0.3, 0.3)),
-          0.68,
-          18,
-        ),
+        to: clamp(want, FAR, 18),
         u: e.clientX - b.left,
         v: e.clientY - b.top,
       }
@@ -1136,10 +1271,19 @@ export function globe(select, renderLegend) {
     { passive: false },
   )
   function bump(dir) {
+    // En el tope, la primera vez avisa y da un tirón; la siguiente suelta el globo.
+    if (dir < 0 && (fly ? fly.to : zoom) < FAR * 1.03 && outside?.puede()) {
+      if (warned() && performance.now() - told < 350) return
+      armed = warned()
+      pull(armed ? LIGA : LIGA * 0.4, 420)
+      return
+    }
+    if (strain) relax()
     aim(lat, lon, (fly ? fly.to : zoom) * (dir > 0 ? 1.44 : 1 / 1.44), 250)
   }
   out.onkeydown = (e) => {
-    if (['+', '=', '-'].includes(e.key)) bump(e.key === '-' ? -1 : 1)
+    // Dejar la tecla apretada aleja hasta el tope, pero no saca a nadie del mapa.
+    if (['+', '=', '-'].includes(e.key) && !(e.repeat && e.key === '-' && zoom < FAR * 1.03)) bump(e.key === '-' ? -1 : 1)
     if (e.key.startsWith('Arrow')) {
       e.preventDefault()
       const k = 16 / zoom
@@ -1164,13 +1308,15 @@ export function globe(select, renderLegend) {
       [day, relief] = await Promise.all([bitmap(src.day, small && 2048), bitmap(src.relief)])
     return { day: M.image(day, { repeat: true }), relief: M.image(relief, { repeat: true, one: true }) }
   }
-  D.photos()
+  const photo = D.photos()
     .then(async (src) => {
       const [day, relief] = await Promise.all([bitmap(src.day), bitmap(src.relief)])
       M.terrain(day, relief)
       day.close()
       relief.close()
       goal.listo = 1
+      // Quien regresa del espacio ya venía viendo la Tierra: aquí no entra poco a poco.
+      if (trip) now.listo = 1
       paint()
     })
     .catch((e) => console.error('No se pudo abrir la fotografía de la Tierra.', e))
@@ -1273,6 +1419,22 @@ export function globe(select, renderLegend) {
       aim(a, (W + E) / 2, clamp(k / base, 1, 30), duration)
     },
     bump,
+    // Lo que hay más allá del mapa. «puede» dice si aquí se vale salir; «estira» recibe de 0 a 1 cuánto se ha jalado.
+    beyond(fns) {
+      outside = fns
+    },
+    spot,
+    small: tucked,
+    usual,
+    bare,
+    voyage,
+    home,
+    // Hay un vuelo de pantalla completa, o el globo se quedó en donde terminó.
+    get away() {
+      return !!trip
+    },
+    // Se cumple cuando la fotografía de la Tierra ya está puesta.
+    photo,
     reset() {
       aim(...(C[active] ? center(C[active]) : [-18, -65]))
     },
@@ -1292,7 +1454,7 @@ export function globe(select, renderLegend) {
         )
       }
     },
-    state: () => ({ lat, lon, zoom, R, w, h, quality }),
+    state: () => ({ lat, lon, zoom, R, w, h, quality, liga: now.liga, listo: now.listo }),
     moving,
     // Cuadros dibujados: en reposo no debe aumentar.
     frames: () => frames,

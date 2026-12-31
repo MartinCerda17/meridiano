@@ -53,7 +53,7 @@ const fichas = async ({ p }) => {
     assert.equal(s.id, d.id)
     assert.equal(s.hash, '#dinos/' + d.id)
     assert.equal(await p.$$eval('.dnSite', (e) => e.length), d.sites.length)
-    assert.equal(await p.$eval('.dnMuseum', (a) => new URL(a.href).hash), '#' + d.id)
+    assert.match(await p.$eval('[data-door=fauna]', (a) => new URL(a.href).hash), new RegExp('^#meridiano/[a-z]+/' + d.id + '$'))
   }
   await click('dnThen')
   await calm()
@@ -113,7 +113,7 @@ const juego = async ({ p }) => {
 }
 const tamaños = async ({ p }) => {
   const { click } = hand(p)
-  for (const [w, h] of [[1920, 1080], [1024, 768], [844, 390], [768, 1024], [390, 844], [360, 640]]) {
+  for (const [w, h] of [[1920, 1080], [1024, 768], [821, 768], [844, 390], [768, 1024], [390, 844], [360, 640]]) {
     await p.setViewport({ width: w, height: h, deviceScaleFactor: 1 })
     await p.evaluate(() => (location.hash = '#dinos/spinosaurus'))
     await sleep(1500)
@@ -125,6 +125,8 @@ const tamaños = async ({ p }) => {
         hit(r('#eras'), r('#panel')) && 'línea y ficha',
         hit(r('.eraText'), r('.eraTrack')) && 'texto y línea',
         hit(r('#tools'), r('#zoom')) && 'herramientas',
+        // Los nombres de los periodos, uno junto a otro.
+        ...[...document.querySelectorAll('.eraBand span')].filter((e) => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').map((e) => { const g = document.createRange(); g.selectNodeContents(e); return [e.textContent.trim(), g.getBoundingClientRect()] }).map(([t, q], i, l) => i && hit(l[i - 1][1], q) && l[i - 1][0] + ' y ' + t),
       ].filter(Boolean)
     })
     assert.deepEqual(bad, [], w + '×' + h)
@@ -132,7 +134,7 @@ const tamaños = async ({ p }) => {
     await click('explore')
     await sleep(150)
   }
-  console.log('Seis tamaños de pantalla sin choques OK')
+  console.log('Siete tamaños de pantalla sin choques OK')
 }
 // En el globo, ningún punto tapa el nombre de un sitio, los nombres no se enciman y el del sitio elegido siempre se lee.
 const nombres = async ({ p, url }) => {

@@ -6,6 +6,7 @@ import { studyRound } from './estudiar.js'
 import { globe } from './globo.js'
 import { showModel, stop, thumbnails } from './objetos.js'
 import { regreso } from './comun/regreso.js'
+import { seen, sky } from './salto.js'
 import { pieces } from './piezas.js'
 import { divided, howMany, divisions, directory as places, frame } from './estados.js'
 import {
@@ -68,6 +69,7 @@ import {
   Pause,
   Play,
   Orbit,
+  Rocket,
   Compass,
   Eye,
   EyeOff,
@@ -190,8 +192,9 @@ function toast(txt) {
   clearTimeout(toastTimer)
   toastTimer = setTimeout(() => ($('toast').hidden = true), 2100)
 }
-function stars() {
-  const canvas = $('stars'),
+// «lejos» son las estrellas que solo se ven al salir del mapa: hay más y el fondo es más oscuro.
+function stars(id = 'stars', each = 615, seed = 78) {
+  const canvas = $(id),
     w = innerWidth,
     h = innerHeight,
     d = window.devicePixelRatio || 1,
@@ -199,9 +202,9 @@ function stars() {
   canvas.width = w * d
   canvas.height = h * d
   c.scale(d, d)
-  let s = 78,
+  let s = seed,
     r = () => (s = (s * 16807) % 2147483647) / 2147483647
-  for (let i = 0; i < (w * h) / 615; i++) {
+  for (let i = 0; i < (w * h) / each; i++) {
     let x = r() * w,
       y = r() * h,
       k = r() ** 5
@@ -274,7 +277,9 @@ function tools() {
   if (!$('info'))
     $('view').insertAdjacentHTML(
       'beforeend',
-      '<div id="info">' + b('about', I(Info, 15) + '<span>Fuentes y método</span>') + '</div>',
+      '<div id="info">' + b('about', I(Info, 15) + '<span>Fuentes y método</span>') + '</div>' +
+        b('sky', I(Rocket, 16) + '<span>Salir al espacio</span>', 'glass', 'Salir al espacio').replace('<button', '<button id="salir"') +
+        '<div id="pista" role="status"></div>',
     )
 }
 // Botón sobre el mapa para entrar a los estados del país elegido.
@@ -1893,6 +1898,10 @@ function act(cmd, arg, el) {
       else if (state.divs) G.fit(state.part < 0 ? state.divs.box : near(frame(state.divs.list[state.part]), state.divs.box))
       else G.reset()
       break
+    case 'sky':
+      close()
+      space.leave()
+      break
     case 'screen':
       ;(document.fullscreenElement
         ? document.exitFullscreen()
@@ -2106,6 +2115,7 @@ document.addEventListener('fullscreenchange', () => {
 })
 window.addEventListener('resize', () => {
   stars()
+  if (deep) stars('lejos', 300, 9001)
   pop.hidden = true
 })
 stars()
@@ -2146,6 +2156,40 @@ trading = commerce({
 })
 dinos = dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav, tools, state, layer, toast })
 past = epocas({G, $, I, b, icon, esc, ext, normalize, dialog, close, write, nav, tools, state, layer, toast, S: music})
+// Más allá del mapa está la sala Espacio. En Explorar se llega alejándose dos veces desde el tope, o con el botón.
+let deep = false,
+  quiet = 0
+const space = sky({
+  G,
+  before() {
+    pop.hidden = true
+    farStars()
+  },
+})
+function farStars() {
+  if (!deep) stars('lejos', 300, 9001)
+  deep = true
+}
+G.beyond({
+  puede: () => section() === 'explore' && !modal && pop.hidden,
+  suelta: () => space.leave(),
+  estira(k) {
+    const far = $('lejos'),
+      hint = $('pista')
+    if (k && !deep) farStars()
+    far.style.opacity = (k * 0.8).toFixed(3)
+    far.style.scale = (1.14 - 0.14 * k).toFixed(4)
+    hint.style.setProperty('--k', k.toFixed(3))
+    if (!k) return
+    if (!hint.textContent) {
+      hint.innerHTML = I(Rocket, 16) + '<span>Sigue alejándote para salir al espacio</span>'
+      space.prepare()
+    }
+    clearTimeout(quiet)
+    quiet = setTimeout(() => (hint.textContent = ''), 5200)
+  },
+})
+for (const type of ['pointerenter', 'focus', 'pointerdown']) $('salir').addEventListener(type, () => space.prepare())
 // Cada modo limpia la dirección al salir, así que se conserva la que pidió el usuario.
 function restore() {
   const hash = location.hash
@@ -2158,6 +2202,17 @@ function restore() {
     past.leave()
     country()
     write(hash)
+  }
+  const from = /^#espacio(?:\/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?))?$/.exec(hash)
+  if (from) {
+    for (const s of [trading, dinos]) if (s.active) s.leave()
+    closeParts()
+    state.c = null
+    country()
+    G.go(null, false)
+    write('')
+    space.arrive(Math.max(-85, Math.min(85, +(from[1] ?? 20))), +(from[2] ?? -100))
+    return true
   }
   const old = hash.startsWith('#comercio/') ? dinos : /^#dinos(\/|$)/.test(hash) ? trading : null
   if (old?.active) {
@@ -2174,8 +2229,9 @@ function restore() {
 }
 restore()
 track()
-setTimeout(music.saluda, 900, 'saludo', 'meridiano')
-if (location.hash === '#pruebas')
+const tested = location.hash === '#pruebas' || location.search === '?pruebas'
+seen(() => setTimeout(music.saluda, 900, 'saludo', 'meridiano'))
+if (tested)
   window.qa = {
     music,
     G,
@@ -2185,6 +2241,7 @@ if (location.hash === '#pruebas')
     dinos,
     past,
     trading,
+    space,
     links,
     prep: (only = '') =>
       thumbnails(

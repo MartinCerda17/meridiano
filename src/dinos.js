@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Bone,
   Check,
   Clock3,
@@ -11,14 +10,17 @@ import {
   Link,
   MapPin,
   Pause,
+  PawPrint,
   Play,
-  Rotate3D,
   Star,
+  Trees,
   X,
 } from 'lucide'
 import { C, fmt } from './datos.js'
 import { rad, clamp, vec, angle } from './mapa.js'
+import { descend, inside, onReturn, picture, ready, room } from './salto.js'
 import list from '../datos/dinosaurios.json'
+import valleys from '../datos/valles.json'
 
 export const eras = [
   { name: 'Triásico', from: 252, to: 201, at: 218, color: '#f0a565', text: 'Pangea, un solo continente' },
@@ -125,12 +127,65 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
   const when = (t) => fmt(Math.round(t), 0)
   const period = (t) => eras.find((e) => t > e.to && t <= e.from)
   const countries = (d) => [...new Set(d.sites.filter((s) => !s[6]).map((s) => s[3]))]
-  const museum = (d, extra = '') =>
-    (location.protocol === 'file:'
-      ? '../../Mesozoico/docs/index.html#'
-      : 'https://martincerda17.github.io/mesozoico/#') +
-    d.id +
-    extra
+  // El valle de Mesozoico en donde vive cada uno. Si todavía no vive ahí, el de su época más cercana.
+  function valley(d) {
+    const found = Object.keys(valleys.viven).find((k) => valleys.viven[k].includes(d.id)),
+      near = Object.entries(valleys.regiones)
+        .filter(([, r]) => r[4] === d.era)
+        .sort(([, p], [, q]) => Math.abs(p[3] - d.age) - Math.abs(q[3] - d.age))[0][0],
+      key = found || near,
+      [short_, name, country, age] = valleys.regiones[key]
+    return { key, lives: !!found, short: short_, name, country, age }
+  }
+  const door = (d, kind) => {
+    const v = valley(d)
+    return room('mesozoico', 'meridiano/' + v.key + (kind === 'fauna' && v.lives ? '/' + d.id : ''))
+  }
+  const landscape = (d) => inside('mesozoico', 'llegada/' + valley(d).key + (innerWidth < innerHeight ? '-v' : '') + '.webp')
+  function doors(d) {
+    const v = valley(d),
+      one = (kind, ic, title, text) =>
+        `<a class="dnDoor" data-door="${kind}" href="${door(d, kind)}">${I(ic, 24)}<span><strong>${title}</strong><small>${text}</small></span></a>`
+    return `<div class="dnDoors${v.lives ? '' : ' one'}">${v.lives ? one('fauna', PawPrint, 'Fauna', 'Ponte frente a ' + esc(short(d).replace(' ', '\u00a0'))) : ''}${one('ambiente', Trees, 'Ambiente', ('Entra a ' + esc(v.short)).replace(' a el ', ' al '))}</div><p id="dnVia" class="dnVia">${via(d)}</p>`
+  }
+  // Con qué lugar está hecho el valle. Si el punto elegido es de otro lugar, se dice.
+  function via(d) {
+    const v = valley(d),
+      s = d.sites[spot],
+      same = valleys.regiones[v.key][5].some((k) => k === s[4] || k === s[2])
+    return (
+      (v.lives ? '' : `${esc(d.name)} todavía no vive en Mesozoico. Te llevamos a un valle de su época. `) +
+      (same || !s[4] ? '' : `Este punto es de la formación ${esc(s[4])}. `) +
+      `El valle recrea ${esc(v.name)}, en ${esc(v.country)}, hace ${v.age} millones de años.`
+    )
+  }
+  // Antes de irse se anota el lugar y la época, para que «atrás» regrese justo aquí.
+  let going = false
+  function visit(kind) {
+    if (going) return
+    going = true
+    const d = byID[id],
+      at = place(d.sites[spot])
+    play(false)
+    trip = null
+    write('#dinos/' + id + '/' + Math.round(ma) + '/' + spot)
+    onReturn(() => (going = false))
+    descend({ G, at, url: door(d, kind), photo: landscape(d), era: d.era })
+  }
+  // El valle se prepara cuando el cursor, el dedo o el teclado ya están sobre la entrada.
+  const near = (e) => {
+    const el = active && e.target.closest?.('.dnDoor')
+    if (!el || going) return
+    picture(landscape(byID[id]))
+    ready(el.getAttribute('href'))
+  }
+  for (const type of ['pointerover', 'focusin', 'pointerdown']) panel.addEventListener(type, near, { passive: true })
+  panel.addEventListener('click', (e) => {
+    const el = e.target.closest('.dnDoor')
+    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
+    e.preventDefault()
+    visit(el.dataset.door)
+  })
   const walker = (d, cls = '') =>
     `<i class="walker ${cls}" style="background-image:url('${folder + d.id}.webp')"></i>`
 
@@ -299,11 +354,10 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     show(
       header(e.name, true) +
         `<div class="dnStage" style="--c:${e.color}">${b('dnHop', walker(d, 'big'), 'dnHero', 'Haz saltar a ' + d.name)}${icon('dnPick:' + list.at(i - 1).id, ArrowLeft, 'Anterior', 'dnArrow prev', 18)}${icon('dnPick:' + list[(i + 1) % list.length].id, ArrowRight, 'Siguiente', 'dnArrow next', 18)}</div>
-      <div class="dnBody"><h2>${d.name}</h2><p class="dnTags"><span>${fmt(d.length, 1)} m de largo</span><span>${d.diet}</span><span>Hace ${d.age} millones de años</span></p>
+      ${doors(d)}<div class="dnBody"><h2>${d.name}</h2><p class="dnTags"><span>${fmt(d.length, 1)} m de largo</span><span>${d.diet}</span><span>Hace ${d.age} millones de años</span></p>
       <div class="dnSwitch">${b('dnToday', I(MapPin, 16) + 'Hoy', ma < 1 ? 'active' : '', 'Dónde encontraron sus fósiles')}${b('dnThen', I(Clock3, 16) + 'Cuando vivía', ma < 1 ? '' : 'active', 'Mover los continentes a su época')}</div>
       <p id="dnTrip" class="dnTrip" aria-live="polite">${story(d)}</p>
       <p class="dnText"><b>${esc(d.headline)}.</b> ${esc(d.text)}</p>
-      <a class="dnMuseum" href="${museum(d)}" target="_blank" rel="noopener">${I(Rotate3D, 22)}<span><strong>Verlo vivo en 3D</strong><small>Escúchalo, aliméntalo y míralo de cerca</small></span>${I(ArrowUpRight, 18)}</a>
       <h4>Dónde han aparecido</h4>${d.sites
         .map((s, k) =>
           b(
@@ -318,17 +372,29 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
       <p class="dnFoot">Sitios de la ${ext(['Paleobiology Database', 'https://paleobiodb.org/'])}, colecciones ${d.sites.map((s) => s[5]).join(', ')}. ${b('dnAbout', 'Cómo leer este mapa', 'goldlink')}</p></div>`,
     )
   }
-  function pick(next, then = ma >= 1) {
+  function pick(next, then = ma >= 1, k = 0) {
     if (!byID[next]) return home()
     const d = byID[next]
     game = blast = null
     id = next
-    spot = 0
+    spot = d.sites[k] ? k : 0
     from = ''
     detail()
     sync()
     const t = then ? d.age : 0
-    travel(t, Math.abs(t - ma) > 1 ? 2400 : 950, place(d.sites[0], t), 1.75)
+    travel(t, Math.abs(t - ma) > 1 ? 2400 : 950, place(d.sites[spot], t), 1.75)
+  }
+  // Quien regresa de Mesozoico encuentra el mapa como lo dejó: mismo animal, misma época y mismo lugar.
+  function resume(which, t, k) {
+    pick(which, false, k)
+    if (!t) return
+    G.warm()
+      .then(() => {
+        if (!active || id !== which) return
+        setTime(t)
+        travel(t, 700, place(byID[which].sites[spot], t), 1.75)
+      })
+      .catch(() => {})
   }
 
   // Juego
@@ -944,6 +1010,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     spot = +k
     const s = byID[id].sites[k]
     G.aim(...place(s), 2.1, 900)
+    if ($('dnVia')) $('dnVia').textContent = via(byID[id])
     for (const [i, el] of [...panel.querySelectorAll('.dnSite')].entries())
       el.classList.toggle('active', i === spot)
     wake()
@@ -965,7 +1032,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     )
   }
 
-  function enter(which = '') {
+  function enter(which = '', t = 0, k = 0) {
     active = true
     close()
     layer('')
@@ -977,7 +1044,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     controls()
     list.forEach(sheet)
     setTimeout(() => active && G.warm().catch(() => {}), 1300)
-    if (byID[which]) pick(which, false)
+    if (byID[which]) resume(which, t, k)
     else {
       home()
       free = false
@@ -1004,8 +1071,8 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
   }
   function restore() {
     if (!/^#dinos(\/|$)/.test(location.hash)) return false
-    const which = location.hash.split('/')[1] || ''
-    if (!active) enter(which)
+    const [, which = '', t, k] = location.hash.split('/')
+    if (!active) enter(which, clamp(+t || 0, 0, OLD), +k || 0)
     else if (which !== id) which ? pick(which) : home()
     return true
   }
@@ -1087,7 +1154,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     },
     // Para las pruebas.
     look: () => ({
-      ...{ id, ma, trip: !!trip, blast: !!blast, game, animals, guess },
+      ...{ id, ma, trip: !!trip, blast: !!blast, game, animals, guess, doors },
       ready: Object.values(sheets).filter(Boolean).length,
       at: blast?.p,
       sites: byID[id]?.sites.map(({ 2: name, at, box }) => ({ name, at, box })) || [],

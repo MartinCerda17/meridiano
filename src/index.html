@@ -12,7 +12,11 @@
 <script defer src="{DATOS}"></script>
 <script defer src="{APP}"></script>
 <link rel="preload" href="{TIERRA}" as="script" fetchpriority="low">
-<style>/*CSS*/</style></head>
-<body><noscript>Meridiano necesita JavaScript y WebGL 2 para mostrar el globo interactivo.</noscript><canvas id="stars"></canvas><header id="top"></header>
+<style>/*CSS*/</style>
+<script>
+// Quien vuelve del espacio ve la Tierra desde el primer instante. La imagen de la otra sala se queda quieta hasta que el globo está listo.
+if(location.hash.startsWith('#espacio')){const c=document.documentElement.classList;c.add('llega');addEventListener('pagereveal',e=>{if(e.viewTransition){c.add('cruce');setTimeout(()=>c.remove('cruce'),2600)}})}
+</script></head>
+<body><noscript>Meridiano necesita JavaScript y WebGL 2 para mostrar el globo interactivo.</noscript><canvas id="stars"></canvas><canvas id="lejos" aria-hidden="true"></canvas><header id="top"></header>
 <main><div id="view"><canvas id="planet"></canvas><canvas id="labels" tabindex="0" aria-label="Globo interactivo. Usa las flechas para girar, más y menos para cambiar la escala."></canvas><canvas id="fauna" hidden></canvas><section id="tools"></section><div id="legend" hidden></div><div id="zoom"></div><div id="hint"></div><div id="coords"></div><section id="timeline" aria-label="Evolución del comercio" hidden></section><section id="eras" aria-label="Línea del tiempo de los dinosaurios" hidden></section><section id="viaje" hidden aria-label="Línea del tiempo histórica"></section><div id="hxMap" hidden></div></div>
 <aside id="panel" hidden></aside></main><div id="tip" hidden></div><div id="popover" hidden></div><div id="shade" hidden></div><div id="toast" role="status" hidden></div><div id="error"></div></body></html>
