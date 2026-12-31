@@ -17,9 +17,9 @@ await check([1280, 800], async ({ p }) => {
     go = (to) => p.evaluate((to) => (location.hash = to), to),
     look = () => p.evaluate(() => qa.past.look())
   await go('#historia/mundo/1500')
-  await p.waitForFunction(() => window.ATLAS_HISTORICO && document.querySelectorAll('.hxEraRow').length === 6, { timeout: 10000 })
+  await p.waitForFunction(() => window.ATLAS_HISTORICO && document.querySelectorAll('.hxEraRow').length === 8, { timeout: 10000 })
   assert.equal(await text('#hxBig'), '1500')
-  assert.equal((await p.$$eval('.hxEraRow em', (e) => e.filter((x) => x.textContent.length > 8))).length, 6, 'Cada historia explica su contorno')
+  assert.equal((await p.$$eval('.hxEraRow em', (e) => e.filter((x) => x.textContent.length > 8))).length, 8, 'Cada historia explica su contorno')
   // Todas las historias entran y salen en sus fechas, y su regla coincide con el año.
   const { course } = await p.evaluate(() => {
     const { course } = qa.past.look()
@@ -69,13 +69,17 @@ await check([1280, 800], async ({ p }) => {
   await press('close')
   await press('hxAll')
   await press('hxStep:5')
+  // Al cerrar una ventana el historial retrocede; se le deja llegar antes de escribir otra dirección.
+  const llega = () => sleep(150)
+  await llega()
   for (const [group, count] of [
-    ['civilizaciones', 5],
-    ['imperios', 9],
+    ['civilizaciones', 12],
+    ['imperios', 14],
   ]) {
     await go('#historia/' + group)
     await p.waitForFunction((n) => document.querySelectorAll('.hxCard').length === n, {}, count)
     await press('close')
+    await llega()
   }
   await go('#historia/espanol/1521')
   await p.waitForSelector('[data-do="hxOther:mexica"]')

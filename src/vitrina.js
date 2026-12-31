@@ -1,7 +1,11 @@
 import * as T from 'three'
 import { worn } from './texturas.js'
+import { culture } from './vitrina-culturas.js'
 // Modelos de las piezas descritas en piezas.js.
-export function exhibit(id, { group, mat, mesh, box, cyl, ball, ring, steel, gold, dark, rand }) {
+export function exhibit(id, tools) {
+  const turn = culture(id, tools)
+  if (turn) return turn
+  const { group, mat, mesh, box, cyl, ball, ring, steel, gold, dark, rand } = tools
   const copper = worn(mat(0xb06f35, 0.92, 0.33), 'metal', 0.6),
     bronze = worn(mat(0x9a7b3c, 0.93, 0.36), 'metal'),
     leather = worn(mat(0x64321d, 0.02, 0.72), 'cuero'),

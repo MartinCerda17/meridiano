@@ -6,6 +6,7 @@ import { unfold } from '../src/series.js'
 import { tidy } from '../scripts/series.mjs'
 import atlas from '../src/cronicas.js'
 import { pieces } from '../src/piezas.js'
+import { zonas } from '../src/zonas.js'
 
 // Comprueba lo que recibe el visitante frente a los archivos editables.
 const text = (f) => readFileSync(f, 'utf8'),
@@ -73,13 +74,14 @@ const shapes = new Set(site.ATLAS_HISTORICO.features.map((f) => f.properties.id)
 for (const a of atlas) {
   assert(pieces[a.id], a.id)
   picture('epoca-' + a.id)
-  assert(a.refs.length >= 2 && a.photos.length >= 2, a.id)
+  // Las culturas con zona dibujada a mano aún no tienen fotografías: dicen en qué museo están sus piezas.
+  assert(a.refs.length >= 2 && (a.photos.length >= 2 || a.museum.length >= 2), a.id)
   a.photos.forEach((_, i) => {
     for (const folder of ['', 'mini/']) assert(existsSync('docs/epocas/' + folder + a.id + i + '.webp'), a.id + i)
   })
   a.trip.forEach((e, i) => {
     assert(e.year !== 0 && (!i || a.trip[i - 1].year < e.year), a.id + ' ' + e.year)
-    for (const k of e.geo) assert(shapes.has(k), a.name + ' ' + k)
+    for (const k of e.geo) assert(shapes.has(k) || zonas[k], a.name + ' ' + k)
   })
 }
 // Comercio: el índice comprimido frente a los catálogos de cada año.

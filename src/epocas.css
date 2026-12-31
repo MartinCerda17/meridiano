@@ -915,6 +915,57 @@ body.historical {
 .hxTimeHead > div strong {
   white-space: nowrap;
 }
+/* Letrero de la marcha: qué campaña se ve y cómo repetirla. */
+.hxRuta {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 420px);
+  min-height: 38px;
+  padding: 5px 6px 5px 13px;
+  border-radius: 12px;
+  border: 1px solid #bbd7f035;
+  background: #0d1929f0;
+  box-shadow: 0 5px 24px #0003;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #f1f5fa;
+}
+.hxRuta[hidden] {
+  display: none;
+}
+.hxRuta > svg {
+  flex: none;
+  color: var(--epoch);
+}
+.hxRuta > span {
+  padding-right: 7px;
+  text-wrap: balance;
+}
+.hxRuta button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #101a25;
+  background: var(--epoch);
+}
+.hxRuta button:hover {
+  filter: brightness(1.12);
+}
+.hxBody .hxCamino {
+  margin: 9px 0 15px;
+}
 .hxMiniTitle {
   display: none;
 }
@@ -937,6 +988,32 @@ body.historical {
   }
   .historical #hxMap {
     bottom: 8px;
+  }
+  .conRuta .hxMiniTitle {
+    display: none;
+  }
+  .hxRuta {
+    left: 40px;
+    right: 98px;
+    bottom: calc(100% + 11px);
+    width: fit-content;
+    max-width: none;
+    margin-inline: auto;
+    transform: none;
+    gap: 7px;
+    min-height: 34px;
+    padding: 4px 4px 4px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.22;
+  }
+  .hxRuta > span {
+    padding-right: 4px;
+  }
+  .hxRuta button {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
   }
 }
 .hxModel {
@@ -1272,6 +1349,104 @@ button.hxNextUp:hover {
 }
 @media (max-width: 380px) {
   .hxTabs button svg {
+    display: none;
+  }
+}
+/* Culturas: el objeto en 3D como portada, la fuente junto a cada dato y lo que se cuenta en la cena. */
+.hxCover img[src^='objetos/'],
+.hxCard img[src^='objetos/'],
+.hxEraRow img[src^='objetos/'] {
+  object-fit: contain;
+  padding: 7%;
+  background: radial-gradient(circle at 50% 38%, #35506a, #14263a 72%);
+}
+.hxCard img[src^='objetos/'] {
+  padding: 9px;
+}
+.hxEraRow img[src^='objetos/'] {
+  padding: 3px;
+}
+.hxBody .hxCita {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #9fb2c6;
+}
+.hxCita a,
+.hxCena a {
+  color: #c9dcee;
+  text-decoration: underline;
+  text-decoration-color: #7f99b3;
+  text-underline-offset: 2px;
+}
+.hxCita a:hover,
+.hxCena a:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+.hxCena {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0 0;
+  padding: 13px;
+  border: 1px solid color-mix(in srgb, var(--epoch) 34%, transparent);
+  border-radius: 12px;
+  color: #e6eef7;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.hxCena small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--epoch);
+  font-size: 11px;
+  font-weight: 640;
+}
+.hxCena svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--epoch);
+}
+.hxLegend .hxAprox {
+  flex-basis: 100%;
+  color: #9fb2c6;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.hxPieza {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--edge);
+  color: #cbd8e6;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.hxPieza strong {
+  display: block;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 560;
+}
+.hxPieza svg {
+  flex: none;
+  color: var(--epoch);
+}
+.hxPieza svg:last-child {
+  margin-left: auto;
+}
+.hxPieza:hover strong {
+  text-decoration: underline;
+}
+/* En pantallas angostas el botón de repetir se queda en su flecha; su nombre sigue en «aria-label». */
+@media (max-width: 370px) {
+  .hxRuta button {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hxRuta button span {
     display: none;
   }
 }

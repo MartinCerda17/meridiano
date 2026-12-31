@@ -1,7 +1,8 @@
-import { Region, vec, dot, angle, route, clamp } from './mapa.js'
+import { Region, vec, angle, route, clamp } from './mapa.js'
 import { ink } from './globo.js'
 import { WAVE } from './motor.js'
 import { piece } from './carga.js'
+import { zonas } from './zonas.js'
 
 // Los contornos históricos son una colección aparte (GPL v3) que se descarga al entrar a Historia.
 const features = new Map()
@@ -30,9 +31,15 @@ function rounded(ring) {
   out.push(out[0])
   return out
 }
+// Las zonas dibujadas a mano no esperan la descarga. Su orilla difuminada dice que no son fronteras.
+for (const [id, { nota, orilla, mar, contacto, figuras }] of Object.entries(zonas)) {
+  const r = Region.from(soft({ type: 'MultiPolygon', coordinates: figuras.map((f) => [[...f, f[0]]]) }))
+  r.zona = { orilla, mar, fuerza: contacto ? 0.6 : 1 }
+  features.set(id, { nota, region: r, contacto })
+}
 let loading
 export const notes = (id) => features.get(id)?.nota
-export const ready = () => features.size > 0
+export const zonal = (id) => !!features.get(id)?.region.zona
 export function load() {
   return (loading ??= piece('ATLAS_HISTORICO')
     .then(({ features: list }) => {
@@ -47,16 +54,14 @@ export function load() {
 export const region = (id) => features.get(id)?.region
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-const FRONT = 1750,
-  FADE = 620
-// Territorios sobre el globo. Al cambiar de fecha el nuevo avanza desde el lugar del hecho.
+const FADE = 620
+// Territorios sobre el globo. Un mapa se funde con el siguiente o avanza como tinta, según un reloj ajeno.
 export function territories(G) {
   const cache = new Map()
   let current = null,
     previous = null,
     start = -1e9,
-    length = 1,
-    front = [0, 0, 1, 0],
+    ink0 = null,
     parts = []
   const key = (list) => list.map((p) => p.join('')).join('|')
   function get(list) {
@@ -76,27 +81,27 @@ export function territories(G) {
         }
     return a
   }
-  // «parts» es [[contorno, color], …]. Sin «site» un mapa se funde con el siguiente.
-  function show(list, site, wait = 0) {
-    if (key(list) === key(parts) && current) return
-    const first = !current && !parts.length
+  // «list» es [[contorno, color], …]. «tinta» trae la textura con el momento en que cambia cada lugar,
+  // su recuadro y quién lleva el avance; sin ella un mapa se funde con el otro.
+  function show(list, tinta = null) {
+    if (key(list) === key(parts) && current && !tinta) return
     parts = list
     previous = current
     current = get(list)
-    length = reduced ? 1 : site ? FRONT : FADE
-    start = performance.now() + (reduced ? 0 : wait)
-    if (site) {
-      const c = vec(site)
-      let far = 0.05
-      for (const a of [current, first ? null : previous])
-        if (a) for (let i = 0; i < a.points.length; i += 16) far = Math.max(far, Math.acos(clamp(dot(c, a.points.subarray(i, i + 3)), -1, 1)))
-      front = [...c, Math.min(far, 2.4)]
-    } else front = [0, 0, 1, 0]
+    ink0 = reduced ? null : tinta
+    start = reduced ? -1e9 : performance.now()
     G.paint()
   }
-  const phase = () => clamp((performance.now() - start) / length, 0, 1)
+  const phase = () => (ink0 ? ink0.avance() : clamp((performance.now() - start) / FADE, 0, 1))
   return {
     show,
+    // Vuelve a poner el mapa de antes para contar otra vez cómo cambió.
+    desde(list) {
+      parts = list
+      current = get(list)
+      previous = ink0 = null
+      start = -1e9
+    },
     // Deja listo el siguiente mapa mientras no pasa nada más.
     prepare: (list) => get(list) && G.paint(),
     refresh() {
@@ -108,25 +113,25 @@ export function territories(G) {
     },
     clear() {
       parts = []
-      current = previous = null
+      current = previous = ink0 = null
       for (const a of cache.values()) G.release(a)
       cache.clear()
     },
-    busy: () => phase() < 1,
+    busy: () => phase() < 1 && !ink0?.quieto(),
     phase,
-    scene(s, now) {
+    scene(s) {
       const t = phase(),
         cream = ink('#fff4d2')
-      if (t === 1) previous = null
+      if (t === 1) previous = ink0 = null
       for (const [a, channel] of [
         [current, [0, 0, 1, 0]],
         [previous, [0, 0, 0, 1]],
       ])
-        if (a) s.lines.push({ data: a.lines, width: 1.05, channel })
+        if (a?.lines) s.lines.push({ data: a.lines, width: 1.05, channel })
       const u = s.uniforms
       u.rim = 1
       u.spread = t
-      u.front = front
+      if (ink0) Object.assign(u, { tinta: 1, campo: ink0.tex, boxk: ink0.box })
       if (current) {
         s.line0 = [...cream.slice(0, 3), 0.92]
         Object.assign(u, { ink0: [1, 1, 1, 0.62], z0: current.tex, box0: current.box, shine0: [1, 1, 1, 1.25] })

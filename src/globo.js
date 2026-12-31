@@ -52,6 +52,7 @@ export function globe(select, renderLegend) {
     historical = false,
     fly = null,
     glide = null,
+    guide = null,
     drag = null,
     vel = [0, 0],
     rotating = false,
@@ -101,7 +102,8 @@ export function globe(select, renderLegend) {
   function area(parts, { most = 2048, sharp = 230 } = {}) {
     let box
     const placed = parts.map(([r, color]) => {
-      const b = r.box
+      const m0 = (r.zona?.orilla ?? 0) * 1.6,
+        b = [r.box[0] - m0 * 1.3, r.box[1] - m0, r.box[2] + m0 * 1.3, r.box[3] + m0]
       let shift = 0
       if (box) shift = Math.round(((box[0] + box[2]) / 2 - (b[0] + b[2]) / 2) / 360) * 360
       const m = [b[0] + shift, b[1], b[2] + shift, b[3]]
@@ -123,19 +125,63 @@ export function globe(select, renderLegend) {
     paper.width = cw
     paper.height = ch
     for (const [r, color, shift] of placed) {
+      if (r.zona) {
+        blot(r, color, W - pad / sx, N + pad / sy, sx, sy, shift)
+        continue
+      }
       pen.beginPath()
       r.trace(pen, W - pad / sx, N + pad / sy, sx, sy, shift)
       pen.fillStyle = color
       pen.fill('evenodd')
     }
     const tex = M.image(paper, { mips: true, flat: true }),
-      points = strokes(placed.flatMap(([r]) => r.lines))
+      points = strokes(placed.flatMap(([r]) => (r.zona ? [] : r.lines)))
     return {
       tex,
       box: [((W + E) / 2) * rad, (N + pad / sy) * rad, sx / (cw * rad), sy / (ch * rad)],
-      points,
-      lines: M.lines(points),
+      lines: points.length ? M.lines(points) : null,
     }
+  }
+  // Una zona aproximada no tiene frontera: su orilla se difumina y sobre el mar casi se pierde.
+  const wet = document.createElement('canvas'),
+    brush = wet.getContext('2d'),
+    mask = document.createElement('canvas'),
+    soil = mask.getContext('2d')
+  function blot(r, color, west, north, sx, sy, shift) {
+    const { orilla, mar } = r.zona,
+      far = 20000
+    for (const c of [wet, mask]) {
+      c.width = paper.width
+      c.height = paper.height
+    }
+    // La tierra pasa completa; el mar, solo en parte.
+    soil.globalAlpha = mar
+    soil.fillRect(0, 0, mask.width, mask.height)
+    soil.globalAlpha = 1
+    soil.beginPath()
+    for (const c of land.countries)
+      for (const p of c.polygons)
+        for (const turn of [-360, 0, 360]) {
+          if (p.e + turn < west || p.w + turn > west + mask.width / sx || p.n < north - mask.height / sy || p.s > north) continue
+          // Sin «closePath»: «fill» cierra cada anillo solo, y con todo el planeta costaba setenta milésimas.
+          for (const ring of p.rings)
+            for (let i = 0; i < ring.length; i += 2) soil[i ? 'lineTo' : 'moveTo']((ring[i] + turn - west) * sx, (north - ring[i + 1]) * sy)
+        }
+    soil.fill()
+    // Solo se ve la sombra de la figura, que cae dentro del lienzo: así se difumina en cualquier navegador.
+    brush.shadowColor = color
+    brush.shadowBlur = orilla * sy * 1.5
+    brush.shadowOffsetX = far
+    brush.beginPath()
+    r.trace(brush, west + far / sx, north, sx, sy, shift)
+    brush.fill('evenodd')
+    brush.shadowColor = 'transparent'
+    brush.globalCompositeOperation = 'destination-in'
+    brush.drawImage(mask, 0, 0)
+    pen.globalAlpha = r.zona.fuerza ?? 1
+    pen.drawImage(wet, 0, 0)
+    pen.globalAlpha = 1
+    wet.width = wet.height = mask.width = mask.height = 0
   }
   // Litoral exacto de lo que se ve. Se traza cuando el globo se detiene cerca de la superficie, en
   // rebanadas de cuatro milésimas para que no estorbe si alguien vuelve a mover el globo.
@@ -219,7 +265,7 @@ export function globe(select, renderLegend) {
   function release(a) {
     if (!a) return
     M.gl.deleteTexture(a.tex)
-    M.drop(a.lines)
+    if (a.lines) M.drop(a.lines)
   }
   function nation(code) {
     if (areas.has(code)) {
@@ -352,7 +398,7 @@ export function globe(select, renderLegend) {
         shine1: [1, 0.9, 0.6, 0.35 * now.hot],
         rim: 0,
         spread: 1,
-        front: [0, 0, 1, 1],
+        tinta: 0,
       },
     }
     if (scenario) scenario.scene(s, now)
@@ -645,7 +691,7 @@ export function globe(select, renderLegend) {
   }
 
   // Un solo reloj para todo. Dibuja como máximo una vez por cuadro y se detiene cuando no hay cambios.
-  const moving = () => !!(fly || glide || drag || rotating || Math.hypot(...vel) > 0.001)
+  const moving = () => !!(fly || glide || guide || drag || rotating || Math.hypot(...vel) > 0.001)
   let quality = 1,
     beat = 16.7,
     slow = 0,
@@ -676,7 +722,13 @@ export function globe(select, renderLegend) {
     const before = moving()
     if (before) rhythm(gap)
     ran = before
-    if (fly) {
+    if (guide) {
+      // Quien narra lleva la cámara hasta que alguien toque el globo.
+      const at = guide(t)
+      if (at) [lat, lon, zoom] = at
+      else guide = null
+      dirty = true
+    } else if (fly) {
       const k = clamp((t - fly.t) / fly.d, 0, 1),
         q = k * k * k * (k * (k * 6 - 15) + 10)
       lat = fly.a + q * fly.da
@@ -730,13 +782,13 @@ export function globe(select, renderLegend) {
   }
   function aim(a, b, z = 1, duration = 720) {
     vel = [0, 0]
-    glide = null
+    glide = guide = null
     clear()
     fly = {
       a: lat,
       b: lon,
       z: zoom,
-      to: clamp(z, 0.68, 18),
+      to: clamp(z, 0.68, 30),
       da: a - lat,
       db: ((((b - lon) % 360) + 540) % 360) - 180,
       d: reduce ? 1 : duration,
@@ -762,7 +814,7 @@ export function globe(select, renderLegend) {
     clear()
     ptr.set(e.pointerId, e)
     out.setPointerCapture(e.pointerId)
-    fly = glide = null
+    fly = glide = guide = null
     vel = [0, 0]
     if (ptr.size === 2) {
       const [a, b] = ptr.values()
@@ -851,7 +903,7 @@ export function globe(select, renderLegend) {
     'wheel',
     (e) => {
       e.preventDefault()
-      fly = null
+      fly = guide = null
       vel = [0, 0]
       clear()
       const b = out.getBoundingClientRect()
@@ -954,6 +1006,15 @@ export function globe(select, renderLegend) {
       goal.border = value ? 0 : 1
       clear()
       paint()
+    },
+    // Cámara de una escena: «fn» recibe la hora y devuelve [lat, lon, escala], o nada cuando termina.
+    // Sin función, suelta la cámara y deja seguir el vuelo que ya hubiera.
+    guide(fn) {
+      guide = fn
+      if (!fn) return
+      fly = glide = null
+      vel = [0, 0]
+      wake()
     },
     // Animación continua encima del globo ya dibujado.
     animate(fn) {

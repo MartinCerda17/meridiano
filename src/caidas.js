@@ -117,4 +117,103 @@ export default {
       ['El Orden Mundial', 'https://elordenmundial.com/hoy-en-la-historia/12-marzo/12-de-marzo-de-1930-gandhi-conduce-la-marcha-de-la-sal-contra-el-monopolio-britanico-en-la-india/'],
     ],
   ],
+  caral: [
+    'El sapo que llamó a la lluvia',
+    'Dejó de llover. Los ríos se secaron, los campos se volvieron arena y la gente fue dejando Caral. En Vichama, cerca del mar, alguien modeló en un muro cuerpos flacos con las costillas marcadas. Después, más arriba, apareció un sapo con manos humanas y un rayo en la cabeza. Los arqueólogos creen que anuncia el agua. Caral quedó vacía; su gente siguió en otra parte.',
+    [
+      ['Archaeology Magazine', 'https://archaeology.org/news/2025/11/06/ancient-murals-in-peru-reminded-residents-of-climate-crisis/'],
+      ['BioBioChile / EFE', 'https://www.biobiochile.cl/noticias/sociedad/historia/2024/08/23/la-civilizacion-mas-antigua-de-latinoamerica-paso-por-fuerte-cambio-climatico-que-los-obligo-a-migrar.shtml'],
+    ],
+  ],
+  indo: [
+    'Cuando el río dejó de llegar',
+    'Durante siglos, las lluvias del verano llenaron los ríos del Indo. Luego llovió menos y algunos ríos solo corrían una parte del año. No hubo un solo desastre: las ciudades se fueron quedando vacías. Las familias caminaron al este, donde aún llovía bien, y vivieron en aldeas. Dejaron sus sellos con signos muy pequeños. Casi 4,000 años después, nadie ha podido leerlos.',
+    [
+      ['PNAS · ríos y monzón (PMC)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054'],
+      ['Instituto Oceanográfico Woods Hole', 'https://www.whoi.edu/press-room/news-release/climate-change-led-to-collapse-of-ancient-indus-civilization-study-finds'],
+    ],
+  ],
+  minoica: [
+    'El volcán no acabó con Creta',
+    'En la isla de Thera el volcán avisó, y la gente de Akrotiri alcanzó a irse: ahí no se ha encontrado ningún muerto. Creta siguió adelante e incluso levantó palacios nuevos. El golpe llegó después, hacia 1450 a. C. Los palacios ardieron o quedaron vacíos, y nadie sabe bien quién fue. Cuando Cnosos volvió a llevar sus cuentas, ya las escribía en griego.',
+    [
+      ['Universidad de Dartmouth · Thera', 'https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-17-narrative/'],
+      ['Wikipedia · erupción minoica', 'https://en.wikipedia.org/wiki/Minoan_eruption'],
+    ],
+  ],
+  olmeca: [
+    'La ciudad que perdió sus ríos',
+    'San Lorenzo era la ciudad más grande de Mesoamérica. Hacia 900 a. C. sus cabezas de piedra ya estaban enterradas y casi todos se habían ido. La Venta tomó su lugar durante unos cinco siglos. Después cambiaron los ríos que daban pesca, siembra y camino, y también se vació. Pasaron más de dos mil años hasta que, en 1862, José Melgar encontró otra cabeza cerca de Tres Zapotes.',
+    [
+      ['EBSCO · San Lorenzo', 'https://www.ebsco.com/research-starters/anthropology/san-lorenzo-archaeological-site'],
+      ['Wikipedia · Olmecas (en inglés)', 'https://en.wikipedia.org/wiki/Olmecs'],
+      ['Wikipedia · Tres Zapotes (en inglés)', 'https://en.wikipedia.org/wiki/Tres_Zapotes'],
+    ],
+  ],
+  cartago: [
+    'Las mujeres que dieron su cabello',
+    'Roma pidió las armas y Cartago las entregó. Luego pidió que todos dejaran la ciudad, y entonces dijeron que no. Cuenta Apiano que liberaron a los esclavos y volvieron talleres los templos. Hacían 100 escudos y 300 espadas al día. Faltaban cuerdas para las catapultas y las mujeres se cortaron el cabello. Resistieron casi tres años, hasta 146 a. C.',
+    [
+      ['Apiano, Guerras púnicas (Livius)', 'https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-19/'],
+      ['Wikipedia · sitio de Cartago', 'https://en.wikipedia.org/wiki/Siege_of_Carthage_(Third_Punic_War)'],
+    ],
+  ],
+  maurya: [
+    'El rey que se arrepintió en piedra',
+    'Ashoka ganó la guerra de Kalinga y mandó grabar en las rocas que le dolía: 100,000 muertos y 150,000 personas llevadas lejos de su casa. Ya no hizo más conquistas. Casi cincuenta años después de su muerte, el último emperador miraba desfilar a sus soldados. Su propio general, Pushyamitra, lo mató ahí mismo. Así se acabaron los mauryas.',
+    [
+      ['Edictos de Ashoka, trad. Dhammika', 'https://www.cs.colostate.edu/~malaiya/ashoka.html?vm=r'],
+      ['Wikipedia · Imperio maurya', 'https://en.wikipedia.org/wiki/Maurya_Empire'],
+    ],
+  ],
+  teotihuacan: [
+    'El incendio que escogió a los poderosos',
+    'Una ciudad de cien mil personas empezó a arder, pero no toda. Quemaron los templos de la gran avenida y saquearon el palacio de Xalla, donde vivían los jefes. Las casas de la mayoría quedaron en pie. No hay huellas de un ejército extranjero. Quizá fueron los propios vecinos, cansados de sus gobernantes. Nadie dejó escrito por qué, y la ciudad se fue quedando sola.',
+    [
+      ['El Universal · la caída', 'https://eluniversal.com.mx/english/evidence-suggests-city-teotihuacan-collapsed-570-ad'],
+      ['Wikipedia · Teotihuacan', 'https://en.wikipedia.org/wiki/Teotihuacan'],
+    ],
+  ],
+  aksum: [
+    'El reino que se apagó sin batalla',
+    'Aksum no tuvo un último día. Primero dejó de mandar en el mar Rojo y el comercio se fue por otros caminos. Luego la tierra de los cerros se deslavó, y entre 730 y 760 las lluvias se volvieron caprichosas. La gente se mudó a lo alto de la sierra. Ya nadie acuñaba monedas. En la vieja ciudad quedaron las torres, y la más grande, rota en el suelo.',
+    [
+      ['Lumen Learning · Reino de Aksum', 'https://courses.lumenlearning.com/suny-worldhistory/chapter/kingdom-of-aksum/'],
+      ['Wikipedia · Kingdom of Aksum', 'https://en.wikipedia.org/wiki/Kingdom_of_Aksum'],
+      ['Wikipedia · Axum', 'https://en.wikipedia.org/wiki/Axum'],
+    ],
+  ],
+  abasi: [
+    '¿De verdad el río se puso negro de tinta?',
+    'En febrero de 1258 los mongoles saquearon Bagdad durante una semana y mataron al califa. Siglos después se contaba que echaron tantos libros al Tigris que el agua corrió negra de tinta. Nadie sabe cuántos se perdieron. Pero una investigación reciente encontró otra cosa: antes de dos años, grandes bibliotecas de la ciudad ya estaban abiertas y había clases.',
+    [
+      ['Wikipedia · Sitio de Bagdad', 'https://en.wikipedia.org/wiki/Siege_of_Baghdad'],
+      ['History of Information · la versión de la tinta', 'https://www.historyofinformation.com/detail.php?id=249'],
+    ],
+  ],
+  vikingos: [
+    'La última noticia fue una boda',
+    'En septiembre de 1408, Sigrid y Thorstein se casaron en la iglesia de Hvalsey, en Groenlandia. Los curas preguntaron tres domingos seguidos si alguien se oponía, y nadie dijo nada. Luego los novios se fueron a vivir a Islandia. De los nórdicos de Groenlandia no hay más noticias escritas. Unas décadas después ya no quedaba ninguno. La iglesia, en ruinas, sigue ahí.',
+    [
+      ['Nunatsiaq News · la boda de Hvalsey', 'https://nunatsiaq.com/stories/article/a-wedding-at-hvalsey-church/'],
+      ['Wikipedia · iglesia de Hvalsey', 'https://en.wikipedia.org/wiki/Hvalsey_Church'],
+      ['Wikipedia · asentamientos nórdicos en Groenlandia', 'https://en.wikipedia.org/wiki/Norse_settlements_in_Greenland'],
+    ],
+  ],
+  polinesia: [
+    'La canoa que les dio la razón a los abuelos',
+    '¿Llegaron a propósito o los arrastró la corriente? Eso se discutía. En 1976 la canoa Hōkūleʻa salió de Maui, en Hawái, sin instrumentos. La guiaba Mau Piailug, un maestro de Micronesia que leía estrellas y olas. A los 34 días entró al puerto de Papeete, en Tahití. La esperaban más de 17,000 personas, como la mitad de la isla. Los grandes viajes habían vuelto.',
+    [
+      ['Hōkūleʻa · archivo del viaje de 1976', 'https://archive.hokulea.com/holokai/1976/ben_finney.html'],
+      ['Wikipedia · Hōkūleʻa', 'https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa'],
+    ],
+  ],
+  purepecha: [
+    'El rey que no quiso pelear',
+    'Los mexicas pidieron ayuda contra los españoles, y los purépechas sacrificaron a sus mensajeros. Cuando cayó Tenochtitlan, Tangáxoan decidió no pelear. Fue a ver a Cortés con ropa humilde y muchos regalos. De poco le sirvió: en 1530 Nuño de Guzmán quiso más oro, lo torturó y lo quemó junto al río Lerma. Su reino acabó. Su gente sigue ahí y habla su lengua.',
+    [
+      ['Indigenous Mexico · Michoacán', 'https://indigenousmexico.org/articles/michoacan-from-kingdom-to-colony-to-sovereign-state-1324-2015'],
+      ['Bancroft · Historia de México', 'https://en.wikisource.org/wiki/History_of_Mexico_(Bancroft)/Volume_2/Chapter_3'],
+    ],
+  ],
 }

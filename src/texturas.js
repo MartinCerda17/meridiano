@@ -46,6 +46,15 @@ const RECIPES = {
   mosaico: `Obra obra(vec3 c,vec3 p){vec4 g=celdas(vec3(p.x,p.y*.35,p.z)*8.6);float junta=smoothstep(.035,.1,g.w),veta=nubes(p*13.+g.z*31.);
  vec3 k=mix(c*.72,c*vec3(1.55,1.24,1.08),g.z);k=mix(k,vec3(.05,.2,.17),smoothstep(.56,.8,veta)*.6)*(.82+.3*veta);k=mix(vec3(.05,.035,.022),k,junta);
  return Obra(k,junta*.019+(g.z-.5)*.004+veta*.002,(1.-junta)*.4-.16*g.z);}`,
+  piedra: `Obra obra(vec3 c,vec3 p){float m=nubes(p*1.9+3.),fino=nubes(p*13.),poro=ruido(p*58.),hoyo=smoothstep(.6,.78,nubes(p*7.+11.));
+ vec3 k=c*(.62+.5*m)*(.8+.4*fino)*(.9+.2*poro);k=mix(k,c*vec3(.42,.4,.36),hoyo*.55);
+ return Obra(k,fino*.013+poro*.0028-hoyo*.011+m*.008,.08*(fino-.5));}`,
+  barro: `Obra obra(vec3 c,vec3 p){float m=nubes(p*2.6),torno=nubes(vec3(p.x*2.,p.y*34.,p.z*2.)),poro=ruido(p*64.);
+ vec3 k=c*(.72+.44*m)*(.92+.16*torno)*(.94+.12*poro);return Obra(k,torno*.0028+poro*.0014+m*.004,.12*(m-.5));}`,
+  // Hiladas de ladrillo con junta clara.
+  ladrillo: `Obra obra(vec3 c,vec3 p){float y=p.y*19.,fila=floor(y),x=atan(p.z,p.x)*length(p.xz)*9.+mod(fila,2.)*.5;
+ float junta=min(smoothstep(0.,.14,fract(y))*smoothstep(1.,.86,fract(y)),smoothstep(0.,.07,fract(x))*smoothstep(1.,.93,fract(x))),m=nubes(p*3.),t=azar(vec3(floor(x),fila,3.));
+ vec3 k=c*(.66+.4*m)*(.82+.32*t);k=mix(c*.62,k,junta);return Obra(k,junta*.007+m*.004,.1*(1.-junta));}`,
   obsidiana: `Obra obra(vec3 c,vec3 p){vec4 g=celdas(p*9.);float onda=.5+.5*sin(g.x*44.);return Obra(c*(.7+.5*g.z),g.x*.026+onda*.0011,-.03);}`,
 }
 export function worn(material, recipe, strength = 1) {

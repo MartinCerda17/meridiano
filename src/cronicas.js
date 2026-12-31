@@ -1,5 +1,7 @@
 // Los años negativos son a. C. Las escenas indican hitos, no interpolaciones entre fronteras.
 import art from '../datos/piezas.json' with { type: 'json' }
+import culturas from './culturas.js'
+import curiosidades from './curiosidades.js'
 const met = 'https://www.metmuseum.org/essays/',
   wh = 'https://www.worldhistory.org/'
 const atlas = []
@@ -49,6 +51,7 @@ function story(
     refs,
     trip,
     photos: art[id],
+    facts: curiosidades[id],
   })
 }
 story(
@@ -1283,4 +1286,5 @@ story(
     ],
   ],
 )
+atlas.push(...culturas.map((c) => ({ ...c, photos: [] })))
 export default atlas

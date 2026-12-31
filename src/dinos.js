@@ -69,6 +69,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     blast = null,
     spot = 0,
     beat = 0,
+    apretado = 1,
     sparks = []
   const animals = list.map((d, i) => ({ d, a: 0, dx: 0, dy: 0, dir: 1, walk: i * 0.37, hop: 0, box: null }))
   // Las tiras de marcha se descomprimen una por una, fuera del hilo principal.
@@ -572,13 +573,15 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
         (phone ? 62 : clamp((R / zoom) * 0.3, 46, 98)) *
         (0.8 + 0.5 * Math.sqrt(m.d.length / 26)) *
         clamp(zoom ** 0.45, 0.85, 1.9) *
-        (solo ? 1.75 : 1)
+        (solo ? 1.75 : apretado)
       m.h = (m.w * FH) / FW
       m.solo = solo
       m.text = view.measure(short(m.d), '560 ' + (phone ? 10 : 11.5) + 'px Inter', '0px')
       m.tag = Math.max(m.w * 0.92, m.text + 10)
       shown.push(m)
     }
+    // Cuando hay muchos a la vista se dibujan un poco más chicos, para que quepan.
+    apretado += (clamp(1.2 - shown.length * 0.0155, 0.72, 1) - apretado) * (1 - Math.exp(-dt * 4))
     spread(shown, w, h, dt)
     // Los nombres que no caben se desvanecen en lugar de encimarse.
     const named = []
@@ -948,7 +951,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
   function country(code) {
     if (game || blast || ma >= 1) return
     const some = list.filter((d) => d.sites.some((s) => s[3] === code))
-    if (!some.length) return toast(C[code].name + ': sin hallazgos de estas 15 especies')
+    if (!some.length) return toast(C[code].name + ': sin hallazgos de estos ' + list.length + ' dinosaurios')
     if (some.length === 1) return pick(some[0].id, false)
     home(code)
   }
@@ -958,7 +961,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     sync()
     show(
       header('Cómo leer este mapa', true) +
-        `<div class="dnBody"><h4>Los puntos</h4><p class="dnText">Cada punto es un sitio con fósiles registrado en la ${ext(['Paleobiology Database', 'https://paleobiodb.org/'])}, consultada el 28 de diciembre de 2026. Se muestra una selección, no todos los hallazgos. El círculo hueco indica una identificación por confirmar.</p><h4>Los continentes</h4><p class="dnText">Las posiciones salen del modelo de ${ext(['Merdith y colaboradores (2021)', 'https://doi.org/10.1016/j.earscirev.2020.103477'])}, consultado en ${ext(['GPlates Web Service', 'https://gws.gplates.org/'])}. Usamos la silueta de los países de hoy para que los reconozcas. Las costas de entonces eran distintas y varios mares cubrían parte de la tierra.</p><h4>Los colores</h4><p class="dnText">El relieve es el actual. Los bosques y desiertos son una ilustración según la latitud. También es ilustrativo el color de la piel de los animales.</p><h4>Los dinosaurios</h4><p class="dnText">Los modelos vienen de ${ext(['Mesozoico', 'https://martincerda17.github.io/mesozoico/'])}. No están a escala con el globo.</p></div>`,
+        `<div class="dnBody"><h4>Los puntos</h4><p class="dnText">Cada punto es un sitio con fósiles registrado en la ${ext(['Paleobiology Database', 'https://paleobiodb.org/'])}, consultada el 28 y el 30 de diciembre de 2026. Se muestra una selección, no todos los hallazgos. El círculo hueco indica una identificación por confirmar.</p><h4>Los continentes</h4><p class="dnText">Las posiciones salen del modelo de ${ext(['Merdith y colaboradores (2021)', 'https://doi.org/10.1016/j.earscirev.2020.103477'])}, consultado en ${ext(['GPlates Web Service', 'https://gws.gplates.org/'])}. Usamos la silueta de los países de hoy para que los reconozcas. Las costas de entonces eran distintas y varios mares cubrían parte de la tierra.</p><h4>Los colores</h4><p class="dnText">El relieve es el actual. Los bosques y desiertos son una ilustración según la latitud. También es ilustrativo el color de la piel de los animales.</p><h4>Los dinosaurios</h4><p class="dnText">Los modelos vienen de ${ext(['Mesozoico', 'https://martincerda17.github.io/mesozoico/'])}. No están a escala con el globo.</p></div>`,
     )
   }
 

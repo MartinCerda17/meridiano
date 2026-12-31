@@ -80,7 +80,8 @@ export class Region {
   }
   static from(geometry) {
     const list = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
-    return new Region(() => list.map((p) => p.map((r) => r.flat())))
+    // Algunos puntos traen también una altura, que aquí no se usa.
+    return new Region(() => list.map((p) => p.map((r) => r.flatMap(([lon, lat]) => [lon, lat]))))
   }
   // Los contornos que cruzan el antimeridiano se desenrollan alrededor de su parte más grande.
   get polygons() {

@@ -8,15 +8,17 @@
 
 ## Historia
 
-**[Viaja por el Imperio mongol](https://martincerda17.github.io/meridiano/#historia/mongol/1279)** · [Imperios](https://martincerda17.github.io/meridiano/#historia/imperios) · [Civilizaciones antiguas](https://martincerda17.github.io/meridiano/#historia/civilizaciones)
+**[Viaja por el Imperio mongol](https://martincerda17.github.io/meridiano/#historia/mongol/1279)** · [Imperios y reinos](https://martincerda17.github.io/meridiano/#historia/imperios) · [Culturas y civilizaciones](https://martincerda17.github.io/meridiano/#historia/civilizaciones)
 
-Gira la Tierra, elige uno de los 14 recorridos y pulsa ▶ para viajar desde el principio. La barra tiene 94 paradas en total. Cambia la velocidad entre 0.5× y 2× o toca un punto del mapa para volver a un hito. Activa la mira para seguir cada lugar de cerca. Toca el pequeño planisferio para girar hacia el otro lado del mundo.
+Gira la Tierra, elige uno de los 26 recorridos y pulsa ▶ para viajar desde el principio. Hay 165 paradas en total. Cambia la velocidad entre 0.5× y 2× o toca un punto del mapa para volver a un hito. Activa la mira para seguir cada lugar de cerca. Toca el pequeño planisferio para girar hacia el otro lado del mundo.
 
+- Al pasar de una fecha a otra, el territorio crece ante tus ojos: columnas a pie, a caballo, en camello, con elefantes o en barco salen hacia las tierras nuevas y el color avanza detrás. Un letrero dice de qué campaña se trata o que la ruta es ilustrativa. **Repetir** la cuenta otra vez y ▶ la pausa. Mira a [Pizarro camino del Cusco](https://martincerda17.github.io/meridiano/#historia/inca/1533).
+- Doce culturas tienen sus ciudades marcadas y una zona aproximada, dibujada a mano: Caral, el valle del Indo, la Creta minoica, los olmecas, Cartago, los mauryas, Teotihuacan, Aksum, el califato abasí, los vikingos, Polinesia y el Estado purépecha.
 - Toca **El mundo en el año…** para ver juntos todos los que existían en una fecha. Arrastra la regla desde 3500 a. C. hasta 2000, o empieza en [1500](https://martincerda17.github.io/meridiano/#historia/mundo/1500).
 - Abre [Tenochtitlan en 1521](https://martincerda17.github.io/meridiano/#historia/mexica/1521) y usa **Otra mirada** para pasar al relato español del mismo año. Prueba también [Constantinopla en 1453](https://martincerda17.github.io/meridiano/#historia/romano/1453).
-- En **Vida** encontrarás lenguas, costumbres, formas de gobierno y cambios políticos. En **Armas** puedes girar un objeto de estudio en 3D y explorar conquistas y resistencias.
-- **La caída** cuenta cómo terminó cada imperio, con sus fuentes a la mano. Seis de esas historias también se escuchan.
-- **Museo** incluye 47 imágenes ampliables con enlaces a las fichas de las colecciones. El botón de enlace de la cabecera permite compartir una parada con tu clase.
+- En **Vida** encontrarás comida, inventos, lenguas, costumbres, formas de gobierno y cambios políticos. En **Armas** puedes girar un objeto de estudio en 3D y explorar conquistas y resistencias.
+- **La caída** cuenta cómo terminó cada imperio, con sus fuentes a la mano. Las catorce primeras también se escuchan; las de las doce culturas todavía no.
+- **Museo** incluye 47 imágenes ampliables con enlaces a las fichas de las colecciones. Las doce culturas aún no tienen fotografías: ahí se dice en qué museo están sus piezas. El botón de enlace de la cabecera permite compartir una parada con tu clase.
 
 La música es tranquila y empieza con el primer toque. El atlas te saluda una sola vez por visita. El botón de la bocina apaga todo, y el navegador lo recuerda.
 
@@ -24,7 +26,7 @@ Los territorios son aproximaciones. La fecha del suceso y la época del contorno
 
 ## Mundo de dinosaurios
 
-**[Abrir el mapa de los dinosaurios](https://martincerda17.github.io/meridiano/#dinos)**. Quince especies caminan sobre el lugar donde aparecieron sus fósiles. Mueve la línea del tiempo y los continentes viajan hasta formar Pangea.
+**[Abrir el mapa de los dinosaurios](https://martincerda17.github.io/meridiano/#dinos)**. Treinta y dos dinosaurios caminan sobre el lugar donde aparecieron sus fósiles. Mueve la línea del tiempo y los continentes viajan hasta formar Pangea.
 
 - Elige un dinosaurio y cambia entre **Hoy** y **Cuando vivía** para ver cuánto se ha movido ese lugar.
 - Pulsa ▶ para recorrer 228 millones de años en menos de medio minuto.
@@ -80,13 +82,14 @@ npm run build
 npm run abrir
 ```
 
-`npm test` corre quince pruebas en paralelo y tarda alrededor de minuto y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
+`npm test` corre diecisiete pruebas en paralelo y tarda alrededor de minuto y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
 
 | Prueba | Qué comprueba |
 | --- | --- |
 | `datos`, `flujos`, `mapa` | Series, los 88 millones de registros de comercio y la geometría del globo |
 | `atlas`, `estudio`, `comercio`, `historia` | Países, capas, piezas 3D, preguntas y línea del tiempo del comercio |
-| `imperios`, `siglos`, `dinos` | Los 14 recorridos, el mundo en un año y los dinosaurios |
+| `imperios`, `siglos`, `dinos` | Los 26 recorridos, el mundo en un año y los dinosaurios |
+| `culturas`, `marcha` | Fuentes, fechas, ciudades y campañas de cada relato; que la marcha corra, se pause, termine y no destelle |
 | `sonido`, `calma` | Música, voz y botón de silencio, y que los puntos de destino respiren despacio |
 | `regreso` | Que «atrás» cierre ventanas, fichas y secciones antes de salir del atlas |
 | `peso`, `archivo` | Tamaño del sitio, fluidez, reposo del globo y apertura con doble clic |

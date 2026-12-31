@@ -58,8 +58,9 @@ uniform float listo,thematic,capa,era,glow;
 uniform vec4 grid,border,line0,line1,shine0,shine1,box0,box1;
 uniform vec4 ink0,ink1; // tinte y opacidad de cada zona
 uniform float rim;   // 1 en los mapas históricos: el color se concentra en la frontera
-uniform vec4 front;  // lugar del hecho y radio que alcanza (0 = fundido)
 uniform float spread;// avance del nuevo territorio, de 0 a 1
+uniform float tinta; // 1: avanza y se retira según «campo»; 0: un mapa se funde con el otro
+uniform sampler2D campo; uniform vec4 boxk; // cuándo llega la tinta y cuándo se apaga cada lugar
 uniform sampler2D costa; uniform vec4 boxc; uniform float nitido; // litoral exacto de la zona visible
 uniform highp sampler3D grano;
 out vec4 o;
@@ -151,19 +152,30 @@ void main(){
   vec4 A=vec4(0.),B=vec4(0.),s; float ra=0.,rb=0.,blur=3.7+log2(E); vec3 ta=shine0.rgb,tb=shine1.rgb;
   if(ink0.a+line0.a>0.){A=zone(z0,box0,lo,la,0.);if(rim>0.){s=zone(z0,box0,lo,la,blur);ra=1.-smoothstep(.42,.97,s.a);ta=s.rgb/max(s.a,.04);}}
   if(ink1.a+line1.a>0.){B=zone(z1,box1,lo,la,0.);if(rim>0.){s=zone(z1,box1,lo,la,blur);rb=1.-smoothstep(.42,.97,s.a);tb=s.rgb/max(s.a,.04);}}
-  float on=1.,off=1.,ember=0.;
-  if(spread<1.&&front.w<=0.){on=spread;off=1.-spread;}
-  else if(spread<1.){
-   // El territorio nuevo avanza desde el lugar del hecho con un borde encendido.
-   float d=acos(clamp(dot(g,front.xyz),-1.,1.))/front.w,n=noise(g*11.)*.62+noise(g*29.)*.28+noise(g*71.)*.1;
-   float f=spread*1.42-.02-d-n*.36; on=smoothstep(0.,.035,f); off=1.-on;
-   ember=exp(-abs(f-.012)*mix(46.,30.,n))*max(A.a,B.a)*(1.-smoothstep(.86,1.,spread))*smoothstep(0.,.06,spread);
+  float on=1.,off=1.,filo=0.,seca=0.;
+  if(spread<1.){
+   float s=smoothstep(0.,1.,spread);
+   on=s;off=1.-s;
+   if(tinta>0.){
+    // Donde el territorio ya era suyo un mapa releva al otro sin que se note. En lo nuevo la tinta avanza
+    // detrás de las columnas y en lo perdido se seca de lejos hacia el centro.
+    float suyo=clamp(2.*min(A.a,B.a),0.,1.),x=lo-boxk.x; x-=2.*PI*floor(x/(2.*PI)+.5);
+    vec2 k=texture(campo,vec2(x*boxk.z+.5,(boxk.y-la)*boxk.w)).rg;
+    float z=15.*max(boxk.z,boxk.w),n=noise(g*z)*.56+noise(g*z*2.7)*.29+noise(g*z*7.3)*.15-.5;
+    float f=spread*1.13-.02-k.r-n*.11,h=spread*1.13-.02-k.g-n*.11;
+    on=mix(max(smoothstep(0.,.05,f),.3*smoothstep(-.05,.01,f)),s,suyo);
+    off=mix(1.-smoothstep(0.,.13,h),1.-s,suyo);
+    filo=smoothstep(-.012,.008,f)*exp(-max(f,0.)*30.)*(1.-suyo)*A.a*smoothstep(1.,.9,spread);
+    seca=smoothstep(-.22,.02,h)*(1.-suyo)*smoothstep(0.,.08,spread);
+   }
   }else if(rim>0.)off=0.;
-  vec4 u=B*vec4(ink1.rgb,1.)*ink1.a*off*(1.+rim*(rb*.62-.27)); u.a=min(u.a,1.); lit=lit*(1.-u.a)+u.rgb;
+  vec4 u=B*vec4(ink1.rgb,1.)*ink1.a*off*(1.+rim*(rb*.62-.27)),v=A*vec4(ink0.rgb,1.)*ink0.a*on*(1.+rim*(ra*.62-.27));
+  u.rgb=mix(u.rgb,vec3(dot(u.rgb,vec3(.3,.55,.15))*.8),seca*.75);
+  u+=v; u.rgb/=max(1.,u.a); u.a=min(u.a,1.); lit=lit*(1.-u.a)+u.rgb;
+  // El filo de la tinta, todavía húmeda, es más oscuro.
+  lit=mix(lit,ta*ta*.42,filo*.62);
   lit=shine(lit,tb,shine1.a*G.y*off); lit=mix(lit,line1.rgb,line1.a*T.a*off);
-  u=A*vec4(ink0.rgb,1.)*ink0.a*on*(1.+rim*(ra*.62-.27)); u.a=min(u.a,1.); lit=lit*(1.-u.a)+u.rgb;
   lit=shine(lit,ta,shine0.a*G.x*on); lit=mix(lit,line0.rgb,line0.a*T.b*on);
-  lit+=vec3(1.,.66,.26)*ember*1.15+vec3(1.,.93,.74)*ember*ember*.75;
  }
  lit+=vec3(.125,.375,.61)*side*side*side*(.86+.54*sun);
  lit+=vec3(.53,.78,1.)*pow(side,10.)*(.85+.4*sun);
@@ -525,13 +537,18 @@ export function motor(canvas) {
   let band = null,
     dots = null
   function flows(list) {
-    if (band) {
-      gl.deleteVertexArray(band.vao)
-      gl.deleteBuffer(band.buf)
-      gl.deleteBuffer(band.idx)
-      band = null
-    }
-    if (!list.length) return
+    cut(band)
+    band = strip(list)
+  }
+  function cut(b) {
+    if (!b) return
+    gl.deleteVertexArray(b.vao)
+    gl.deleteBuffer(b.buf)
+    gl.deleteBuffer(b.idx)
+  }
+  // Cintas con el mismo número de puntos en un solo búfer. Cada punto conoce a sus vecinos para saber su ancho.
+  function strip(list) {
+    if (!list.length) return null
     const n = list[0].length / 3,
       v = new Float32Array(list.length * n * 2 * 12),
       idx = new Uint16Array(list.length * (n - 1) * 6)
@@ -566,7 +583,7 @@ export function motor(canvas) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib)
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW)
     gl.bindVertexArray(null)
-    band = { vao, buf, idx: ib, steps: n - 1, size: (n - 1) * 6 }
+    return { vao, buf, idx: ib, steps: n - 1, size: (n - 1) * 6 }
   }
   // Cada señal ocupa ocho números: x, y, z, desfase, color y tamaño.
   function marks(data) {
@@ -585,13 +602,15 @@ export function motor(canvas) {
   }
   // Un cuadro de la animación: copia el mundo y dibuja encima.
   const GOLD = [1, 0.82, 0.518, 1, 0.937, 0.812, 0.408, 0.961, 0.863]
-  function live(view, { A, B, time, still, order, tint = GOLD }) {
+  // «debajo» y «encima» dibujan antes y después de las señales, con los mismos datos de la vista.
+  function live(view, { A, B, time, still, order, tint = GOLD, debajo, encima }) {
     if (!fresh) return
     show()
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     const common = { M: view.matrix, C: [view.x * E, H - view.y * E], S: [W, H], R: view.R * E, E, time, still: still ? 1 : 0 }
-    if (band) {
+    debajo?.(common)
+    if (band && order.length) {
       ribbon({ ...common, A, B, tint, steps: band.steps })
       gl.bindVertexArray(band.vao)
       for (const i of order) gl.drawElements(gl.TRIANGLES, band.size, gl.UNSIGNED_SHORT, i * band.size * 2)
@@ -601,8 +620,17 @@ export function motor(canvas) {
       gl.bindVertexArray(dots.vao)
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, dots.n)
     }
+    encima?.(common)
     gl.bindVertexArray(null)
     gl.disable(gl.BLEND)
+  }
+  // Dos valores por celda, para saber cuándo llega la tinta a cada lugar.
+  function field(data, w, h, tex = gl.createTexture()) {
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, tex)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, w, h, 0, gl.RG, gl.UNSIGNED_BYTE, data)
+    params()
+    return tex
   }
   return {
     gl,
@@ -619,6 +647,9 @@ export function motor(canvas) {
     size,
     paint,
     flows,
+    strip,
+    cut,
+    field,
     marks,
     live,
     get ready() {

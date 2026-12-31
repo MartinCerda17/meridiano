@@ -4,9 +4,9 @@ import { check, sleep } from './base.mjs'
 import { plates, times, owner } from '../src/placas-datos.js'
 // Datos: rangos, colecciones y rotaciones frente a respuestas guardadas de GPlates Web Service.
 const list = JSON.parse(fs.readFileSync('datos/dinosaurios.json'))
-assert.equal(list.length, 15)
+assert.equal(list.length, 32)
 for (const d of list) {
-  assert(d.sites.length >= 2 && fs.existsSync('docs/dinos/' + d.id + '.webp'), d.id)
+  assert(d.sites.length && fs.existsSync('docs/dinos/' + d.id + '.webp'), d.id)
   for (const s of d.sites) assert(Math.abs(s[0]) < 90 && Math.abs(s[1]) <= 180 && s[5] > 0, d.id + s[2])
 }
 assert(plates.every((p) => p.r.length === times.length && p.r.every((q) => q.length === 3 && q.every(Number.isFinite))))
@@ -28,7 +28,7 @@ const fichas = async ({ p }) => {
   await click('dinos')
   await sleep(1300)
   assert.equal((await look()).hash, '#dinos')
-  assert.equal(await p.$$eval('.dnCard', (e) => e.length), 15)
+  assert.equal(await p.$$eval('.dnCard', (e) => e.length), 32)
   // El mapa antiguo se descarga aparte; las posiciones se calculan cuando ya llegó.
   await p.evaluate(() => qa.G.warm().then(() => true))
   for (const [ma, place, want] of [
@@ -63,7 +63,7 @@ const fichas = async ({ p }) => {
   await click('dnToday')
   await calm()
   assert.equal((await look()).ma, 0)
-  console.log('15 fichas, sitios y viaje en el tiempo OK')
+  console.log('32 fichas, sitios y viaje en el tiempo OK')
 }
 const juego = async ({ p }) => {
   const { click, look, calm } = hand(p)

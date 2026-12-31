@@ -56,4 +56,52 @@ export const pieces = {
     'Jian',
     'La hoja recta de doble filo distingue al jian. Los ejemplares conservados muestran distintos tipos de guardas y pomos.',
   ],
+  caral: [
+    'Bolsa shicra',
+    'Con bolsas de fibra llenas de piedras rellenaban sus pirámides. Al temblar, se acomodaban un poco y el edificio aguantaba.',
+  ],
+  indo: [
+    'Sello del Indo',
+    'Los sellos llevan un animal y unos signos muy pequeños que nadie ha podido leer. Los signos de este modelo son sueltos: no forman un texto.',
+  ],
+  minoica: [
+    'Jarra de estilo Kamares',
+    'La cerámica de Kamares viajó hasta Egipto, Siria y Chipre. Los remolinos de este ejemplo son una interpretación.',
+  ],
+  olmeca: [
+    'Cabeza colosal',
+    'Las hay de hasta 3.4 metros de alto, talladas en basalto. Ésta no copia ninguna: resume los rasgos que comparten, como el casco y los labios anchos.',
+  ],
+  cartago: [
+    'Barco de guerra púnico',
+    'En el barco hundido cerca de Marsala, las maderas llevan letras púnicas que indican su lugar. La vela y los remos de este modelo son interpretados.',
+  ],
+  maurya: [
+    'Columna con la rueda de Ashoka',
+    'Ashoka mandó grabar mensajes en columnas de piedra. Su rueda está hoy en la bandera de la India. El remate de este modelo es interpretado.',
+  ],
+  teotihuacan: [
+    'Pirámide del Sol',
+    'Mide más de 220 metros por lado y unos 70 de alto. El modelo simplifica sus cuerpos y su escalinata.',
+  ],
+  aksum: [
+    'Torre de una sola piedra',
+    'Señalaba la tumba de alguien poderoso y tiene puertas y ventanas falsas. Una de ellas mide 24 metros y pesa unas 150 toneladas.',
+  ],
+  abasi: [
+    'Minarete en espiral de Samarra',
+    'Sigue en pie y mide unos 52 metros. Se sube por una rampa que le da la vuelta por fuera.',
+  ],
+  vikingos: [
+    'Barco largo',
+    'El Skuldelev 2, construido cerca de Dublín hacia 1042, llevaba sesenta remos. Este modelo tiene menos y sus colores son interpretados.',
+  ],
+  polinesia: [
+    'Canoa de dos cascos',
+    'Con canoas así cruzaron el Pacífico sin instrumentos. La vela y la casita de este modelo son interpretadas.',
+  ],
+  purepecha: [
+    'Yácata',
+    'En Tzintzuntzan hay cinco, frente al lago. Cada una une una parte redonda y otra rectangular. El templo de arriba es interpretado.',
+  ],
 }

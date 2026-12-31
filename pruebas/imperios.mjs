@@ -1,4 +1,4 @@
-// Historia: los catorce relatos, sus mapas, fotografías y piezas en 3D.
+// Historia: los relatos, sus mapas, fotografías y piezas en 3D.
 import assert from 'node:assert/strict'
 import { check, sleep } from './base.mjs'
 import atlas from '../src/cronicas.js'
@@ -21,7 +21,7 @@ await check([1280, 800], async ({ p, browser }) => {
   for (const m of maps) assert(geoArea(m) > 0 && geoArea(m) < 2.5, m.properties.id)
   await press('hxMenu')
   await press('hxFilter:1')
-  assert.equal((await p.$$('.hxCard')).length, 5)
+  assert.equal((await p.$$('.hxCard')).length, atlas.filter((a) => a.era === 1).length)
   await press('hxFilter:-1')
   await p.type('#hxQuery', 'turco')
   assert.equal((await p.$$('.hxCard:not([hidden])')).length, 1)
@@ -74,6 +74,8 @@ await check([1280, 800], async ({ p, browser }) => {
     await press('hxTab:1')
     assert((await text('.hxBody')).includes(a.language))
     await press('hxTab:3')
+    // Las culturas sin fotografía con licencia abierta dicen en qué museo están sus piezas.
+    if (!a.photos.length) assert.deepEqual(await p.$$eval('.hxPieza', (e) => e.map((x) => x.href)), a.museum.map((m) => new URL(m[2]).href), a.id)
     for (let i = 0; i < a.photos.length; i++) {
       await press('hxPic:' + i)
       assert(
@@ -108,7 +110,7 @@ await check([1280, 800], async ({ p, browser }) => {
     await press('hxZoomOut')
     await press('close')
   }
-  assert.equal(pairs, 12)
+  assert.equal(pairs, 16)
   console.log(atlas.length, 'viajes,', events, 'hitos y', objects, 'fotografías con fichas y modelos OK')
   const sheet = await browser.newPage()
   await sheet.setViewport({ width: 1220, height: 915 })

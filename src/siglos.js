@@ -1,5 +1,5 @@
 import { CalendarDays, ChevronLeft, ChevronRight, Globe2, Link, Pause, Play, RotateCcw, X } from 'lucide'
-import { notes, region } from './territorios.js'
+import { notes, region, zonal } from './territorios.js'
 import { clamp, dot, vec } from './mapa.js'
 
 // Todas las historias del atlas en un mismo mapa. Cada una lleva su color, sus años y los contornos
@@ -171,6 +171,24 @@ const course = {
       [1898, 'es5'],
     ],
   ],
+  caral: ['#e8c07a', -3000, -1800, [[-3000, -10.89, -77.52]], [[-3000, 'cr1'], [-1900, 'cr3']]],
+  indo: ['#7fd06a', -3300, -1900, [[-3300, 30.63, 72.86], [-2600, 27.33, 68.14]], [[-3300, 'id0'], [-2600, 'id1'], [-1950, 'id3']]],
+  minoica: ['#6fc4ff', -1900, -1350, [[-1900, 35.3, 25.16]], [[-1900, 'mi1+mi2'], [-1700, 'mi1+mi3'], [-1450, 'mi1'], [-1400, 'mi4']]],
+  olmeca: ['#4fd6b0', -1600, -400, [[-1600, 17.75, -94.76], [-900, 18.1, -94.04]], [[-1600, 'ol1'], [-1200, 'ol2'], [-420, 'ol4']]],
+  cartago: ['#c08cff', -814, -146, [[-814, 36.85, 10.32]], [[-814, 'ca1'], [-510, 'ca2'], [-237, 'ca3'], [-220, 'ca4'], [-206, 'ca5']]],
+  maurya: ['#ffa94d', -321, -185, [[-321, 25.61, 85.13]], [[-321, 'mu1'], [-303, 'mu2'], [-261, 'mu3'], [-200, 'mu4']]],
+  teotihuacan: ['#ff8a5c', -100, 650, [[-100, 19.69, -98.84]], [[-100, 'te1'], [150, 'te2'], [550, 'te1']]],
+  aksum: ['#e3d45c', 50, 750, [[50, 14.12, 38.73]], [[50, 'ak1'], [270, 'ak2'], [525, 'ak2+ak5'], [570, 'ak2'], [615, 'ak1']]],
+  abasi: ['#4fd0a5', 747, 1258, [[747, 37.66, 62.19], [762, 33.32, 44.37]], [[747, 'ab1'], [750, 'ab2'], [836, 'ab3'], [892, 'ab5'], [945, 'ab4'], [1160, 'ab5']]],
+  vikingos: [
+    '#8fb8ff', 793, 1066, [[793, 59.34, 17.55]],
+    [[793, 'vk1'], [840, 'vk1+vk2'], [865, 'vk1+vk2+vk3'], [874, 'vk1+vk2+vk3+vk4'], [954, 'vk1+vk2+vk4'], [985, 'vk1+vk2+vk4+vk5'], [1016, 'vk1+vk2+vk4+vk5+vk6+vk7'], [1035, 'vk1+vk4+vk5']],
+  ],
+  polinesia: [
+    '#5fe0e6', -850, 1756, [[-850, -21.15, -175.13], [1050, -16.84, -151.36]],
+    [[-850, 'po1'], [1050, 'po1+po2'], [1100, 'po1+po2+po3+po4'], [1220, 'po1+po2+po3+po4+po5'], [1270, 'po1+po2+po3+po4+po5+po6']],
+  ],
+  purepecha: ['#e98bd0', 1350, 1530, [[1350, 19.62, -101.57]], [[1350, 'pu1'], [1450, 'pu2'], [1460, 'pu3']]],
   britanico: [
     '#63a8ff',
     1607,
@@ -215,7 +233,9 @@ const FROM = -3500,
 const moments = [
   [-2550, 'Pirámides y Sumeria'],
   [-480, 'Griegos y persas'],
+  [-250, 'Cartago y los mauryas'],
   [117, 'Roma y los Han'],
+  [900, 'Vikingos y abasíes'],
   [1260, 'Mongoles y Malí'],
   [1500, 'Mexicas e incas'],
   [1783, 'España y Gran Bretaña'],
@@ -298,10 +318,11 @@ export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, 
     $('hxEras').innerHTML = live
       .map((a) => {
         const e = latest(a),
-          note = shapes(a).map(notes).filter(Boolean)
+          note = shapes(a).map(notes).filter(Boolean),
+          mano = shapes(a).some(zonal)
         return b(
           'hxGo:' + a.id,
-          `<img alt="" loading="lazy" style="object-position:${lens[a.id] || '50% 50%'}" src="${mini(a)}"><span><strong>${a.name}</strong><small>${date(e)} · ${e.title}</small><em>${shapes(a).length ? (note.length > 2 ? 'Contornos hacia ' + (y < 1300 || a.id === 'mongol' ? 1279 : 1920) : note.join(' · ')) : 'Sin contorno cercano a esta fecha. Se marca su ciudad de referencia.'}</em></span>${I(ChevronRight, 16)}`,
+          `<img alt="" loading="lazy" style="object-position:${lens[a.id] || '50% 50%'}" src="${mini(a)}"><span><strong>${a.name}</strong><small>${date(e)} · ${e.title}</small><em>${shapes(a).length ? mano ? (note.length > 2 ? 'Zonas aproximadas, dibujadas a mano' : note.join(' · ') + ' · zona aproximada') : (note.length > 2 ? 'Contornos hacia ' + (y < 1300 || a.id === 'mongol' ? 1279 : 1920) : note.join(' · ')) : 'Sin contorno cercano a esta fecha. Se marca su ciudad de referencia.'}</em></span>${I(ChevronRight, 16)}`,
           'hxEraRow',
           'Abrir ' + a.name,
         ).replace('<button', `<button style="--h:${course[a.id][0]}"`)
