@@ -35,6 +35,10 @@ export const trajes = {
   vikingos: { piel: '#d3a985', ropa: '#5a5347', metal: '#a9adad', barco: 'drakkar' },
   polinesia: { piel: '#8f6240', ropa: '#c9b48a', tocado: 'cabello', escudo: '', arma: '', barco: 'doble' },
   purepecha: { piel: '#96643f', ropa: '#d9cbaa', tocado: 'plumas', arma: 'maza', barco: 'canoa' },
+  omeya: { ropa: '#cfc3a6', tocado: 'turbante', barco: 'vela' },
+  jemer: { piel: '#96643f', ropa: '#d9cdb0', tocado: 'cabello', escudo: 'alto', barco: 'canoa' },
+  alejandro: { ropa: '#cdbf9f', tocado: 'cresta', metal: '#b98a4a', escudo: 'redondo', arma: 'lanza', caballo: '#5a3c28', barco: 'galera' },
+  mogoles: { piel: '#9a6a47', ropa: '#e3d2b4', tocado: 'turbante', metal: '#b9b7ab', escudo: 'redondo', arma: 'arco', caballo: '#6b4630', barco: 'nilo' },
 }
 export const traje = (id) => ({ ...base, ...trajes[id] })
 

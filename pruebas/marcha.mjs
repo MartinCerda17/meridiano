@@ -131,4 +131,19 @@ const destellos = async ({ p }) => {
     assert(r.salto < 6, 'La pantalla completa parpadea')
   }
 }
-await check(opciones, controles, retirada, destellos)
+// Un enlace directo no espera a nadie: el contorno llega después que la página y la cámara lo encuadra al llegar.
+const enlaces = async ({ open, errors }) => {
+  for (const [to, lat, lon] of [['mogoles/1687', 23, 78], ['jemer/1113', 13, 104], ['alejandro/-326', 34, 48]]) {
+    const p = await open()
+    assert(await p.evaluate(() => !window.ATLAS_HISTORICO), 'Los contornos se piden al entrar a Historia')
+    await p.evaluate((to) => (location.hash = '#historia/' + to), to)
+    await p.waitForFunction(() => window.ATLAS_HISTORICO && document.querySelector('.hxStage h2'), { timeout: 10000 })
+    await sleep(1600)
+    const g = await p.evaluate(() => qa.G.state())
+    assert(Math.abs(g.lat - lat) < 7 && Math.abs(g.lon - lon) < 9, `${to}: la cámara quedó en ${g.lat.toFixed(1)}, ${g.lon.toFixed(1)}`)
+    assert.deepEqual(errors, [], to)
+    await p.close()
+  }
+  console.log('Tres enlaces directos encuadran su mapa OK')
+}
+await check(opciones, controles, retirada, destellos, enlaces)

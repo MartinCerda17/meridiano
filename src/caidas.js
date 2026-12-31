@@ -216,4 +216,40 @@ export default {
       ['Bancroft · Historia de México', 'https://en.wikisource.org/wiki/History_of_Mexico_(Bancroft)/Volume_2/Chapter_3'],
     ],
   ],
+  omeya: [
+    'El califa que dieron por muerto',
+    'En 1009 un pariente encerró al califa Hisham II y se quedó con Córdoba. Las crónicas cuentan que aprovechó la muerte de un hombre muy parecido para anunciar que Hisham ya no vivía. Al año siguiente Hisham volvió a ser califa. La guerra siguió, y Medina Azahara fue saqueada. En 1031 los nobles de Córdoba echaron al último califa, Hisham III, y no pusieron a otro.',
+    [
+      ['Wikipedia · Fitna de Al-Ándalus', 'https://en.wikipedia.org/wiki/Fitna_of_al-Andalus'],
+      ['Wikipedia · Hisham III', 'https://en.wikipedia.org/wiki/Hisham_III'],
+      ['Universidad Brown · Medina Azahara', 'https://sites.brown.edu/archaeology/2014/04/14/madina-al-zahra-spain-by-serena-alwani/'],
+    ],
+  ],
+  jemer: [
+    '¿Una ciudad perdida en la selva?',
+    'Se cuenta que el francés Henri Mouhot descubrió Angkor en 1860. No fue así. La gente de Camboya siempre supo dónde estaba, y Angkor Wat siguió siendo un lugar de rezo. Un fraile portugués lo visitó en 1586, y una inscripción habla de un japonés que festejó ahí el Año Nuevo en 1632. Mouhot lo volvió famoso en Europa. La corte se había ido hacia 1431, tras un siglo de cambios.',
+    [
+      ['Wikipedia · Henri Mouhot', 'https://en.wikipedia.org/wiki/Henri_Mouhot'],
+      ['PNAS (PMC) · excavaciones en Angkor Wat', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6589680/'],
+      ['Wikipedia · Angkor Wat', 'https://en.wikipedia.org/wiki/Angkor_Wat'],
+    ],
+  ],
+  alejandro: [
+    'El último Alejandro fue escribano',
+    'Casi dos siglos después, el rey de Macedonia era Perseo. Los romanos lo vencieron en Pidna, en 168 a. C., y se lo llevaron preso a Italia con sus hijos. Dos de los niños murieron ahí. El que quedó se llamaba Alejandro, como el conquistador. Aprendió latín, labraba muy bien el metal y trabajó de escribano para los romanos. Su reino acabó como provincia de Roma.',
+    [
+      ['Plutarco, Vida de Emilio Paulo', 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Aemilius*.html'],
+      ['Wikipedia · Perseo de Macedonia', 'https://en.wikipedia.org/wiki/Perseus_of_Macedon'],
+      ['Wikipedia · Reino de Macedonia', 'https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)'],
+    ],
+  ],
+  mogoles: [
+    'La tumba que quisieron esconder',
+    'Bahadur Shah ya solo mandaba en su palacio y firmaba sus poemas como Zafar. Después de la rebelión de 1857, los británicos lo juzgaron y lo mandaron a Birmania en carreta de bueyes. Murió ahí en 1862. Lo enterraron al ras del pasto, para que nadie supiera dónde. En 1991, unos trabajadores que cavaban un desagüe encontraron su tumba. Hoy mucha gente la visita.',
+    [
+      ['Wikipedia · La tumba de Bahadur Shah Zafar', 'https://en.wikipedia.org/wiki/Bahadur_Shah_Zafar_grave_dispute'],
+      ['Wikipedia · Bahadur Shah Zafar', 'https://en.wikipedia.org/wiki/Bahadur_Shah_Zafar'],
+      ['Museo Nacional del Ejército británico · 1857', 'https://www.nam.ac.uk/explore/decisive-events-indian-mutiny'],
+    ],
+  ],
 }

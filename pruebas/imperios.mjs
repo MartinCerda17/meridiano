@@ -74,8 +74,9 @@ await check([1280, 800], async ({ p, browser }) => {
     await press('hxTab:1')
     assert((await text('.hxBody')).includes(a.language))
     await press('hxTab:3')
-    // Las culturas sin fotografía con licencia abierta dicen en qué museo están sus piezas.
-    if (!a.photos.length) assert.deepEqual(await p.$$eval('.hxPieza', (e) => e.map((x) => x.href)), a.museum.map((m) => new URL(m[2]).href), a.id)
+    // Las piezas sin fotografía en la sala dicen en qué museo están.
+    const otras = (a.museum ?? []).filter((m) => !a.photos.some((f) => f[1] === m[2]))
+    assert.deepEqual(await p.$$eval('.hxPieza', (e) => e.map((x) => x.href)), otras.map((m) => new URL(m[2]).href), a.id)
     for (let i = 0; i < a.photos.length; i++) {
       await press('hxPic:' + i)
       assert(
@@ -110,7 +111,7 @@ await check([1280, 800], async ({ p, browser }) => {
     await press('hxZoomOut')
     await press('close')
   }
-  assert.equal(pairs, 16)
+  assert.equal(pairs, 18)
   console.log(atlas.length, 'viajes,', events, 'hitos y', objects, 'fotografías con fichas y modelos OK')
   const sheet = await browser.newPage()
   await sheet.setViewport({ width: 1220, height: 915 })

@@ -999,6 +999,379 @@ export const campañas = {
       lugares: [['Ciudad de México', 19.433, -99.133], ['', 19.65, -100.4], ['Tzintzuntzan', 19.6236, -101.5742, 1530], ['Río Lerma', 20.15, -101.717, 1530]],
     },
   ],
+  'omeya 661 680': [
+    {
+      nombre: 'Uqba avanza hacia Kairuán, 670',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Uqba ibn Nafi', 'https://en.wikipedia.org/wiki/Uqba_ibn_Nafi'],
+      lugares: [
+        ['Damasco', 33.5131, 36.3094, 0], ['', 32, 35.95], ['', 31.2, 34.6], ['', 30.9, 32.6], ['', 30, 31.25], ['', 30.75, 29.3],
+        ['', 31.05, 27.2], ['', 31.4, 25.2], ['', 32.2, 23.2], ['Barqa', 32.49, 20.83, 0], ['', 31.6, 20.4], ['', 30.5, 20.4], ['', 29.95, 19.4],
+        ['', 30.2, 18.2], ['', 30.8, 16.8], ['', 31.6, 14.9], ['', 32.2, 13.7], ['', 32.3, 12.3], ['', 32.6, 10.9], ['', 33.5, 9.5],
+        ['', 34.8, 9.4], ['Kairuán', 35.6772, 10.1008, 670],
+      ],
+    },
+    {
+      nombre: 'La caravana de Husayn, de La Meca a Karbala, 680',
+      tropa: 'caravana',
+      ilustra: true,
+      fuente: ['Wikipedia · Batalla de Karbala', 'https://en.wikipedia.org/wiki/Battle_of_Karbala'],
+      lugares: [
+        ['La Meca', 21.4225, 39.8233, 680], ['', 23.2, 41], ['', 25.2, 41.7], ['', 27.1, 42.5], ['', 29.3, 43.5], ['', 31.2, 43.9],
+        ['Karbala', 32.6153, 44.0314, 680],
+      ],
+    },
+  ],
+  'omeya 680 692': [
+    {
+      nombre: 'Al-Hayyach sitia La Meca, 692',
+      tropa: 'caballo',
+      ilustra: true,
+      fuente: ['Wikipedia · Sitio de La Meca de 692', 'https://en.wikipedia.org/wiki/Siege_of_Mecca_(692)'],
+      lugares: [
+        ['', 32.03, 44.4], ['', 29.3, 43.6], ['', 27.1, 42.6], ['', 24.6, 42], ['', 22.6, 41.2], ['Taif', 21.27, 40.42, 692],
+        ['La Meca', 21.4225, 39.8233, 692],
+      ],
+    },
+  ],
+  'omeya 692 711': [
+    {
+      nombre: 'Hassan ibn al-Numan toma Cartago, 698',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Conquista omeya del norte de África', 'https://en.wikipedia.org/wiki/Umayyad_conquest_of_North_Africa'],
+      lugares: [
+        ['', 30, 31.25], ['', 30.75, 29.3], ['', 31.05, 27.2], ['', 31.4, 25.2], ['', 32.2, 23.2], ['Barqa', 32.49, 20.83, 0], ['', 31.6, 20.4],
+        ['', 30.5, 20.4], ['', 29.95, 19.4], ['', 30.2, 18.2], ['', 30.8, 16.8], ['', 31.6, 14.9], ['', 32.2, 13.7], ['', 32.3, 12.3],
+        ['', 32.6, 10.9], ['', 33.5, 9.5], ['', 34.8, 9.4], ['Kairuán', 35.6772, 10.1008, 0], ['Cartago', 36.853, 10.323, 698],
+      ],
+    },
+    {
+      nombre: 'Qutayba toma Bujará y Samarcanda, 709–712',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Qutayba ibn Muslim', 'https://en.wikipedia.org/wiki/Qutayba_ibn_Muslim'],
+      lugares: [['Merv', 37.6628, 62.1925, 705], ['', 39, 63.5], ['Bujará', 39.7667, 64.4231, 709], ['Samarcanda', 39.6547, 66.9758, 712]],
+    },
+    {
+      nombre: 'Táriq cruza el estrecho y llega a Toledo, hacia 711',
+      tropa: 'pie',
+      fuente: ['Wikipedia · Batalla de Guadalete', 'https://en.wikipedia.org/wiki/Battle_of_Guadalete'],
+      lugares: [
+        ['Ceuta', 35.889, -5.33, 711, 1], ['Gibraltar', 36.14, -5.35, 711], ['', 36.25, -5.55], ['Batalla, lugar discutido', 36.6, -5.9, 711],
+        ['', 37.55, -5.1], ['', 38.7, -4.2], ['Toledo', 39.8567, -4.0244, 0],
+      ],
+    },
+  ],
+  'omeya 711 756': [
+    {
+      nombre: 'De Al-Ándalus a Poitiers, donde los francos los frenan, 732',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Batalla de Poitiers', 'https://en.wikipedia.org/wiki/Battle_of_Tours'],
+      lugares: [
+        ['Córdoba', 37.8792, -4.7797, 0], ['', 39.9, -3.2], ['', 41.649, -0.889], ['', 42.75, -1.6], ['', 43.6, -1],
+        ['Burdeos', 44.84, -0.58, 732], ['Cerca de Poitiers', 46.7, 0.45, 732],
+      ],
+    },
+    {
+      nombre: 'La huida de Abd al-Rahman, 750–756',
+      tropa: 'gente',
+      fuente: ['Wikipedia · Abd al-Rahman I', 'https://en.wikipedia.org/wiki/Abd_al-Rahman_I'],
+      lugares: [
+        ['Damasco', 33.5131, 36.3094, 750], ['Río Éufrates', 34.9, 40.4, 750], ['', 32.6, 37.4], ['Palestina', 31.9, 35.1, 0],
+        ['Sinaí', 30.6, 33.4, 0], ['Egipto', 30, 31.25, 0], ['', 30.75, 29.3], ['', 31.05, 27.2], ['', 31.4, 25.2], ['', 32.2, 23.2],
+        ['', 32.4, 20.9], ['', 31.6, 20.4], ['', 30.5, 20.4], ['', 29.95, 19.4], ['', 30.2, 18.2], ['', 30.8, 16.8], ['', 31.6, 14.9],
+        ['', 32.2, 13.7], ['', 32.3, 12.3], ['', 32.6, 10.9], ['', 33.5, 9.5], ['', 34.8, 9.4], ['Kairuán', 35.6772, 10.1008, 0], ['', 36.1, 7.5],
+        ['Cabilia', 36.55, 4.6, 755], ['', 35.7, 1], ['', 34.9, -1.6], ['', 34.7, -3.6], ['', 35.1, -5.4], ['', 35.7, -5.55],
+        ['Ceuta', 35.889, -5.33, 755, 1], ['', 36.1, -4.6, 0, 1], ['Almuñécar', 36.734, -3.691, 755], ['', 37.05, -4.6],
+        ['Sevilla', 37.389, -5.984, 756], ['Córdoba', 37.8792, -4.7797, 756],
+      ],
+    },
+  ],
+  'omeya 756 929': [
+    {
+      nombre: 'Ziryab lleva su música a Córdoba, hacia 813–822',
+      tropa: 'gente',
+      ilustra: true,
+      fuente: ['Wikipedia · Ziryab', 'https://en.wikipedia.org/wiki/Ziryab'],
+      lugares: [
+        ['Bagdad', 33.3153, 44.3661, 813], ['', 34.4, 41.2], ['Siria', 33.5131, 36.3094, 0], ['', 32, 35.95], ['', 31.2, 34.6], ['', 30.9, 32.6],
+        ['', 30, 31.25], ['', 30.75, 29.3], ['', 31.05, 27.2], ['', 31.4, 25.2], ['', 32.2, 23.2], ['', 32.4, 20.9], ['', 31.6, 20.4],
+        ['', 30.5, 20.4], ['', 29.95, 19.4], ['', 30.2, 18.2], ['', 30.8, 16.8], ['', 31.6, 14.9], ['', 32.2, 13.7], ['', 32.3, 12.3],
+        ['', 32.6, 10.9], ['', 33.5, 9.5], ['', 34.8, 9.4], ['Kairuán', 35.6772, 10.1008, 0], ['', 36.1, 7.5], ['', 36.1, 4.6], ['', 35.7, 1],
+        ['', 34.9, -1.6], ['', 34.7, -3.6], ['', 35.1, -5.4], ['', 35.7, -5.55], ['', 35.889, -5.33, 0, 1], ['', 36.17, -5.45], ['', 37.1, -5],
+        ['Córdoba', 37.8792, -4.7797, 822],
+      ],
+    },
+  ],
+  'jemer 889 1113': [
+    {
+      nombre: 'La corte se muda a Koh Ker y regresa, 928–944',
+      tropa: 'elefante',
+      fuente: ['Wikipedia · Koh Ker', 'https://en.wikipedia.org/wiki/Koh_Ker'],
+      lugares: [
+        ['Angkor', 13.4125, 103.8667, 928], ['', 13.47, 104.23], ['Koh Ker', 13.775, 104.5472, 928], ['', 13.47, 104.23],
+        ['Angkor', 13.4125, 103.8667, 944],
+      ],
+    },
+  ],
+  'jemer 1113 1181': [
+    {
+      nombre: 'Suryavarman II ataca Vijaya, en Champa, 1145',
+      tropa: 'elefante',
+      ilustra: true,
+      fuente: ['Wikipedia · Guerras entre jemeres y chams', 'https://en.wikipedia.org/wiki/Khmer%E2%80%93Cham_wars'],
+      lugares: [
+        ['Angkor', 13.4125, 103.8667, 1145], ['', 13.2, 104.9], ['', 13.5, 105.95], ['', 13.7, 107.2], ['', 13.98, 108.2],
+        ['Vijaya', 13.9287, 109.0751, 1145],
+      ],
+    },
+    {
+      nombre: 'Una flota de Champa sube a Angkor, 1177 (se discute)',
+      tropa: 'gente',
+      ajena: '#84d6fd',
+      ilustra: true,
+      fuente: ['Wikipedia · Guerras entre jemeres y chams', 'https://en.wikipedia.org/wiki/Khmer%E2%80%93Cham_wars'],
+      lugares: [
+        ['Vijaya', 13.75, 109.3, 1177, 1], ['', 12.6, 109.6, 0, 1], ['', 11.4, 109.3, 0, 1], ['', 10.3, 107.6, 0, 1], ['', 9.9, 106.75, 0, 1],
+        ['Río Mekong', 10.35, 106.1, 0, 1], ['', 10.95, 105.15, 0, 1], ['', 11.55, 104.95, 0, 1], ['', 12.25, 104.67, 0, 1],
+        ['Lago Tonle Sap', 12.85, 104.1, 0, 1], ['Angkor', 13.4125, 103.8667, 1177],
+      ],
+    },
+  ],
+  'jemer 1181 1296': [
+    {
+      nombre: 'Jayavarman VII manda conquistar Champa, 1190–1203',
+      tropa: 'elefante',
+      ilustra: true,
+      fuente: ['Wikipedia · Guerras entre jemeres y chams', 'https://en.wikipedia.org/wiki/Khmer%E2%80%93Cham_wars'],
+      lugares: [
+        ['Angkor', 13.4125, 103.8667, 1190], ['', 13.2, 104.9], ['', 13.5, 105.95], ['', 13.7, 107.2], ['', 13.98, 108.2],
+        ['Vijaya', 13.9287, 109.0751, 1190],
+      ],
+    },
+    {
+      nombre: 'Zhou Daguan viaja de China a Angkor, 1296',
+      tropa: 'gente',
+      fuente: ['Wikipedia · Zhou Daguan', 'https://en.wikipedia.org/wiki/Zhou_Daguan'],
+      lugares: [
+        ['Ningbo', 29.95, 121.8, 1296, 1], ['', 29, 122.2, 0, 1], ['', 27.4, 121, 0, 1], ['Fuzhou', 26, 119.8, 0, 1],
+        ['Quanzhou', 24.75, 118.85, 0, 1], ['', 23, 117.2, 0, 1], ['Cantón', 22, 113.8, 0, 1], ['', 21, 112.2, 0, 1],
+        ['Isla de Hainan', 19.6, 111.3, 0, 1], ['', 17.5, 110, 0, 1], ['', 15.4, 109.4, 0, 1], ['Champa', 13.75, 109.35, 0, 1],
+        ['', 12.6, 109.6, 0, 1], ['', 11.4, 109.3, 0, 1], ['', 10.3, 107.6, 0, 1], ['', 9.9, 106.75, 0, 1], ['Río Mekong', 10.35, 106.1, 0, 1],
+        ['', 10.95, 105.15, 0, 1], ['', 11.55, 104.95, 0, 1], ['Kampong Chhnang', 12.25, 104.67, 0, 1], ['Lago Tonle Sap', 12.85, 104.1, 0, 1],
+        ['Angkor', 13.4125, 103.8667, 1296],
+      ],
+    },
+  ],
+  'jemer 1296 1431': [
+    {
+      nombre: 'Ayutthaya cerca Angkor, 1430–1431',
+      tropa: 'elefante',
+      ajena: '#ffd9a6',
+      ilustra: true,
+      fuente: ['Wikipedia · Caída de Angkor', 'https://en.wikipedia.org/wiki/Fall_of_Angkor'],
+      lugares: [['Ayutthaya', 14.353, 100.568, 1430], ['', 14.05, 101.4], ['', 13.75, 102.4], ['', 13.6, 103.1], ['Angkor', 13.4125, 103.8667, 1431]],
+    },
+    {
+      nombre: 'Ponhea Yat lleva la corte al sur, después de 1431',
+      tropa: 'gente',
+      ilustra: true,
+      fuente: ['Wikipedia · Ponhea Yat', 'https://en.wikipedia.org/wiki/Ponhea_Yat'],
+      lugares: [['Angkor', 13.4125, 103.8667, 1431], ['', 13.1, 104.35], ['', 12.6, 104.95], ['', 12, 105.15], ['Phnom Penh', 11.5625, 104.916, 0]],
+    },
+  ],
+  'alejandro -359 -336': [
+    {
+      nombre: 'Filipo toma las minas de oro, 357–356 a. C.',
+      tropa: 'pie',
+      fuente: ['Livius · Filipo II', 'https://www.livius.org/articles/person/philip-ii-of-macedonia/'],
+      lugares: [['Pella', 40.76, 22.52, -359], ['', 40.8, 23.15], ['Anfípolis', 40.82, 23.84, -357], ['Crénides, luego Filipos', 41.01, 24.28, -356]],
+    },
+    {
+      nombre: 'Filipo baja hasta Queronea, 354–338 a. C.',
+      tropa: 'pie',
+      fuente: ['Wikipedia · Reino de Macedonia', 'https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)'],
+      lugares: [
+        ['Pella', 40.76, 22.52], ['Metone', 40.47, 22.55, -354], ['', 40.05, 22.3], ['Tesalia', 39.64, 22.42, -352], ['', 38.95, 22.35],
+        ['Elatea', 38.63, 22.77, 0], ['Queronea', 38.49, 22.84, -338],
+      ],
+    },
+  ],
+  'alejandro -336 -332': [
+    {
+      nombre: 'Del Danubio a Tebas, 335 a. C.',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Guerras de Alejandro', 'https://en.wikipedia.org/wiki/Wars_of_Alexander_the_Great'],
+      lugares: [
+        ['Anfípolis', 40.82, 23.84, -335], ['', 42.2, 24.9], ['Río Danubio, lugar aproximado', 43.7, 25.6, -335], ['', 42.7, 23.3],
+        ['Iliria', 40.8, 21, -335], ['', 39.75, 21.9], ['Tebas', 38.32, 23.32, -335],
+      ],
+    },
+    {
+      nombre: 'Alejandro cruza a Asia y llega a Tiro, 334–332 a. C.',
+      tropa: 'caballo',
+      fuente: ['Livius · Cronología de Alejandro', 'https://www.livius.org/articles/person/alexander-the-great/alexander-the-great-5/'],
+      lugares: [
+        ['Pella', 40.76, 22.52, -334], ['', 40.8, 23.15], ['', 41.05, 24.6], ['', 41, 25.8], ['', 40.75, 26.75],
+        ['Helesponto', 40.25, 26.45, -334, 1], ['Troya', 39.957, 26.3, -334], ['Gránico', 40.3, 27.3, -334], ['Sardes', 38.49, 28.04, -334],
+        ['Mileto', 37.53, 27.4, -334], ['Halicarnaso', 37.06, 27.55, -334], ['', 36.95, 29.2], ['Perge', 36.98, 30.85, 0],
+        ['Gordio', 39.65, 31.98, -333], ['', 38.4, 34], ['Tarso', 36.95, 34.9, -333], ['Issos', 36.85, 36.2, -333], ['', 36.3, 36.25],
+        ['', 35.2, 36.05], ['', 34.4, 36.05], ['Tiro', 33.27, 35.22, -332],
+      ],
+    },
+  ],
+  'alejandro -332 -326': [
+    {
+      nombre: 'De Tiro a Egipto y a Persépolis, 332–330 a. C.',
+      tropa: 'caballo',
+      fuente: ['Livius · Cronología de Alejandro', 'https://www.livius.org/articles/person/alexander-the-great/alexander-the-great-5/'],
+      lugares: [
+        ['Tiro', 33.27, 35.22, -332], ['', 32.45, 35.05], ['Gaza', 31.5, 34.5, -332], ['', 31.12, 34.05], ['', 30.95, 33.2],
+        ['Menfis', 29.85, 31.25, -332], ['Alejandría', 31.15, 29.95, -331], ['', 30.6, 31.3], ['', 30.95, 33.2], ['', 31.12, 34.05],
+        ['', 32.45, 35.1], ['', 33.4, 35.75], ['', 35.9, 38.3], ['', 36.9, 40.5], ['Gaugamela', 36.36, 43.3, -331],
+        ['Babilonia', 32.54, 44.42, -331], ['Susa', 32.19, 48.26, -331], ['Persépolis', 29.94, 52.89, -330],
+      ],
+    },
+    {
+      nombre: 'De Persépolis al río Hífasis, 330–326 a. C.',
+      tropa: 'caballo',
+      fuente: ['Livius · Cronología de Alejandro', 'https://www.livius.org/articles/person/alexander-the-great/alexander-the-great-5/'],
+      lugares: [
+        ['Persépolis', 29.94, 52.89, -330], ['Ecbatana', 34.8, 48.52, -330], ['Ragas', 35.59, 51.43, -330], ['Hecatómpilos', 35.95, 54.11, -330],
+        ['', 36.4, 58.5], ['Herat', 34.34, 62.2, -330], ['', 31.8, 62], ['Kandahar', 31.6156, 65.664, -330], ['Begram', 34.94, 69.25, -329],
+        ['Bactra', 36.76, 66.9, -329], ['Maracanda', 39.65, 66.97, -329], ['', 36.9, 68.6], ['', 34.9, 70], ['Valle de Swat', 34.75, 72.3, -326],
+        ['Taxila', 33.7458, 72.7875, -326], ['Río Hidaspes', 32.83, 73.6, -326], ['Río Hífasis', 31.5, 75.2, -326],
+      ],
+    },
+  ],
+  'alejandro -326 -323': [
+    {
+      nombre: 'Alejandro vuelve por el desierto, 326–323 a. C.',
+      tropa: 'pie',
+      fuente: ['Livius · La vuelta por Gedrosia', 'https://www.livius.org/articles/person/alexander-the-great/alexander-2.14/'],
+      lugares: [
+        ['Río Hífasis', 31.5, 75.2, -326], ['Río Hidaspes', 32.83, 73.6, -326], ['', 31.3, 72.2], ['País de los malios', 30.2, 71.4, -325],
+        ['', 28, 69.2], ['Pátala, lugar aproximado', 25.4, 68.35, -325], ['Bela', 26.23, 66.31, -325], ['Desierto de Gedrosia', 26, 63.5, -325],
+        ['Pura', 27.2, 60.7, -325], ['Carmania', 28.4, 57.5, -325], ['Pasargada', 30.2, 53.18, -324], ['Susa', 32.19, 48.26, -324],
+        ['Ecbatana', 34.8, 48.52, -324], ['Babilonia', 32.54, 44.42, -323],
+      ],
+    },
+    {
+      nombre: 'Nearco vuelve por mar, 325–324 a. C.',
+      tropa: 'gente',
+      fuente: ['Arriano · Índica', 'https://sourcebooks.web.fordham.edu/ancient/arrian-bookVIII-India.asp'],
+      lugares: [
+        ['Pátala, lugar aproximado', 25.4, 68.35, -325], ['', 24.2, 67.6, 0, 1], ['', 24.6, 66.3, 0, 1],
+        ['Costa de los comedores de pescado', 24.85, 63.5, 0, 1], ['', 24.9, 61, 0, 1], ['', 25.4, 58, 0, 1], ['Harmocea', 27, 56.8, -325, 1],
+        ['', 26.35, 55.4, 0, 1], ['', 26.6, 53.5, 0, 1], ['', 27.4, 51.6, 0, 1], ['', 29, 50, 0, 1], ['', 30, 49.2], ['Susa', 32.19, 48.26, -324],
+      ],
+    },
+  ],
+  'alejandro -323 -301': [
+    {
+      nombre: 'Ptolomeo desvía el cuerpo de Alejandro, hacia 321 a. C.',
+      tropa: 'caravana',
+      ilustra: true,
+      fuente: ['Wikipedia · La tumba de Alejandro', 'https://en.wikipedia.org/wiki/Tomb_of_Alexander_the_Great'],
+      lugares: [
+        ['Babilonia', 32.54, 44.42, 0], ['', 34.4, 41], ['', 35.6, 38.6], ['Siria', 33.6, 36.5, 0], ['', 32.45, 35.1], ['', 31.12, 34.05],
+        ['', 30.95, 33.2], ['Menfis', 29.85, 31.25, -321],
+      ],
+    },
+    {
+      nombre: 'Los elefantes de Seleuco van a Ipso, 303–301 a. C.',
+      tropa: 'elefante',
+      ilustra: true,
+      fuente: ['Wikipedia · Batalla de Ipso', 'https://en.wikipedia.org/wiki/Battle_of_Ipsus'],
+      lugares: [
+        ['Cerca del Indo', 33.6, 71.9, -303], ['Kandahar', 31.6156, 65.664], ['', 34.2, 62], ['', 36.1, 57], ['', 35.6, 51.6],
+        ['Ecbatana', 34.8, 48.52], ['', 36.3, 43.4], ['', 37.1, 39], ['Capadocia', 38.7, 35.4, -302],
+        ['Ipso, lugar aproximado', 38.95, 30.99, -301],
+      ],
+    },
+  ],
+  'mogoles 1526 1575': [
+    {
+      nombre: 'Humayun pierde el trono y lo recupera, 1540–1555',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Humayun', 'https://en.wikipedia.org/wiki/Humayun'],
+      lugares: [
+        ['Kannauj', 27.05, 79.92, 1540], ['Agra', 27.18, 78.02, 1540], ['Delhi', 28.6, 77.24, 1540], ['Lahore', 31.59, 74.31, 1540],
+        ['', 29.3, 71.3], ['Amarkot, donde nace Akbar', 25.36, 69.74, 1542], ['', 28.5, 67.6], ['', 31, 64.6], ['Herat', 34.34, 62.2, 0],
+        ['', 32.3, 63.2], ['Kandahar', 31.62, 65.7, 1545], ['Kabul', 34.53, 69.17, 1545], ['', 33.6, 72.2], ['Sirhind', 30.63, 76.38, 1555],
+        ['Delhi', 28.6, 77.24, 1555],
+      ],
+    },
+    {
+      nombre: 'Akbar toma Chitor, 1567–1568',
+      tropa: 'elefante',
+      fuente: ['Wikipedia · Sitio de Chitor', 'https://en.wikipedia.org/wiki/Siege_of_Chittorgarh_(1567%E2%80%931568)'],
+      lugares: [['Agra', 27.18, 78.02, 1567], ['', 26.3, 76.4], ['Chitor', 24.88, 74.63, 1568]],
+    },
+    {
+      nombre: 'Akbar llega a Guyarat en once días, 1573',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Akbar', 'https://en.wikipedia.org/wiki/Akbar'],
+      lugares: [['Fatehpur Sikri', 27.094, 77.668, 1573], ['', 26.8, 75.8], ['', 26, 73.9], ['', 24.6, 72.9], ['Ahmedabad', 23.023, 72.571, 1573]],
+    },
+  ],
+  'mogoles 1575 1632': [
+    {
+      nombre: 'El ejército de Akbar entra en Cachemira, 1585–1586',
+      tropa: 'pie',
+      fuente: ['Wikipedia · Conquista de Cachemira', 'https://en.wikipedia.org/wiki/Mughal_conquest_of_Kashmir'],
+      lugares: [
+        ['Hasan Abdal', 33.82, 72.69, 1585], ['Pakhli', 34.4, 73.2, 1586], ['', 34.3, 73.7], ['Baramula', 34.2, 74.36, 1586],
+        ['Srinagar', 34.09, 74.79, 1586],
+      ],
+    },
+    {
+      nombre: 'Llevan el cuerpo de Mumtaz Mahal a Agra, 1631',
+      tropa: 'caravana',
+      fuente: ['Wikipedia · Mumtaz Mahal', 'https://en.wikipedia.org/wiki/Mumtaz_Mahal'],
+      lugares: [['Burhanpur', 21.31, 76.23, 1631], ['', 23.2, 77.1], ['', 25.4, 77.7], ['Agra', 27.175, 78.042, 1632]],
+    },
+  ],
+  'mogoles 1632 1687': [
+    {
+      nombre: 'Aurangzeb en el sur, 1681–1687',
+      tropa: 'elefante',
+      fuente: ['Wikipedia · Guerras entre mogoles y marathas', 'https://en.wikipedia.org/wiki/Mughal%E2%80%93Maratha_Wars'],
+      lugares: [
+        ['Ajmer', 26.45, 74.64, 1681], ['', 24, 75.4], ['Burhanpur', 21.31, 76.23, 0], ['Aurangabad', 19.88, 75.34, 0],
+        ['Ahmednagar', 19.08, 74.73, 1683], ['Bijapur', 16.83, 75.71, 1686], ['Golconda', 17.383, 78.401, 1687],
+      ],
+    },
+  ],
+  'mogoles 1687 1739': [
+    {
+      nombre: 'Nader Shah llega a Delhi, 1738–1739',
+      ajena: '#dcc084',
+      traje: 'persa',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Invasión de Nader Shah', 'https://en.wikipedia.org/wiki/Nader_Shah\'s_invasion_of_India'],
+      lugares: [
+        ['Kandahar', 31.62, 65.7, 1738], ['Ghazni', 33.55, 68.42, 1738], ['Kabul', 34.53, 69.17, 1738], ['Jalalabad', 34.43, 70.45, 1738],
+        ['Paso de Jáiber', 34.1, 71.1, 1738], ['Peshawar', 34.01, 71.57, 1738], ['Attock', 33.77, 72.37, 0], ['Wazirabad', 32.44, 74.11, 1739],
+        ['Lahore', 31.59, 74.31, 1739], ['Karnal', 29.725, 77.07, 1739], ['Delhi', 28.656, 77.241, 1739],
+      ],
+    },
+  ],
+  'mogoles 1739 1857': [
+    {
+      nombre: 'La Compañía inglesa toma Delhi, 1803',
+      ajena: '#90caff',
+      traje: 'britanico',
+      tropa: 'pie',
+      fuente: ['Wikipedia · Batalla de Delhi, 1803', 'https://en.wikipedia.org/wiki/Battle_of_Delhi_(1803)'],
+      lugares: [['Kanpur', 26.45, 80.33, 1803], ['', 27.2, 79], ['Aligarh', 27.9, 78.08, 1803], ['Delhi', 28.6125, 77.2917, 1803]],
+    },
+    {
+      nombre: 'Los soldados rebeldes van de Meerut a Delhi, 1857',
+      tropa: 'caballo',
+      fuente: ['Wikipedia · Sitio de Delhi', 'https://en.wikipedia.org/wiki/Siege_of_Delhi'],
+      lugares: [['Meerut', 28.98, 77.71, 1857], ['', 28.8, 77.45], ['Delhi', 28.656, 77.241, 1857]],
+    },
+  ],
 }
 // La misma campaña, vista desde el otro lado.
 campañas['cartago -218 -202'].push({ ...campañas['romano -400 -146'][1], ajena: '#ff9378', traje: 'romano' })

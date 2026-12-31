@@ -62,6 +62,7 @@ export function territories(G) {
     previous = null,
     start = -1e9,
     ink0 = null,
+    faltan = false, // se pidió algún contorno que no ha llegado
     parts = []
   const key = (list) => list.map((p) => p.join('')).join('|')
   function get(list) {
@@ -86,6 +87,7 @@ export function territories(G) {
   function show(list, tinta = null) {
     if (key(list) === key(parts) && current && !tinta) return
     parts = list
+    faltan = !list.every(([id]) => features.has(id))
     previous = current
     current = get(list)
     ink0 = reduced ? null : tinta
@@ -105,7 +107,7 @@ export function territories(G) {
     // Deja listo el siguiente mapa mientras no pasa nada más.
     prepare: (list) => get(list) && G.paint(),
     refresh() {
-      if (parts.length && !current) {
+      if (parts.length && (!current || faltan)) {
         const list = parts
         parts = []
         show(list)
@@ -117,6 +119,7 @@ export function territories(G) {
       for (const a of cache.values()) G.release(a)
       cache.clear()
     },
+    entero: () => !!current && !faltan,
     busy: () => phase() < 1 && !ink0?.quieto(),
     phase,
     scene(s) {

@@ -1286,5 +1286,5 @@ story(
     ],
   ],
 )
-atlas.push(...culturas.map((c) => ({ ...c, photos: [] })))
+atlas.push(...culturas.map((c) => ({ ...c, photos: art[c.id] ?? [] })))
 export default atlas

@@ -104,4 +104,20 @@ export const pieces = {
     'Yácata',
     'En Tzintzuntzan hay cinco, frente al lago. Cada una une una parte redonda y otra rectangular. El templo de arriba es interpretado.',
   ],
+  omeya: [
+    'Cúpula de la Roca',
+    'Santuario de Jerusalén terminado hacia 691. El modelo la muestra como se ve hoy: los azulejos se pusieron en el siglo XVI y el dorado, en el XX.',
+  ],
+  jemer: [
+    'Angkor Wat',
+    'Templo de Vishnu del siglo XII, hoy budista. La torre central se eleva unos 65 metros. El modelo resume sus patios y relieves.',
+  ],
+  alejandro: [
+    'Casco macedonio de tipo frigio',
+    'Era de bronce martillado y su punta se doblaba hacia adelante, como un gorro. Uno que se conserva mide casi 42 centímetros de alto. Este modelo reúne rasgos de varios; sus adornos son interpretados.',
+  ],
+  mogoles: [
+    'Taj Mahal',
+    'Es la tumba de Mumtaz Mahal y de su esposo, Shah Jahan. Cada lado de su base mide unos 95 metros y sus cuatro torres pasan de 40 metros. Este modelo sigue esas medidas y simplifica las flores y las letras del mármol.',
+  ],
 }

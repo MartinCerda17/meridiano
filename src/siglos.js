@@ -189,6 +189,37 @@ const course = {
     [[-850, 'po1'], [1050, 'po1+po2'], [1100, 'po1+po2+po3+po4'], [1220, 'po1+po2+po3+po4+po5'], [1270, 'po1+po2+po3+po4+po5+po6']],
   ],
   purepecha: ['#e98bd0', 1350, 1530, [[1350, 19.62, -101.57]], [[1350, 'pu1'], [1450, 'pu2'], [1460, 'pu3']]],
+  omeya: [
+    '#b5e655',
+    661,
+    1031,
+    [[661, 33.51, 36.31], [744, 36.86, 39.03], [756, 37.88, -4.78]],
+    [
+      [661, 'om1'], [670, 'om2'], [683, 'om1'], [698, 'om2'], [709, 'om3'], [719, 'om3+om4'], [750, 'om4'], [756, 'om5'], [929, 'om6+om7'],
+      [1013, 'om8'],
+    ],
+  ],
+  jemer: [
+    '#ffb0c8',
+    802,
+    1431,
+    [[802, 13.61, 104.11], [877, 13.33, 103.97], [889, 13.41, 103.87], [928, 13.78, 104.55], [944, 13.41, 103.87], [1431, 11.56, 104.92]],
+    [[802, 'je3'], [889, 'je1'], [1050, 'je2'], [1203, 'je2+je5'], [1220, 'je2'], [1290, 'je6'], [1400, 'je4']],
+  ],
+  alejandro: [
+    '#c4e86b',
+    -359,
+    -146,
+    [[-359, 40.76, 22.52], [-331, 32.54, 44.42], [-321, 40.76, 22.52]],
+    [[-359, 'al1'], [-338, 'al2'], [-332, 'al3'], [-326, 'alx'], [-301, 'alk+all+alp+als'], [-281, 'al1'], [-168, '']],
+  ],
+  mogoles: [
+    '#ffb43d',
+    1526,
+    1857,
+    [[1526, 27.18, 78.02], [1571, 27.094, 77.668], [1585, 31.59, 74.31], [1598, 27.18, 78.02], [1648, 28.656, 77.241]],
+    [[1526, 'mo1'], [1540, ''], [1555, 'mo1'], [1575, 'mo2'], [1600, 'moa'], [1687, 'mog'], [1739, 'mo5'], [1803, 'mo6']],
+  ],
   britanico: [
     '#63a8ff',
     1607,
@@ -322,7 +353,7 @@ export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, 
           mano = shapes(a).some(zonal)
         return b(
           'hxGo:' + a.id,
-          `<img alt="" loading="lazy" style="object-position:${lens[a.id] || '50% 50%'}" src="${mini(a)}"><span><strong>${a.name}</strong><small>${date(e)} · ${e.title}</small><em>${shapes(a).length ? mano ? (note.length > 2 ? 'Zonas aproximadas, dibujadas a mano' : note.join(' · ') + ' · zona aproximada') : (note.length > 2 ? 'Contornos hacia ' + (y < 1300 || a.id === 'mongol' ? 1279 : 1920) : note.join(' · ')) : 'Sin contorno cercano a esta fecha. Se marca su ciudad de referencia.'}</em></span>${I(ChevronRight, 16)}`,
+          `<img alt="" loading="lazy" style="object-position:${lens[a.id] || '50% 50%'}" src="${mini(a)}"><span><strong>${a.name}</strong><small>${date(e)} · ${e.title}</small><em>${shapes(a).length ? mano ? (note.length > 2 ? 'Zonas aproximadas, dibujadas a mano' : note.join(' · ') + ' · zona aproximada') : (note.length > 2 ? 'Contornos hacia ' + (a.id === 'alejandro' ? '300 a. C.' : y < 1300 || a.id === 'mongol' ? 1279 : 1920) : note.join(' · ')) : 'Sin contorno cercano a esta fecha. Se marca su ciudad de referencia.'}</em></span>${I(ChevronRight, 16)}`,
           'hxEraRow',
           'Abrir ' + a.name,
         ).replace('<button', `<button style="--h:${course[a.id][0]}"`)
@@ -543,6 +574,6 @@ export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, 
       return true
     },
     // Para las pruebas.
-    look: () => ({ year: y, live: live.map((a) => a.id), playing, course, pos, when }),
+    look: () => ({ year: y, live: live.map((a) => a.id), entero: lands.entero(), playing, course, pos, when }),
   }
 }
