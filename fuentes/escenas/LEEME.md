@@ -225,3 +225,497 @@ Tres revisores de IA, aparte de quien las hizo, revisaron el código, los textos
 - **La viruela.** Códice Florentino: la gran epidemia fue en 1520, antes del sitio. El texto ya no la pone en esos meses.
 - **Constantinopla.** La imagen no muestra los barriles ni el foso, y las fichas lo dicen. Barbaro cuenta cuatro horas de eclipse; el [catálogo de la NASA](https://eclipse.gsfc.nasa.gov/LEcat5/LE1401-1500.html) da menos de tres en total, y buena parte pasó antes de que saliera la luna.
 - **Onon.** El estandarte tiene ocho amarres en la imagen, y su ficha lo dice.
+
+# Las escenas de acción (1 de enero de 2027)
+
+Estas doce muestran el instante más fuerte de su historia, con un personaje principal de cerca y de cara a quien mira. Cada ficha se investigó, otra revisión abrió las fuentes y corrigió los textos, y después se pidió la imagen a ChatGPT. Se compararon una por una contra su ficha: lo que salió distinto se dice aquí y, si importa, también en pantalla. Ninguna muestra sangre ni muertos; los textos sí dicen lo que pasó.
+
+Lo que se mueve sale de un video de diez segundos que hizo Gemini a partir de la imagen (`<id>-vida.mp4`). No agrega datos: nadie nuevo entra en cuadro.
+
+
+## La huida de Thera (`thera`)
+
+**Dónde y cuándo.** Puerto de Akrotiri, isla de Thera (hoy Santorini); hacia 1600 a. C., a media tarde. En el mapa: 36.3514, 25.4036.
+
+### Lo que sostiene cada punto
+
+- **La columna que avisó**: Página 80: la erupción previa tuvo una columna de quizá 10 km y se adelantó unos meses, no más de un año; la pluma de la fase principal se calcula en más de 30 km y la pómez se juntó hasta 3 cm por minuto. Dice también que esa explosión chica debió provocar una salida masiva. La comparación con el Everest (8.8 km) es nuestra. [Floyd McCoy, Instituto Danés en Atenas, 2009](https://tidsskrift.dk/MoDIA/article/view/126689/173060)
+- **La ceniza que barrieron**: Página 80: hasta 20 cm de ceniza en el sur, en cuatro capas; en Akrotiri hay señas de gente que volvió, sacó muebles, reparó y limpió. Página 89, conclusiones: juntaron la ceniza en montones y, al empezar la gran erupción, vino la salida final. [Floyd McCoy, Instituto Danés en Atenas, 2009](https://tidsskrift.dk/MoDIA/article/view/126689/173060)
+- **Se llevaron lo valioso**: En la parte sobre la secuencia en Akrotiri: la falta de cuerpos y la escasez de metales y objetos valiosos indican que hubo aviso de sobra; dos vasijas con yeso seco y otra con pintura seca muestran que un cuarto de la Casa Oeste se estaba decorando al abandonarla. [Universidad de Dartmouth, lección 17](https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-17-narrative/)
+- **Casas con drenaje**: En las partes A y B: algunas casas subían tres o hasta cuatro pisos, casi todo cuarto tenía ventana, las alcantarillas de piedra recibían el agua de las casas por tubos de barro en los muros y en la calle cabían dos burros cargados. [Enciclopedia de los volcanes, Elsevier](https://booksite.elsevier.com/9780126431407/netscape4/Contents/Chapt80_03.htm)
+- **Los barcos de la pared**: El artículo describe el friso del cuarto 5 de la Casa Oeste: seis barcos especiales con cabina en la popa, toldo y adornos, otro con toldo chico, uno a vela y seis sencillos, uno movido con paletas, en un mar lleno de delfines. La autora cree que es un festejo. [Museo Penn, revista Expedition](https://www.penn.museum/sites/expedition/snakes-and-lions/)
+- **¿Adónde llegaron?**: La introducción dice que no se han reportado víctimas en Akrotiri, que muchos pudieron morir en el mar y que hubo al menos algunos refugiados, por la arquitectura y los objetos tipo Thera que aparecen después en otros lugares. El estudio trata del maremoto en Çeşme, Turquía. [PNAS, 2022, en la biblioteca PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8740722/)
+
+### Lo que se discute
+
+La fecha: un estudio de radiocarbono de 2022 da entre 1609 y 1560 a. C. (PLOS ONE, https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0274835); por la cerámica, otros la ponen más tarde en el siglo XVI a. C. El tiempo entre la ceniza de aviso y la gran erupción: Dartmouth da de 2 a 24 meses por la oxidación de la capa; McCoy, unos meses, porque la lluvia del invierno no la borró. La altura de la gran columna: más de 30 km en la página 80 de McCoy, 40 km o más en sus conclusiones, y 28.4 km según Myers y colegas, 2021 (https://par.nsf.gov/servlets/purl/10343499). Ese mismo estudio resume las cuatro fases y dice que la ceniza de aviso se fue al sur, hacia Akrotiri. La distancia al cráter, unos 6 km al norte, es estimación nuestra; con ella, una columna de 10 km ya llena el cielo. El puerto: algunos lo ponen al sur, hoy bajo el mar o la pómez, y otros dentro de la caldera antigua. La idea de «ocupantes» que saquearon las casas ya no se acepta. Sí hay un muerto ligado a la erupción, pero lejos: un joven hallado entre los restos del maremoto en Çeşme, Turquía, cerca de un perro. Textos del proyecto: culturas.js y caidas.js dicen que la gente «ya había huido» y «alcanzó a irse»; es correcto sobre la ciudad, pero no sabemos si todos se salvaron. «Olas gigantes golpearon el norte de Creta» se apoya en depósitos de maremoto hallados en Creta (los cita el estudio de PNAS), aunque la lección de Dartmouth, que es más vieja, lo ponía en duda. ORIENTACIÓN PARA EL VISOR: el centro mira al norte, tierra adentro; el sol de media mañana queda al este-sureste, a la derecha; el mar y los barcos que se van quedan al sur, en las dos orillas de la imagen.
+
+### Lo que corrigió la segunda revisión
+
+1) El enlace de McCoy obligaba a descargar un PDF de 11.5 MB; lo cambié por el visor de la misma revista, que lo abre en la página y tarda unos segundos. El PDF directo es https://tidsskrift.dk/MoDIA/article/download/126689/173060/267093. 2) Lo de barrer «en montones» está en la página 89, no en la 80; completé el sustento. 3) La duda de la columna se quedaba corta: McCoy y Dartmouth sí proponen que esta primera explosión hizo huir a la gente, y eso le da sentido a la escena. 4) «Había casas de tres pisos o más» pasó a «algunas», como dice la página, y avisé que el drenaje no se ve. 5) Quité «ellos mismos», porque no se sabe quién pintó la pared. 6) No hallé en las fuentes a la «vulcanóloga» que pone a los barcos rumbo a Creta; ahora decimos que eso lo imaginamos nosotros. 7) En el prompt agregué el toldo de los barcos y la ceniza en techos y escalones, que los puntos mencionan; cambié el vestido por blusa y falda de olanes, como en las pinturas; y aclaré que se mira tierra adentro. 8) En «prohibido» agregué el cono puntiagudo: McCoy dice que nunca existió. 9) PMC muestra unos segundos una revisión del navegador y luego abre; lo comprobé.
+
+### Lo que salió distinto en la imagen
+
+La imagen pone la columna de ceniza detrás de la ciudad. El volcán quedaba al norte, así que la luz viene del oeste y en la sala la hora pasó de media mañana a media tarde.
+
+### Lo que no debe salir
+
+- Cuerpos, esqueletos, heridas o gente quemada
+- Ríos de lava roja y bolas de fuego: fue una erupción de ceniza y piedra pómez
+- Casas blancas con cúpulas azules, iglesias, molinos o bugambilias del Santorini de hoy
+- La gran caldera actual con sus acantilados, ni los islotes de Kameni
+- Un cono volcánico alto y puntiagudo: en la isla no lo había
+- Templos griegos de mármol, columnas clásicas o columnas rojas copiadas del palacio de Cnosos
+- Trirremes, espolones, barcos de tres filas de remos
+- Caballos, carros, espadas de hierro o cascos griegos clásicos
+- Túnicas romanas o griegas clásicas
+- Pechos descubiertos: la ropa de las pinturas a veces es abierta; aquí va cubierta
+- Nopales, agaves, eucaliptos, jitomates o maíz
+- Atlantis, columnas que se derrumban o una ola gigante sobre la ciudad
+
+## La carga de Ramsés (`qadesh`)
+
+**Dónde y cuándo.** Qadesh, junto al río Orontes, Siria; mayo de 1274 a. C., a media tarde. En el mapa: 34.57, 36.51.
+
+### Lo que sostiene cada punto
+
+- **Ramsés contra 2,500 carros**: Comprobado. El rey dice que sus guerreros y carros lo dejaron solo y que lo cercaron 2,500 carros; Menna, su cochero, pierde el valor y le ruega que los salve; él lo calma comparándose con un gavilán, y luego viene la sexta carga. Segunda mitad de la página, hasta el final. [Poema de Qadesh, en Fordham](https://sourcebooks.web.fordham.edu/ancient/1326khita.asp)
+- **Los caballos que comían con el rey**: Comprobado. Traducción del Poema, tomo II, p. 63: el rey nombra a sus dos caballos, dice que le dieron fuerza cuando estaba solo entre los enemigos y que en adelante hará que les den su forraje en su presencia, cuando viva en el palacio. [Brugsch, Historia de Egipto, 1881](https://archive.org/stream/historyofegyptun02bruguoft/historyofegyptun02bruguoft_djvu.txt)
+- **Tres contra dos**: Comprobado. Parágrafo 300 y su nota c (p. 132): calcula 7,500 hombres en 2,500 carros y dice que en los relieves los carros hititas se distinguen porque llevan tres hombres y los egipcios solo dos. [Breasted, Ancient Records of Egypt III, 1906](https://archive.org/stream/dli.ernet.19796/19796-Ancient%20Records%20Of%20Egypt%20Vol-iii_djvu.txt)
+- **La guardia de los cascos con cuernos**: Comprobado. P. 42-43: la guardia pesada de a pie del rey, en el campamento, está hecha de egipcios y de mercenarios shardana con escudos redondos y cascos con cuernos. Páginas antes, al calcular el tamaño del ejército, dice que los shardana daban infantería pesada. [Breasted, The Battle of Kadesh, 1903](https://archive.org/stream/battleofkadeshst00breauoft/battleofkadeshst00breauoft_djvu.txt)
+- **El león del campamento**: Comprobado. P. 42: la barda rectangular de escudos y la tienda grande del rey. P. 43: los perseguidores entran al campamento. P. 44: el león manso que Ramsés llevó a esta campaña, echado detrás de la tienda con las patas delanteras atadas, y por qué no hay prueba de que peleara. [Breasted, The Battle of Kadesh, 1903](https://archive.org/stream/battleofkadeshst00breauoft/battleofkadeshst00breauoft_djvu.txt)
+- **El rey que tragó agua**: Comprobado. P. 43: en la otra orilla, sus compañeros sacan del agua a los que huyen y sostienen cabeza abajo a un hombre alto para que devuelva el agua; el letrero lo llama jefe de Alepo. P. 47: ni el Poema se atreve a decir que tomaron Qadesh. [Breasted, The Battle of Kadesh, 1903](https://archive.org/stream/battleofkadeshst00breauoft/battleofkadeshst00breauoft_djvu.txt)
+
+### Lo que se discute
+
+1) Resultado: Ramsés lo contó como triunfo; hoy se considera un empate. Breasted ya notaba que ni el Poema dice que tomaran Qadesh. 2) «Solo»: los propios relieves muestran a su guardia y a los refuerzos que llegaron. 3) Fecha: año 5 de Ramsés, tercer mes del verano, día 9. Con la cronología más usada es mayo de 1274 a. C.; algunos calculan el 12 de mayo. 4) Hora: los textos no la dan; Breasted calculó que Ramsés llegó a su campamento como a las 2:30 y que la pelea duró unas tres horas. 5) Lugar: fue al noroeste de Tell Nebi Mend, al poniente del Orontes; el punto 34.57, 36.51 es aproximado. Los relieves no coinciden entre sí ni con los textos en dónde queda cada cosa. 6) El segundo día de batalla que cuenta el Poema es dudoso. 7) El león peleando es un cuento que viene desde la Antigüedad. 8) Sherden y shardana son el mismo nombre leído de dos formas; una fuente los llama mercenarios y el Poema, prisioneros. El texto de cronicas.js está bien.
+
+Orientación: el centro mira al norte. A media tarde de mayo el sol está al poniente, a unos 30 o 45 grados de altura: entra por la izquierda, un poco detrás de la cámara. El campamento queda a la izquierda, el río a la derecha, Qadesh atrás a la derecha y los montes del Líbano atrás a la izquierda.
+
+Correcciones: a) Las fuentes cargan y los seis textos se sostienen; no hubo que cambiar ninguna dirección. b) La nota anterior decía que la página de Fordham trae 1294 en su dirección: trae 1326 a. C., en la dirección y en el título. c) El prompt pedía una llanura seca y la lista de prohibidos decía llanura verde: ahora es de pasto y trigo madurando, como en mayo. d) El león quedaba tapado por la barda de escudos: se abrió un hueco ancho y se acercó el campamento. e) Los caballos levantados de frente podían tapar la cara del faraón: el carro va de tres cuartos y ellos más abajo, a un lado. f) Qadesh estaba justo en la unión de la imagen: pasó a la derecha, para que no salga cortada y quede en su rumbo real. g) Se aclaró en las dudas que los shardana salen junto al carro y no en el campamento, y que no se ve al rey de Alepo de cabeza. h) Los estandartes se precisaron como astas egipcias con figuras. i) Se mencionó la momia al explicar la cara.
+
+### Lo que salió distinto en la imagen
+
+Salieron dos guardias shardana y dos carros hititas, uno de cada lado. El león y la barda de escudos sí aparecen. El río quedó al sur y al este de la tienda del rey.
+
+### Lo que no debe salir
+
+- Ramsés peleando junto a un león suelto
+- jinetes a caballo como tropa: en esta batalla se peleaba en carros y a pie
+- estribos, sillas de montar y herraduras
+- camellos
+- armaduras de hierro, cota de malla, espadas medievales
+- carros egipcios pesados, de cuatro ruedas o con tres hombres
+- hititas con turbante, casco persa o ropa asiria
+- pirámides, Esfinge, palmeras de desierto y dunas: Qadesh está en una llanura de pasto y trigo junto a un río
+- templos egipcios en el fondo
+- nopales y magueyes, que son de América
+- banderas de tela con dibujos modernos; los estandartes egipcios eran astas con figuras o abanicos
+- máscara de Tutankamón o tocado nemes de rayas en vez de la corona azul
+- piel muy clara o rasgos de actor de Hollywood en los egipcios
+- los caballos tapándole la cara a Ramsés
+- sangre, heridas, caballos caídos, manos cortadas (salen en los relieves)
+
+## El choque de Salamina (`salamina`)
+
+**Dónde y cuándo.** Estrecho de Salamina, Grecia; finales de septiembre de 480 a. C., por la mañana. En el mapa: 37.96, 23.56.
+
+### Lo que sostiene cada punto
+
+- **Temístocles, el de la trampa**: Capítulo 12: Sicino, persa prisionero y cuidador de los hijos de Temístocles, lleva el recado falso; Jerjes se alegra y manda 200 barcos a cerrar el estrecho. Capítulo 15: en lo angosto, los barcos persas atacan por partes y chocan unos con otros. Abierta y leída. [Plutarco, Vida de Temístocles 12 a 15](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Themistocles*.html#12)
+- **El barco fenicio**: Relato del mensajero: un barco griego es el primero en chocar y arranca el bauprés y la roda de uno fenicio; después las naves persas, amontonadas, se rompen las filas de remos. La introducción del libro dice que la tradición de que Esquilo peleó en Salamina está muy bien acreditada y es casi segura. [Esquilo, Los persas, Proyecto Gutenberg](https://www.gutenberg.org/files/8714/8714-h/8714-h.htm#chap03)
+- **El espolón de bronce**: La página explica que el espolón iba en la proa, en la línea de flotación o debajo, para dañar otros barcos; que el bronce del de Atlit pesa 465 kg y se fundió como una sola unidad; y que se recuperó del mar en la bahía de Atlit. También dice que los de tres puntas aparecen hacia el final del siglo V a. C. [Museo Marítimo Nacional, Haifa](https://www.nmm.org.il/eng/Exhibitions/468/The_Athlit_Ram)
+- **Los 170 remeros**: La página dice que el Olympias reconstruye un trirreme ateniense de los siglos V y IV a. C., que entró a la marina griega en 1987, que lo mueven 170 remeros, 85 por lado en tres niveles, que la estatura ideal es 5 pies 10 pulgadas (1.78 m) y que arriba de 6 pies 1 pulgada (1.85 m) se va apretado. [Universidad de Oxford, trirreme Olympias](https://eodg.atm.ox.ac.uk/user/dudhia/rowing/trireme/ttintro.html)
+- **El rey que mira desde el cerro**: En 8.90, Jerjes mira desde su asiento al pie del cerro llamado Egaleo; pregunta quién hizo cada hazaña y sus escribas apuntan al capitán, a su padre y su ciudad. [Heródoto, Historias 8.90](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/8b*.html#90)
+- **El truco de Artemisia**: En 8.87 y 8.88, la nave de Artemisia, acosada y sin salida, hunde a una de Calinda, de su bando; el capitán ateniense la toma por griega o por desertora y se va; a Jerjes le informan que hundió a un enemigo y ella gana su favor. [Heródoto, Historias 8.87 y 8.88](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/8b*.html#87)
+
+### Lo que se discute
+
+El día exacto: suelen dar fechas entre el 21 y el 29 de septiembre; se cree que fue antes del eclipse anular del 2 de octubre de 480 (está en el catálogo de la NASA, https://eclipse.gsfc.nasa.gov/SEcat5/SE-0499--0400.html). El tamaño de las flotas: Esquilo da 310 naves griegas y mil persas, o mil más 207 según cómo se lea; Heródoto, 378 griegas (8.48) y 1,207 persas al pasar revista (7.89), antes de las tormentas y los combates; muchos historiadores bajan la cifra persa. El lugar del trono: Plutarco cita dos sitios. Quién chocó primero: los atenienses decían que Aminias, y los de Egina, que un barco suyo (Heródoto 8.84). La hora: Plutarco dice que Temístocles esperó a que entrara la brisa; Esquilo solo habla del amanecer. La alineación de las flotas: unos la ponen de norte a sur y otros de este a oeste. La palabra griega que la traducción enlazada vuelve «bauprés y roda» suele entenderse como el adorno curvo del barco; por eso escribimos «la punta». Los 170 remeros salen de inventarios navales atenienses posteriores y del Olympias; no hay una cuenta de 480 a. C. Plutarco cuenta un sacrificio de prisioneros antes de la batalla, tomado de Fanias; es dudoso y no apto para niños, así que se omite. No decir que Temístocles mandaba toda la flota: el jefe era el espartano Euribíades. El busto de Ostia: el museo lo fecha en el siglo I a. C. según un original griego del V a. C. (https://www.ostia-antica.org/museum-ostia/inv-85.htm). Los textos de cronicas.js (Grecia y Persia, -480) no tienen errores. ORIENTACIÓN PARA EL VISOR: el centro mira más o menos al norte-noreste, hacia el Egaleo; a las nueve el sol está al sureste (rumbo cercano a 120°, unos 34° de altura), o sea a la derecha.
+
+### Lo que corrigió la segunda revisión
+
+1) El espolón no se podía ver: estaba bajo el agua y tú estás en la cubierta. Ahora se toca en el trirreme griego de la izquierda y el prompt lo pide. 2) Su duda era floja: el museo dice que los de tres puntas aparecen hacia el final del siglo V a. C., después de Salamina; por eso se pide uno chato. 3) En Temístocles, «sus barcos» no decía de quién; ahora dice «los barcos persas». 4) Agregué que nadie dice que la nave del primer golpe fuera la de Temístocles. 5) En los remeros quité «lo probó remando», que la página no dice así, y aclaré que es la marina griega. 6) En el rey, la sombrilla también sale de Plutarco (capítulo 16); el borrador solo lo decía del trono. 7) En Artemisia, el ateniense la tomó por griega o por desertora, no por «amiga», y a Jerjes se lo dijeron sus acompañantes. Agregué a la mujer en la popa para que se reconozca su barco. 8) En el prompt, los escudos fenicios van sin borde, como dice Heródoto en 7.89, y los persas llevan pantalón; que hubiera soldados persas en barcos de otros pueblos lo confirma 7.184. Los escudos puestos en la borda se toman de imágenes posteriores. 9) Cambié «sun from behind right» por «from the right» y quité las nubes doradas, que no van a las nueve. 10) Agregué que no haya mástiles: se dejaban en tierra para pelear.
+
+### Lo que salió distinto en la imagen
+
+Artemisia no se distingue: se ve el choque de dos barcos del mismo bando. En los barcos griegos del fondo sí se ve el espolón.
+
+### Lo que no debe salir
+
+- Sangre, heridas, cuerpos o gente ahogándose
+- Remeros encadenados o con látigo: no eran galeras de esclavos como en las películas
+- Mástiles y velas levantados durante el combate
+- Remeros de espaldas a quien mira hacia la proa: en un trirreme reman viendo a la popa
+- Fuego griego, catapultas, cañones o flechas encendidas
+- La letra lambda u otras letras en los escudos
+- Soldados espartanos de película, con el pecho desnudo
+- El Partenón de mármol con columnas completas: se empezó más de 30 años después
+- Cascos romanos, cascos con cuernos o armaduras medievales
+- Persas vestidos de negro, con máscaras o como monstruos
+- Estribos, banderas de tela con emblemas modernos, barcos con timón central en la popa
+- Nopales, agaves, eucaliptos, edificios, grúas o el puerto actual
+
+## Alejandro contra Darío (`gaugamela`)
+
+**Dónde y cuándo.** Llanura de Gaugamela, norte de Irak; 1 de octubre de 331 a. C., por la mañana. En el mapa: 36.56, 43.44.
+
+### Lo que sostiene cada punto
+
+- **Alejandro, la punta de la cuña**: Comprobado. Libro III, capítulo 14: cuando la caballería persa dejó un hueco, Alejandro giró, formó como una cuña con los Compañeros y la parte de la falange que estaba ahí, y los llevó a la carga, con fuerte grito de guerra, derecho contra Darío. [Arriano, Anábasis III.14, Proyecto Gutenberg](https://www.gutenberg.org/files/46976/46976-h/46976-h.htm)
+- **Bucéfalo, el que descansaba**: Comprobado. Final del capítulo 32: mientras ordenaba o revisaba a la tropa usaba otro caballo para cuidar a Bucéfalo, que ya había pasado su mejor edad, y lo montaba justo antes de atacar. El color viene de Arriano V.19. [Plutarco, Vida de Alejandro 32](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alexander*/4.html)
+- **El adivino y el águila**: Comprobado. Capítulo 33, al principio: el adivino, de manto blanco y corona de oro, cabalgó por las filas mostrando el águila que volaba sobre la cabeza de Alejandro hacia el enemigo; al verla, los hombres se llenaron de valor y la caballería cargó. [Plutarco, Vida de Alejandro 33](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alexander*/4.html)
+- **Los carros con cuchillas**: Comprobado. 17.53: los 200 carros y dónde llevaban las cuchillas, en el yugo y en los ejes. 17.57: la orden de juntar escudos, golpearlos y abrir huecos. 17.58: el ruido hizo dar vuelta a la mayoría y otros pasaron por los huecos. La duda sale de 17.58 y de Arriano III.13. [Diodoro de Sicilia, Biblioteca 17.53 y 17.57-58](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/17C*.html)
+- **Darío, el rey del carro alto**: Comprobado. Capítulo 33, a la mitad: Alejandro lo ve de lejos, alto y apuesto, sobre un carro elevado y con muchos jinetes alrededor; al final Darío, sin poder mover el carro, lo abandona con sus armas y huye en una yegua. La tablilla está traducida en Livius, artículo sobre Gaugamela. [Plutarco, Vida de Alejandro 33](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alexander*/4.html)
+- **Elefantes y manzanas de oro**: Comprobado. III.8: los elefantes eran unos quince y eran de los indios de este lado del Indo. III.11: los guardias persas con manzanas de oro en el extremo de abajo de la lanza estaban con Darío, y los elefantes al frente de su escuadrón. III.15: Parmenión tomó el campamento con los elefantes. [Arriano, Anábasis III.8, 11 y 15, Proyecto Gutenberg](https://www.gutenberg.org/files/46976/46976-h/46976-h.htm)
+
+### Lo que se discute
+
+1) Lugar: no es seguro. El equipo de la Universidad de Udine que trabaja en Tell Gomel (36.56, 43.44) propone ese sitio, y por eso usamos ese punto; otros prefieren Karamlesh o Qaraqosh. cronicas.js y campanas.js ponen 36.36, 43.3, que cae unos 25 km al suroeste de Tell Gomel y a unos 12 km de Karamlesh. No es un error claro, pero conviene decidir un solo punto para la historia y la escena. 2) Quién huyó: Arriano y Plutarco dicen que Darío escapó; la tablilla de Babilonia dice que lo abandonaron sus tropas. 3) Números: Arriano da un millón de infantes persas y Diodoro 800,000; hoy casi nadie los cree, por eso no los usamos. 4) Hora: la tablilla pone el inicio en la mañana del día 24 del mes de Ulūlu, el 1 de octubre; a qué hora fue la carga no se sabe, y la persecución siguió hasta que se acabó la luz. 5) Livius recuerda que el polvo no dejaba ver y que el relato se armó después. 6) También la llamaron batalla de Arbela, la ciudad más cercana con nombre conocido. 7) Diodoro pone a Darío lanzando jabalinas y a Alejandro derribando a su cochero; no lo mostramos. 8) El mosaico de Pompeya suele leerse como la batalla de Issos, no como esta. 9) La forma del casco de Alejandro y el dibujo de los escudos son aproximados. El texto de cronicas.js es correcto: Darío murió en 330.
+
+Orientación: el centro mira al poniente, de donde viene Alejandro. A media mañana el sol está al sureste, a unos 35 o 40 grados de altura: queda atrás a la izquierda de la cámara y le da en la cara. Los bactrios y escitas salen a la izquierda porque atacaron el ala derecha de Alejandro.
+
+Correcciones: a) Decía que nadie anotó la hora: la tablilla babilonia sí dice que fue por la mañana. Se corrigieron «sabe», «imagina» y «discutido». b) La duda de los carros decía que, según Arriano, casi todos pasaron de largo: en III.13 a los primeros los detuvieron con jabalinas y solo algunos cruzaron. Se corrigió. c) Las cuchillas iban en el yugo y en los ejes, no en las ruedas: se cambió en la descripción y en el prompt. d) Las manzanas de oro van en el extremo de abajo de la lanza; el prompt decía solo que las lanzas terminaban en ellas y habrían salido arriba. e) «Elefantes de la India» se precisó: eran de los indios de este lado del Indo. f) Darío y los elefantes caían en la unión de la imagen: ahora van uno a cada lado, lejos del borde. g) Bucéfalo de frente y levantado tapaba la cara del jinete: va de tres cuartos. h) El sol no es dorado a esa hora ni está justo detrás: se ajustó. i) Se quitó la estrella de dieciséis puntas, que no es segura en escudos de esta fecha. j) Se cambió el título, «La carga de Gaugamela», porque empezaba igual que el de Ramsés.
+
+### Lo que salió distinto en la imagen
+
+Las manzanas de oro salieron en la punta de arriba de las lanzas, no en la de abajo. El conductor del carro con cuchillas trae una corona que nadie menciona. La rueda del carro sí trae la cuchilla.
+
+### Lo que no debe salir
+
+- estribos, sillas de montar y herraduras
+- Alejandro con barba, rubio de cine o con armadura de bronce de película
+- cascos y corazas romanas, capas rojas de legión, escudos rectangulares
+- escudos grandes con la lambda espartana
+- jinetes macedonios con escudo
+- persas enmascarados o monstruosos como en la película 300
+- elefantes con torre de madera o africanos de orejas grandes
+- guardias persas con la manzana de oro en la punta de arriba de la lanza
+- Darío huyendo de espaldas como burla, o vestido de sultán con turbante
+- banderas con media luna, arcos islámicos, minaretes, castillos
+- dunas, palmeras, nopales: es una llanura de cultivo, seca en octubre
+- nieve o bosque cerrado
+- espadas curvas tipo cimitarra medieval
+- montañas altas pegadas al campo: solo hay lomas bajas
+- carros con cuchillas atropellando gente
+- sangre, heridas, caballos caídos, cuerpos
+
+## Aníbal cruza los Alpes (`alpes`)
+
+**Dónde y cuándo.** Un paso alto de los Alpes, entre Francia e Italia; otoño de 218 a. C., por la mañana. En el mapa: 44.9317, 6.7219.
+
+### Lo que sostiene cada punto
+
+- **Aníbal, con capa de soldado**: Libro 21, capítulo 4: soportaba calor y frío, muchos lo vieron en el suelo con su capa militar entre los guardias, su ropa no era mejor que la de sus iguales, pero sus armas y caballos destacaban; primero en la carga y último en retirarse. [Tito Livio, Historia de Roma 21.4, Proyecto Gutenberg](https://www.gutenberg.org/cache/epub/10907/pg10907-images.html#c4)
+- **El elefante que nadie atacaba**: En 3.42 Polibio cuenta 37 elefantes; en 3.53 dice que fueron de gran ayuda porque el enemigo, asustado por su aspecto extraño, nunca se acercó a esa parte de la columna; en 3.54, que un tramo era demasiado angosto para que pasaran. [Polibio, Historias 3.42, 3.53 y 3.54](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html#53)
+- **Piedras desde arriba**: En 3.52 y 3.53, los montañeses siguen la ladera por arriba, ruedan rocas y tiran piedras; Aníbal pasa la noche con media fuerza en un lugar protegido por roca desnuda, separado de caballos y mulas, que tardan toda la noche en salir del desfiladero. [Polibio, Historias 3.53](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html#53)
+- **Nieve sobre nieve**: En 3.55, nieve fresca cae sobre la vieja del invierno anterior; al pisar la de abajo, los hombres resbalan con ambos pies, y los animales que caen rompen esa capa al tratar de levantarse y se quedan atrapados con su carga. [Polibio, Historias 3.55](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html#55)
+- **Los jinetes númidas**: En 3.54 el derrumbe se llevó como un estadio y medio de la montaña (unos 270 m); en 3.55 abren paso para mulas y caballos en un día y los númidas, por relevos, logran pasar a los elefantes en tres. En 3.33, en la misma página, los jinetes númidas vienen de los masilios, masesilios y maurusios, pueblos del norte de África. [Polibio, Historias 3.54 y 3.55](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html#54)
+- **¿Por cuál paso cruzó?**: El comunicado dice que cerca del paso, a unos 3,000 m, hay una capa de lodo removida por miles de animales y humanos, con Clostridia, que son más del 70 por ciento de los microbios del estiércol de caballo, fechada hacia 218 a. C. [Universidad Queen’s de Belfast, 2016](https://www.eurekalert.org/news-releases/857488)
+
+### Lo que se discute
+
+El paso: Polibio no da el nombre. Se proponen Montgenèvre (1,860 m), la Traversette, el Clapier, el Mont Cenis y el Pequeño San Bernardo; Livius.org los compara, prefiere Montgenèvre y cita a Peter Connolly entre quienes lo apoyan (https://www.livius.org/articles/person/hannibal-3-barca/hannibal-in-the-alps). La capa de la Traversette es una pista fuerte, pero no todos la aceptan; además, la nieve vieja que duró todo el verano encaja mejor con un paso alto. La época: Polibio dice que se acercaba la puesta de las Pléyades, hacia principios de noviembre; otros calculan septiembre u octubre. Cuántos elefantes llegaron: ninguna fuente antigua lo dice; los 37 son del Ródano. El proyecto repite «37 elefantes a los Alpes» en guia.js y «cruza los Alpes con 37 elefantes» en campanas.js: conviene decir «salió del Ródano con 37». En culturas.js dice que los 37 pasaron el Ródano en balsas; Polibio (3.46) aclara que la mayoría sí, pero que algunos se echaron al río y cruzaron caminando por el fondo. El hito pone «Alpes (Montgenèvre)» como lugar, y su texto ya aclara que el paso se discute. La especie: se cree que eran elefantes del norte de África, hoy extintos y más chicos, pero no está probado; una moneda del Museo Británico (https://artsandculture.google.com/asset/silver-double-shekel-of-carthage/LQFYAoRGZOmVTg) muestra un elefante de guerra de esa época. El rostro: algunas monedas de Iberia se han leído como retrato de Aníbal; el museo describe la cara de esa moneda como el dios Melqart. La túnica con borde morado de los iberos la describe Polibio (3.114) dos años después, en Cannas; que era blanca lo agrega Livio. Montar sin silla lo cuenta Estrabón (17.3.7) de los mauritanos y sus vecinos, también más tarde. Los atacantes del segundo combate no tienen nombre en Polibio: no llamarlos alóbroges. ORIENTACIÓN PARA EL VISOR: el centro mira al oeste, hacia Francia y cuesta abajo; el sol de media mañana está al sureste, atrás a la izquierda; el risco queda al norte y el paso al este, en las dos orillas de la imagen.
+
+### Lo que corrigió la segunda revisión
+
+1) En el elefante decía que los atacantes «nunca habían visto un animal así». Polibio solo dice que los aterraba su aspecto extraño; ahora el texto dice eso. 2) «Su caballo» pasó a «sus caballos», como en Livio. 3) En la nieve, las mulas rompían la capa dura al tratar de levantarse, no al caer. 4) El derrumbe medía estadio y medio, unos 270 metros; quité «casi 300». 5) En la Traversette, las bacterias son comunes en la popó de caballo, no exclusivas, y agregué que no todos aceptan la prueba. 6) En el prompt agregué las jabalinas y pieles de los númidas y el hielo que asoma, porque los puntos los mencionan y no se pedían. 7) Puse capas de lana a los iberos, que iban en túnica corta entre la nieve. 8) Quité «towering into the upper third» y los colmillos gigantes: esos elefantes eran más bajos que los de sabana. 9) Quité que los soldados hicieran un techo con escudos, porque saldría una tortuga romana. 10) En «prohibido» agregué las armas romanas de los libios: Polibio (3.114) dice que las tomaron en batallas posteriores. Todas las páginas abren y dicen lo citado.
+
+### Lo que salió distinto en la imagen
+
+Las mulas y caballos de carga salen en la subida, no atorados en la nieve. Aníbal trae una coraza con forma de torso, como las griegas: es una suposición.
+
+### Lo que no debe salir
+
+- Torres o casetas sobre los elefantes: ni Polibio ni Livio las mencionan en esta marcha
+- Mamuts, elefantes con pelo o elefantes que caen al vacío
+- Aníbal con parche o tuerto: perdió la vista de un ojo meses después, en Italia
+- Soldados romanos, cascos con cepillo, escudos rectangulares o águilas de legión
+- Libios con armas romanas: se las quitaron a los romanos después, en Italia
+- Estribos, sillas de montar y herraduras
+- Cascos con cuernos o vikingos; faldas escocesas
+- Bosque de pinos en la cima: Polibio dice que ahí no había árboles
+- Cabañas suizas, caminos empedrados, puentes, cruces, esquís o banderas de tela
+- Ballestas, pólvora o armaduras de placas
+- Sangre, heridas, cuerpos o animales muertos
+
+## El general que lloró (`cartago`)
+
+**Dónde y cuándo.** Colina de Byrsa, Cartago, hoy Túnez; primavera de 146 a. C., al ponerse el sol. En el mapa: 36.852, 10.323.
+
+### Lo que sostiene cada punto
+
+- **Las lágrimas de Escipión**: Comprobado. Libro 38, capítulos 21 y 22, casi al final: toma de la mano a Polibio y le confía su temor por Roma; luego llora por el enemigo, piensa en Troya, Asiria, Media, Persia y Macedonia, y cita la Ilíada. La página avisa que el capítulo 22 viene de Apiano. [Polibio, Historias 38.21-22](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/38*.html)
+- **Polibio y los libros prestados**: Comprobado. Libro 31, capítulos 23 a 25: el trato empezó con un préstamo de libros; Escipión y su hermano pidieron que Polibio, uno de los griegos detenidos, se quedara en Roma; el joven, de no más de 18 años, le toma la mano y le pide que le dedique su atención; acabaron como padre e hijo. [Polibio, Historias 31.23-25](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/31*.html)
+- **Seis días sin dormir**: Comprobado. Sección 130, al principio: seis días y noches de combate con relevos de soldados, Escipión sin descanso ni sueño, comiendo entre tareas, hasta que se sienta agotado en un sitio alto desde donde vigila. La dirección lleva a la página de Livius con las secciones 126 a 130. [Apiano, Guerras púnicas 130, en Livius](https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-26/)
+- **Casas de seis pisos**: Comprobado. Sección 128: tres calles subían del foro a la fortaleza, con casas juntas de seis pisos a los lados; los romanos eran atacados desde arriba, tomaron las primeras y cruzaron a las siguientes sobre maderos puestos sobre los callejones. [Apiano, Guerras púnicas 128, en Livius](https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-26/)
+- **El puerto redondo y secreto**: Comprobado. Sección 96: los dos puertos conectados, la isla, los astilleros para 220 naves, la casa del almirante con vista al mar, que los de afuera no podían ver con claridad lo de adentro y el muro doble que tapaba los muelles incluso a los mercaderes. Que era redondo lo dice la sección 127. [Apiano, Guerras púnicas 96, en Livius](https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-20/)
+- **Las ramas de olivo**: Comprobado. Sección 130: al séptimo día llegan suplicantes con ramas de olivo del templo de Esculapio (el nombre que Apiano da a Eshmún); Escipión concede la vida a quien salga, menos a los desertores, y salen 50,000; menciona la subida de sesenta escalones. [Apiano, Guerras púnicas 130, en Livius](https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-26/)
+
+### Lo que se discute
+
+1) Las lágrimas: el libro 38 de Polibio está en fragmentos; el capítulo 21 conserva su conversación con Escipión y el 22 viene de Apiano (sección 132). Se discute si lloró por Cartago, por Roma o por las dos. 2) La sal: no aparece en ninguna fuente antigua; lo mostró Ronald Ridley en 1986 y culturas.js ya lo dice bien. 3) Los seis pisos: solo los cuenta Apiano; en la excavación hay señales de varios niveles, pero no de seis. 4) El templo de Eshmún: Apiano lo llama de Esculapio. Los romanos rebajaron la cima de Byrsa, así que no se sabe cómo era ni su punto exacto. 5) El lugar alto: Apiano no dice dónde estaba, y cuenta que Escipión se sentó ahí antes de la rendición, no al llorar; la hora tampoco se sabe. 6) Las 50,000 personas: Apiano dice que salieron con vida, menos los desertores romanos; que las vendieron como esclavas lo recogen los historiadores modernos. 7) Apiano se equivoca en algunos rumbos de la ciudad: lo avisan las notas de Livius a la sección 95. 8) El templo ardió después de que salió la gente (sección 131); en la imagen pasan a la vez y se aclara en «imagina». El texto de cronicas.js está bien: Cartago y Corinto cayeron el mismo año.
+
+Orientación: el centro mira al sur, hacia los puertos (a menos de un kilómetro) y el monte de dos picos, al otro lado del golfo. El mar abierto queda a la izquierda y la laguna a la derecha. En primavera el sol se pone un poco al norte del poniente: a la derecha y apenas detrás, sobre la llanura y no sobre la laguna. El fuego de la cima queda detrás de la cámara y le da en la cara a Escipión.
+
+Correcciones: a) Las fuentes cargan y los seis textos se sostienen. Las dos direcciones de Livius redirigen solas a la página nueva, con la sección correcta. b) Los cascos llevaban penacho de crin: Polibio, que sale en la escena, describe en 6.23 tres plumas paradas, negras o moradas. Se cambió en el prompt, en el movimiento y en la descripción. c) No todos traían cota de malla: según el mismo pasaje, los soldados comunes usaban una placa cuadrada en el pecho. Ahora hay de los dos. d) Apiano dice que desde afuera no se veía con claridad el puerto, no que no se viera nada: se suavizó el texto. e) El sol estaba sobre la laguna; por su rumbo cae sobre la llanura. f) El templo y la escalera quedaban partidos por la unión de la imagen: pasaron a la derecha, completos. g) Las ramas de olivo las llevaban los que fueron a pedir la paz, no todas las familias: en la imagen solo las llevan los primeros. h) «Calm line» se cambió por «slow line», porque esa gente no iba tranquila. i) La duda de las lágrimas decía que Apiano copió a Polibio; lo que consta es que lo contó después. j) Se pidió que las casas y el puerto se vean con claridad, porque los soldados podían taparlos.
+
+### Lo que salió distinto en la imagen
+
+Los cascos salieron con penacho rojo de crin. Polibio (6.23) describe tres plumas moradas o negras. El lobo del estandarte sí corresponde a la época: el águila como única insignia llegó con Mario.
+
+### Lo que no debe salir
+
+- sal regada en los campos: es un invento moderno
+- armadura romana de placas (lorica segmentata) y escudos rectangulares: son de la época imperial
+- cascos imperiales con cepillo rojo: Polibio describe tres plumas negras o moradas, paradas
+- estandartes con SPQR y solo águilas: en 146 a. C. también usaban lobo, jabalí, caballo y minotauro
+- elefantes de guerra: Cartago ya no podía tenerlos desde la paz de 201 a. C.
+- Aníbal, que había muerto décadas antes
+- termas de Antonino, anfiteatro, acueducto y villas romanas de Cartago: son posteriores
+- catedral de San Luis, cúpulas, minaretes y casas azules y blancas de Sidi Bou Said
+- nopales, magueyes y bugambilias, que son de América
+- Escipión viejo, con barba o con corona de laurel
+- Polibio con toga romana
+- personas ardiendo, cayendo de las azoteas o encadenadas
+- la esposa de Asdrúbal y sus hijos en el fuego
+- la ciudad ya convertida en ruinas de columnas blancas
+- sangre, heridas y cuerpos
+
+## El hombre del puente (`puente`)
+
+**Dónde y cuándo.** Stamford Bridge, Inglaterra; 25 de septiembre de 1066, después de mediodía. En el mapa: 53.9925, -0.9125.
+
+### Lo que sostiene cada punto
+
+- **El hombre del hacha**: Año 1066, página 209: un noruego cuyo nombre debió guardarse, más de cuarenta ingleses, la hora novena (hacia las tres de la tarde) y el hombre que llega en un bote por debajo. [Enrique de Huntingdon, siglo XII (en inglés, 1853)](https://archive.org/stream/chroniclehenryh00foregoog/chroniclehenryh00foregoog_djvu.txt)
+- **Un hacha para dos manos**: La sección sobre el hacha danesa da el largo del mango, lo delgado de la hoja y su uso probable a dos manos. La siguiente compara hachas y espadas y habla de tumbas ricas y sencillas. [Museo Nacional de Dinamarca (en inglés)](https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/axes/)
+- **La página que alguien agregó**: La ficha dice que el texto del siglo XI termina incompleto, en plena batalla, y que el folio 164 es un agregado del siglo XII; sus primeras palabras, en inglés antiguo, ya hablan del noruego que no dejaba cruzar. [Universidad de Stanford, manuscrito Cotton Tiberius B. i (en inglés)](https://em1060.stanford.edu/manuscript/london-british-library-cotton-tiberius-b-i)
+- **El rey del caballo negro**: Capítulo 93 de la saga de Harald: el caballo negro, la caída, su frase, la túnica azul, el casco y el comentario del rey inglés sobre su suerte. Más adelante, la misma saga describe su barba corta, sus bigotes largos y una ceja más alta que la otra. [Snorri Sturluson, Heimskringla, cap. 93 (en inglés)](https://www.gutenberg.org/cache/epub/598/pg598-images.html#link2H_4_0632)
+- **Un círculo sin armadura**: Capítulo 90: el calor y la armadura que se quedó. Capítulo 91: regresar a los barcos por armas y el nombre del estandarte. Capítulo 92: el anillo, escudo con escudo, con el rey adentro. [Snorri Sturluson, Heimskringla, caps. 90 a 92 (en inglés)](https://www.gutenberg.org/cache/epub/598/pg598-images.html#link2H_4_0629)
+- **Armas que brillan como hielo**: Capítulo 90: la polvareda, los escudos y el brillo comparado con hielo. Capítulo 94: el jinete habla con Tostig, aliado de Harald, y ofrece siete pies de suelo inglés, o más si era más alto que otros; luego Tostig revela que era el rey inglés. Lo de la tumba es nuestra lectura. [Snorri Sturluson, Heimskringla, caps. 90 y 94 (en inglés)](https://www.gutenberg.org/cache/epub/598/pg598-images.html#link2H_4_0629)
+
+### Lo que se discute
+
+Qué tan confiable es el hombre del puente. Los tres textos ingleses que revisé son del siglo XII; ninguno es de un testigo. 1) La Crónica anglosajona (manuscrito C) se corta a media batalla; el noruego aparece en un agregado posterior que no menciona hacha, tamaño ni cuántos venció, aunque sí la cota de malla; no se sabe si copió una hoja más vieja que se perdió. 2) Guillermo de Malmesbury dice que le ofrecieron perdonarlo, que se burló y que le lanzaron una jabalina de lejos. 3) Enrique de Huntingdon agrega el hacha, los más de cuarenta y la barca. 4) La tina o el medio barril que se cuenta hoy no sale en ninguno de esos tres textos. 5) La saga de Snorri no menciona en la batalla ni al hombre ni el puente. Conclusión: es una tradición inglesa antigua, no un hecho comprobado. || Orden: en Huntingdon, Harald sigue vivo cuando cae el hombre del puente; en la Crónica, el episodio se cuenta después de la muerte del rey. Ponerlos juntos es decisión nuestra. || La caballería inglesa viene de la saga. Por si acaso, en la imagen hay jinetes y gente a pie. || El lugar: la tradición dice Battle Flats, al este del río. Un capítulo del Journal of Medieval Military History lo discute y propone un prado al oeste; History Hit habla de un sitio a una milla al sur, junto a un puente romano. Las coordenadas son las que ya usa el proyecto. || La ficha de Historic England no abrió (error 403), así que no la usé. || Muchos historiadores desconfían de la saga en los detalles. || La Crónica en la versión de Gutenberg y Malmesbury llaman a este rey «Fair-hair'd» o «Harfager»: es una confusión con otro Harald. || Una nota al pie de la edición de Huntingdon que enlazamos fecha la batalla el 20 de septiembre: está mal; fue el 25. || El momento de 1066 está en src/culturas.js, no en src/cronicas.js. Sus 300 barcos y 24 de regreso coinciden con la Crónica («trescientos o más»); hoy solo cita Wikipedia y podría citar la Crónica: https://www.gutenberg.org/cache/epub/657/pg657-images.html ||.
+
+### Lo que corrigió la segunda revisión
+
+1) La fecha del agregado: el borrador citaba a la Biblioteca Británica sin enlace; puse lo que dice la propia ficha de Stanford, que se contradice. 2) Los siete pies de tierra no se los ofrecieron a Harald en persona: un jinete se lo dijo a Tostig, su aliado. Agregué que ese jinete era el rey inglés, según la misma saga. 3) El museo danés dice que el hacha «probablemente» se usaba a dos manos; lo suavicé. 4) Nadie dice que fuera un hacha danesa: lo aclaré en «duda». 5) El borrador decía que Battlefields Trust señala el silencio de las sagas; no lo encontré en la página que abrí y lo cambié por lo que comprobé en Snorri. 6) Quité la barba trenzada, que es más de las series que de las fuentes. 7) Las praderas van de principios de otoño: ese día equivale al 1 de octubre de hoy. 8) Revisé el sol: a la una está a 30° de altura y al sur; si miras al este, queda a la derecha y un poco atrás. 9) Faltaba avisar que el casco dorado es nuestro; la saga solo dice que era hermoso.
+
+### Lo que salió distinto en la imagen
+
+La unión de las orillas se usó también para quitar leones y cruces de los escudos ingleses, que son de siglos después.
+
+### Lo que no debe salir
+
+- Cascos con cuernos o con alas
+- Puente de piedra, arcos o barandales modernos; el puente actual es muy posterior
+- Castillos, molinos de viento, iglesias góticas o setos geométricos
+- Armaduras de placas, viseras, ballestas o arcos largos del siglo XIV
+- Tatuajes, pintura en la cara, barbas con trenzas y cuentas, pieles de lobo o ropa de cuero negro con estoperoles
+- Banderas de Noruega o Inglaterra, cruz de San Jorge o leones heráldicos
+- Barcos vikingos en el río: se quedaron en Riccall, lejos de ahí
+- Golpes, cuerpos, heridas o armas que toquen a alguien
+- Barba negra o casco cerrado que tape la cara de Harald
+- Nieve, hielo o bosque de pinos: era un día caluroso de septiembre
+- Confundirlo con Harald «Cabellera Hermosa», otro rey noruego
+
+## El asedio de Bagdad (`bagdad`)
+
+**Dónde y cuándo.** Murallas de Bagdad; 1 de febrero de 1258, al amanecer. En el mapa: 33.335, 44.415.
+
+### Lo que sostiene cada punto
+
+- **Hulagu, nieto de Gengis Kan**: La introducción de la página lo llama nieto de Gengis Kan. En el relato, Qara Sonqor, jefe de la avanzada de Bagdad, responde por carta que los abasíes llevan más de cinco siglos en el poder y que a sus atacantes les fue mal. Al enterarse, Hulagu se ríe y al día siguiente levanta el campamento. Más abajo, el 29 de enero, el texto lo coloca frente a la torre Ajami. [Rashid al-Din, hacia 1300, en De Re Militari](https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm)
+- **Mil familias para las catapultas**: Páginas 607 y 608: Möngke le encarga el oeste a su hermano Hulagu y manda pedir a Khitai (norte de China) expertos en catapultas y lanzadores de nafta; llegan mil casas de ellos. Ahí está la comparación de la aguja y el camello. En otro capítulo, Juvaini cuenta que en 1256 lo nombraron para administrar asuntos con el príncipe Hulagu. [Juvaini, siglo XIII, trad. de J. A. Boyle](https://archive.org/stream/historyoftheworl011648mbp/historyoftheworl011648mbp_djvu.txt)
+- **Palmeras en lugar de piedras**: En el relato del asedio, después de los seis días de combate: dice que en la zona no había piedra, que la llevaron desde Jalula y Jabal Khamrin, y que cortaron palmas datileras y las arrojaron en vez de piedras. [Rashid al-Din, hacia 1300, en De Re Militari](https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm)
+- **La torre Ajami**: El relato fecha el inicio del combate el 29 de enero, la destrucción de la torre Ajami el 1 de febrero y el asalto el 3, con los muros del este tomados al anochecer. La introducción de la misma página pone la salida del califa al campamento de Hulagu el 10 de febrero. [Rashid al-Din, hacia 1300, en De Re Militari](https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm)
+- **Flechas con recado**: El relato dice que se escribieron seis decretos que daban garantías a jueces, estudiosos, descendientes de Alí, sacerdotes nestorianos y no combatientes, y que se lanzaron atados a flechas por seis lados. La introducción de la página cuenta la matanza que siguió a la rendición. [Rashid al-Din, hacia 1300, en De Re Militari](https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm)
+- **La escuela detrás del muro**: Páginas 266 a 268: dice que se terminó en 1234, que tenía cuatro escuelas de leyes con 75 estudiantes cada una, enseñanza gratis, un dinar de oro al mes, raciones de pan y carne, biblioteca con plumas y papel, un reloj en el vestíbulo, y que se salvó durante el asedio mongol. La página 269 ubica sus ruinas junto al puente del río. [Guy Le Strange, 1900, Internet Archive](https://archive.org/stream/bub_gb_rdcoAAAAYAAJ/bub_gb_rdcoAAAAYAAJ_djvu.txt)
+
+### Lo que se discute
+
+Rashid al-Din habla de seis días de combate feroz; el armenio Kirakos (attalus.org/armenian/kg12.htm) dice que en siete días nadie disparó. Kirakos alarga la matanza a cuarenta días; el atlas (caidas.js) dice una semana. Las cifras de muertos no son seguras. No se sabe si las catapultas eran de cuerdas o de contrapeso. El resumen de un artículo de 2009 del Journal of the Royal Asiatic Society dice que ninguna fuente principal sugiere pólvora en la expedición de Hulagu; el tema se sigue debatiendo. Rashid al-Din sí menciona frascos de nafta, lanzados contra los barcos que huían por el río. La Mustansiriya: Le Strange da 1234 y también una inscripción del año 630 (1233); el atlas dice 1233. El nombre aparece de dos formas en el atlas: Hülegü (cronicas.js y una campaña) y Hulagu (culturas.js y otra campaña). El texto del momento no tiene error. La hora es invento nuestro y las coordenadas de la torre son aproximadas.
+
+### Lo que corrigió la segunda revisión
+
+1) Las mil familias de China no las mandó traer Hulagu, sino su hermano Möngke, el gran kan (Juvaini, p. 607 y 608). 2) El traductor de Juvaini duda si eran familias o equipos: lo agregué. 3) Que Juvaini trabajó para Hulagu ahora se apoya en la misma página enlazada. 4) Palmeras: quité «como no bastaba», que la fuente no dice, y «contra la muralla». 5) Moví las rocas y las palmeras a la derecha, porque al centro se tapaban con Hulagu y las catapultas. 6) La torre: Le Strange no «creía», decía que no había duda. 7) El prompt no decía dónde se ve el sol; a esa hora sale al este-sureste, a la espalda de quien mira la muralla, y así quedó. 8) Agregué el peinado de los ingenieros chinos para evitar coletas de otra época. 9) La escuela no se ve desde aquí: el texto y la duda ahora lo dicen.
+
+### Lo que salió distinto en la imagen
+
+La catapulta grande trae un torno de madera que no mencionan los relatos. No se ven bueyes ni arqueros disparando; las flechas que cruzan el cielo las dibuja la página.
+
+### Lo que no debe salir
+
+- Cañones, armas de fuego, cohetes o explosiones: las fuentes principales no describen pólvora en esta campaña
+- Minarete en espiral (está en Samarra), cúpulas doradas y mezquitas otomanas de minaretes delgados
+- La Ciudad Redonda de Mansur entera, como en los mapas del siglo VIII
+- Cascos con cuernos, pieles de «bárbaro» de película y armaduras de samurái
+- Ingenieros chinos con coleta y frente rapada: esa moda es de la dinastía Qing, siglo XVII
+- Desierto de dunas: alrededor había canales, huertas y palmares
+- Nopales, magueyes y eucaliptos
+- Banderas con media luna y estrella o banderas de países de hoy
+- Libros tirados al río o agua negra de tinta: es un relato posterior
+- Sangre, heridas, cuerpos o gente maltratada
+
+## Moctezuma sale al encuentro (`encuentro`)
+
+**Dónde y cuándo.** Calzada de Iztapalapa, México-Tenochtitlan; 8 de noviembre de 1519, a media mañana. En el mapa: 19.4288, -99.1337.
+
+### Lo que sostiene cada punto
+
+- **Moctezuma, de cerca**: El cap. XCI da su edad, estatura, cara, barba y cabello. El cap. LXXXVIII, en la misma página, cuenta que su calzado tenía suelas de oro y pedrería encima. [Bernal Díaz del Castillo, caps. LXXXVIII y XCI](https://www.gutenberg.org/cache/epub/64945/pg64945-images.html#Ch_91)
+- **El techo de plumas verdes**: Cap. LXXXVIII: el palio de plumas verdes con oro, argentería, perlas y chalchihuites; los que barrían y ponían mantas; y que nadie lo miraba a la cara excepto los cuatro parientes que lo llevaban del brazo. El palio lo cargaban otros caciques. [Bernal Díaz del Castillo, cap. LXXXVIII](https://www.gutenberg.org/cache/epub/64945/pg64945-images.html#Ch_88)
+- **El abrazo que no lo dejaron dar**: En el relato de la entrada a la ciudad, Cortés dice que bajó del caballo, que dos señores le impidieron el abrazo, que dio un collar de perlas y vidrio y que, calles después, recibió dos collares con ocho camarones de oro cada uno. [Hernán Cortés, Segunda carta (en inglés)](https://en.wikisource.org/wiki/Letters_of_Cortes_to_Emperor_Charles_V_-_Vol_1/Second_Letter,_October_30,_1520)
+- **Flores para los que llegan**: Página 92 del tomo (tercera del PDF): las bateas con flores, las guirnaldas, los collares de flores y de oro, y el encuentro en Huitzillan. La introducción, en la página anterior, dice que el texto es de los informantes de Sahagún. [Visión de los vencidos, UNAM (Códice Florentino)](https://historicas.unam.mx/publicaciones/publicadigital/libros/obras_leon_portilla/599/599_05_11_llegadaespanoles.pdf)
+- **Caballos con cascabeles**: Traducción del náhuatl de James Lockhart, folios 21v a 22v: los cuatro jinetes al frente, los perros, el abanderado solo que hace girar el estandarte, los cascabeles, el sudor y la espuma comparada con jabón. [Códice Florentino, libro 12, cap. 15 (en inglés)](https://enl.wired-humanities.org/fcbk12ch15)
+- **Doña Marina, la voz de los dos**: Final del cap. XXXVII: las lenguas que sabían doña Marina y Aguilar, cómo se pasaban el mensaje y que sin ella no podían entender la lengua. El cap. LXXXVIII la pone junto a Cortés en el encuentro. [Bernal Díaz del Castillo, cap. XXXVII](https://www.gutenberg.org/cache/epub/64945/pg64945-images.html#Ch_37)
+
+### Lo que se discute
+
+El lugar exacto no es seguro. Cortés lo pone después de un puente de madera, ya en una calle ancha con casas grandes a los dos lados; Bernal, junto a unas torrecillas; los informantes de Sahagún dicen Xoloco y Huitzillan. Una placa lo marca junto al Hospital de Jesús; usamos ese punto en el mapa. Un ensayo de Elena Mazzetto (Noticonquista, UNAM) propone, según Durán, un templo cercano; solo vi su resumen en un buscador, el sitio respondió error 503. || Bernal dice que lo llevaban del brazo cuatro señores y que llegó en andas; Cortés, que eran dos y que venía a pie. El orden del collar y del abrazo cambia entre los dos. || El discurso en que Moctezuma parece entregar su trono viene de Cortés, que quería quedar bien con el rey, y de textos hechos después; historiadores como Matthew Restall lo ponen en duda. Por eso no lo contamos como hecho. || El penacho de Viena: una reseña del Boletín del Instituto de Investigaciones Bibliográficas de la UNAM (2013) dice que no hay sustento para adjudicárselo a Moctezuma II; ningún relato de ese día menciona un penacho. || La traducción inglesa de la carta dice «golden shrimps»; Bernal, en español, también dice camarones. || No encontré errores en src/cronicas.js («Cortés entra en la capital»). ||.
+
+### Lo que corrigió la segunda revisión
+
+1) El caballo castaño de Cortés: Bernal (cap. XXIII) dice que su castaño zaino se murió en San Juan de Ulúa, meses antes; en el prompt ahora es oscuro. El color del que montaba ese día no consta. 2) El palio no lo cargaban los cuatro señores del brazo, sino otros caciques: lo dice Bernal; cambié «que se ve», el sostén y el prompt. 3) Los cargadores y los señores van con los ojos bajos, porque nadie podía mirarlo. 4) El Templo Mayor miraba al oeste y aquí se llega por el sur: se ve de lado, con la escalinata a la izquierda. 5) El lago pegado a la calle no cuadra con las casas que describe Cortés: lo aclaré en «imagina». 6) En «prohibido», los nobles sí usaban taparrabo, pero con manta encima. 7) Quité la mención a una versión inglesa de Bernal que no pude abrir (error 403). 8) Revisé el sol: a las 10, el 18 de noviembre de nuestro calendario, está a 41° de altura y al sureste, sobre los volcanes, como pide el prompt.
+
+### Lo que salió distinto en la imagen
+
+El Templo Mayor y los volcanes se ven mucho más cerca de lo real. El estandarte con castillo y león es una suposición.
+
+### Lo que no debe salir
+
+- El gran penacho de plumas que hoy está en Viena puesto en la cabeza de Moctezuma
+- Cascos morriones con cresta y armaduras completas de placas: son de años posteriores o no se usaron así aquí
+- Mexicas montados a caballo, con ruedas, hierro o acero
+- Señores mexicas calzados: según Cortés, solo Moctezuma iba calzado
+- Señores que miran a Moctezuma a la cara, fuera de los que lo llevan del brazo
+- Pirámides grises y en ruinas: estaban cubiertas de estuco y pintadas
+- Catedral, iglesias, conventos o casas coloniales
+- Bergantines españoles en el lago: ese día todavía no había ninguno
+- Bandera de México, águila con serpiente o escudos modernos
+- Eucaliptos, pirules, vacas, burros o gallinas de Castilla
+- Moctezuma sometido, encadenado o asustado
+- Cortés abrazando o tocando a Moctezuma
+- Plumas tipo indios de las praderas, o nobles en puro taparrabo, sin su manta
+
+## Carretas contra elefantes (`panipat`)
+
+**Dónde y cuándo.** Panipat, norte de la India; 20 de abril de 1526, por la mañana. En el mapa: 29.4, 76.98.
+
+### Lo que sostiene cada punto
+
+- **Babur, lejos de casa**: Páginas 469 y 470 de la edición impresa: cuenta el miedo de parte de su ejército, dice que no era reprochable y que había dos o tres meses de viaje a casa; repite el cálculo de cien mil enemigos. Página 480: los registrados para la expedición eran doce mil, con mercaderes y sirvientes. [Baburnama, trad. de A. S. Beveridge, Gutenberg](https://www.gutenberg.org/files/44608/44608-h/44608-h.htm)
+- **Setecientas carretas amarradas**: Páginas 468 y 469: se juntaron setecientas carretas; a Ustad Ali-quli se le ordenó unirlas al modo otomano, con cuerdas de cuero crudo en lugar de cadenas, y fijar cinco o seis mamparas entre cada dos para que dispararan los mosqueteros. [Baburnama, trad. de A. S. Beveridge, Gutenberg](https://www.gutenberg.org/files/44608/44608-h/44608-h.htm)
+- **Ustad Ali-quli, el artillero**: Páginas 473 y 474: en Panipat, Ali-quli dispara bien al frente del centro, y Mustafa desde la izquierda del centro. Páginas 536 y 537, 22 de octubre de 1526: funde un mortero con ocho hornos, el metal se corta antes de llenar el molde, Babur lo consuela y le pone una túnica de honor; uno o dos días después ven que la cámara de la piedra no tiene defecto. [Baburnama, trad. de A. S. Beveridge, Gutenberg](https://www.gutenberg.org/files/44608/44608-h/44608-h.htm)
+- **Los elefantes del sultán**: Página 470: se contaba que los elefantes de Ibrahim y de sus emires eran cerca de mil. Páginas 488 y 489, descripción de los animales: dice que el elefante es muy inteligente, entiende y obedece, y que come el grano de dos hileras de camellos. [Baburnama, trad. de A. S. Beveridge, Gutenberg](https://www.gutenberg.org/files/44608/44608-h/44608-h.htm)
+- **Los que dan la vuelta**: Página 469: a la izquierda había zanja y ramas, con salidas para grupos de jinetes. Páginas 473 y 474: describe a los dos grupos que debían girar por las puntas hacia la retaguardia, la lluvia de flechas, al enemigo tan amontonado que no podía moverse ni huir, y que hubo combate hasta el mediodía y después llegó la derrota. [Baburnama, trad. de A. S. Beveridge, Gutenberg](https://www.gutenberg.org/files/44608/44608-h/44608-h.htm)
+- **Humayun, de 18 años**: Páginas 466, 469 y 472: primera acción de guerra de Humayun a fines de febrero; el pueblo cubría la derecha; él va en esa ala. Nota 1655: en una copia quedó un apunte firmado por Humayun, a los 48 años, sobre su primera rasurada en un campamento de marzo, cuando tenía 18. [Baburnama, trad. de A. S. Beveridge, Gutenberg](https://www.gutenberg.org/files/44608/44608-h/44608-h.htm)
+
+### Lo que se discute
+
+La fecha: Babur escribió viernes 8 de rayab, que su traductora pasa a 20 de abril; en el calendario juliano ese día sí cayó en viernes. Muchos libros y el sitio del distrito de Panipat ponen 21, que fue sábado. Por eso aquí va 20, no 21 como decía el encargo. Error del atlas: el texto del momento, en culturas.js (1526), dice que «el ruido espantó a los elefantes». Viene de Wikipedia; Babur no lo cuenta y habla de flechas. Convendría poner «se cuenta que». También dice que los carros eran para cuidar los cañones; Babur dice que cubrían a los mosqueteros y a la gente de a pie. La traductora aclara que los 700 carros no eran cureñas y que la victoria fue, sobre todo, de los arqueros. Los cien mil enemigos y los mil elefantes eran lo que se decía en su campamento. No hallamos una fuente segura sobre la protección de los elefantes de Lodi: las telas acolchadas son suposición.
+
+### Lo que corrigió la segunda revisión
+
+1) El cálculo de cien mil no lo hizo Babur: lo daba la gente. Además quité el «doce mil contra cien mil» del título, porque lo presentaba como hecho. 2) Los asustados eran algunos, no muchos. 3) Cambié la anécdota de Ali-quli en Bajaur. Era cierta, pero al día siguiente mataron ahí a más de 3,000 personas (p. 370) y contarla como chiste lo escondía. Ahora va la del cañón de Agra. 4) Ali-quli disparaba desde el centro; «este lado» no se entendía. 5) La victoria llegó después del mediodía, no al mediodía. 6) El título decía cañones contra elefantes, y Babur no cuenta eso. «Carretas contra elefantes» sí se sostiene. Uso «carretas» porque en México «carros» suena a coches. 7) En la imagen, Humayun va sin barba, para que cuadre con su punto. 8) El sol a la izquierda es correcto: Babur mira al sur, hacia el enemigo, con Panipat a la derecha, y a esa hora el sol está al este.
+
+### Lo que salió distinto en la imagen
+
+Salió un tamborilero que no mencionan las memorias. En la unión traía dos caras: se borró una a mano.
+
+### Lo que no debe salir
+
+- Taj Mahal, Fuerte Rojo o cualquier edificio mogol posterior
+- Turbantes, joyas y túnicas de la corte de Akbar o de Shah Jahan: son de décadas después
+- Fusiles de chispa, bayonetas y cañones europeos grandes de ruedas altas
+- Torres techadas de lujo sobre los elefantes
+- Elefantes africanos de orejas enormes
+- Cohetes de guerra
+- Nopales, maíz, chile o girasoles: plantas de América
+- Bandera de la India o del imperio mogol con león y sol
+- Batallones uniformados del mismo color
+- Babur anciano o con barba blanca: tenía 43 años
+- Sangre, heridas, cuerpos o animales lastimados
+
+## Atahualpa entra a la plaza (`cajamarca`)
+
+**Dónde y cuándo.** Cajamarca, Perú; 16 de noviembre de 1532, al caer la tarde. En el mapa: -7.157, -78.5174.
+
+### Lo que sostiene cada punto
+
+- **Atahualpa y el fleco rojo**: Página 48: la franja de lana carmesí que parecía seda, y la nota 9, que la llama insignia del inca. Página 66: su edad, su rostro, su modo de hablar y la nota 1, sobre el manto que cubría la oreja rota en la guerra con Huáscar. [Francisco de Xerez, 1534 (en inglés, 1872)](https://archive.org/stream/reportsondiscove00markrich/reportsondiscove00markrich_djvu.txt)
+- **La litera de plumas y oro**: Página 53: los que quitaban la paja y barrían, la litera con plumas de guacamaya y placas de oro y plata, y la nota 8, que cita otra relación con los ochenta jefes de azul. [Francisco de Xerez, 1534 (en inglés, 1872)](https://archive.org/stream/reportsondiscove00markrich/reportsondiscove00markrich_djvu.txt)
+- **Túnicas de ajedrez**: La ficha describe la túnica del Museo Metropolitano, su tablero blanco y negro con cuello rojo en V, quiénes la usaban y que Jerez describió ese diseño en 1532 como traje del primer regimiento. [Instituto Getty, ficha de una túnica inca (en inglés)](https://www.getty.edu/publications/categories-description-works-art/cataloging-examples/inca-tunic/)
+- **Los que se esconden**: Páginas 178 a 180: el galpón de muchas puertas, la orden de no salir a la plaza, los cascabeles en los arreos y el miedo de los españoles, que el autor cuenta de oídas. [Pedro Pizarro, 1571 (en inglés, 1921)](https://kuprienko.info/pedro-pizarro-relation-of-the-discovery-and-conquest-of-the-kingdoms-of-peru-volume-1/)
+- **La segunda litera**: Páginas 180, 181 y 183: el señor de Chincha en litera, la regla de la carga y los pies descalzos, y la duda de Pizarro al ver las dos literas. [Pedro Pizarro, 1571 (en inglés, 1921)](https://kuprienko.info/pedro-pizarro-relation-of-the-discovery-and-conquest-of-the-kingdoms-of-peru-volume-1/)
+- **Una plaza gigante**: Página 45: tamaño de la plaza, muro, dos puertas a las calles, casas de 200 pasos y el fuerte de piedra unido a la plaza por una escalera. Página 118, en la carta de Hernando Pizarro: doce o quince hombres ocupan el fuerte y ponen una bandera en una lanza. [Xerez y Hernando Pizarro, 1533-1534 (en inglés, 1872)](https://archive.org/stream/reportsondiscove00markrich/reportsondiscove00markrich_djvu.txt)
+
+### Lo que se discute
+
+La hora cambia según el relato: Xerez dice que el ataque empezó con el sol ya metido; Hernando Pizarro, que Atahualpa llegó tarde; Pedro Pizarro, tres horas antes de la noche. || Los cuadros de las túnicas: Xerez dice «de diferentes colores, como ajedrez»; otra relación, blancos y rojos; las que se conservan son blanco y negro. || Cuántos eran y qué traían: Xerez habla de treinta a cuarenta mil hombres en total; Hernando Pizarro, de cinco o seis mil que entraron con Atahualpa, sin armas salvo hondas, piedras y dardos pequeños bajo la ropa. Otra relación, citada en las notas de Xerez, sí habla de mil hombres con picas y otros con martillos de cobre y plata. Xerez y Pedro Pizarro lo presentan como traición planeada; eso justificaba su ataque. || Pedro Pizarro era paje y primo de Francisco, pero en este pasaje dice «he oído», así que quizá no estuvo en la plaza; por eso no lo llamamos testigo. || Dónde estaban escondidos: un galpón (Pedro), tres salas en triángulo (Hernando), varias casas (Xerez). || El fuerte: Hernando dice que lo ocuparon hombres de Atahualpa; Pedro y Xerez ponen ahí a los artilleros españoles. || La escena es justo antes de que llegue el fraile Valverde con el libro, para no mostrar el ataque. Pedro Pizarro pone esa plática antes de entrar a la plaza. || Las páginas vienen del texto digital de la edición de 1872, que trae errores de lectura; conviene buscar por palabra. || El texto de src/cronicas.js («La captura de Atahualpa») es correcto, pero no aclara que fue una emboscada. ||.
+
+### Lo que corrigió la segunda revisión
+
+1) Las orejeras de oro: Pedro Pizarro (páginas 222 y 223) y una nota en la página 66 de la edición de Xerez dicen que se tapaba las orejas con el manto porque tenía una rota. Las quité de la imagen y el dato entró al punto 1. 2) Xerez no dice que él viera el fleco: cuenta la visita de Soto al campamento. 3) «Solo dos entradas» era inexacto: la página 45 habla de dos puertas a las calles y de otra chica hacia el campo. 4) El fuerte estaba del lado del campo abierto, por donde llegó Atahualpa, no a tu espalda: lo pasé junto a la entrada. 5) Xerez sí dice algo de los otros señores en literas y hamacas (página 56): uno era paje de Atahualpa y gran señor. 6) Quité «suelo mojado con reflejos», que chocaba con el polvo y la paja. 7) Lo del traje del «primer regimiento» es del Getty; Xerez solo habla del primer grupo que entró barriendo. 8) Revisé el sol: a las 17:30 está a 10° de altura y al oeste-suroeste, a tu espalda, y le da de frente a Atahualpa, que viene del oriente.
+
+### Lo que salió distinto en la imagen
+
+El manto le cae por la espalda y no le tapa la oreja. Pizarro no se ve. La cruz escalonada de los estandartes y el sol de oro de la litera son suposiciones.
+
+### Lo que no debe salir
+
+- Españoles a la vista en medio de la plaza, peleando o disparando
+- Cascos morriones con cresta y armaduras barrocas: son posteriores
+- Iglesias, arcos coloniales, tejas o la Plaza de Armas actual con su fuente
+- Eucaliptos: llegaron de Australia siglos después
+- Bandera de arcoíris de Cusco: es del siglo XX
+- Penachos tipo indios de las praderas, máscaras de oro o coronas europeas en Atahualpa
+- Orejeras grandes a la vista en Atahualpa: se cubría las orejas con el manto
+- Atahualpa a pie, encadenado, sobre un caballo o dentro de un carro con ruedas
+- Muros y paisaje de Machu Picchu o de Sacsayhuamán
+- Espadas de hierro, escopetas o caballos entre los incas
+- Lanzas y mazas en alto: Hernando Pizarro dice que entraron sin armas a la vista
+- Piso de losas mojadas o con reflejos
+- Letras o libros escritos a mano que se puedan leer
+- Multitud de mil españoles: eran menos de doscientos
+
+## La carga de los húsares (`viena`)
+
+**Dónde y cuándo.** Colinas al oeste de Viena, Austria; 12 de septiembre de 1683, al caer la tarde. En el mapa: 48.23, 16.32.
+
+### Lo que sostiene cada punto
+
+- **Jan Sobieski, rey de Polonia**: Capítulo V: por sus males no montaba sin que lo ayudaran. Capítulo VI: cita su carta de las tres de la mañana del 12, el viento que describe y las catorce horas en la silla que le esperaban. Capítulo VII: el rey reúne a la caballería y va al frente de la carga. [Henry Elliot Malden, 1883, Proyecto Gutenberg](https://www.gutenberg.org/cache/epub/56023/pg56023-images.html)
+- **Jakub, el hijo que no se despegó**: Casi al final de la carta, el rey elogia el valor de Fanfanik y dice que estuvo siempre pegado a él. La nota 25 explica que es el apodo de Jakub Sobieski, el hijo mayor, nacido en 1667. [Carta de Sobieski, 13 de septiembre de 1683, Wilanów](https://wilanow-palac.pl/en/knowledge/letter-of-jan-iii-sobieski-to-maria-kazimiera-13-ix-1683)
+- **Una sola ala**: Primer capítulo, en la descripción del ejército polaco: dice que vio a los húsares en acción, describe la piel de leopardo de los titulares y, en sus dos ayudantes, la piel de lobo blanco y una gran ala de plumas de águila; agrega que antes eran dos y lo del silbido. Los titulares forman la primera fila y los ayudantes, las otras dos. [Dalerac, 1700, Internet Archive](https://archive.org/stream/bim_early-english-books-1641-1700_polish-manuscripts-or-t_dalerac-francois-paulin_1700/bim_early-english-books-1641-1700_polish-manuscripts-or-t_dalerac-francois-paulin_1700_djvu.txt)
+- **Lanzas más largas que una pica**: En la descripción de los húsares: lanzas más largas que las grandes picas francesas, punta de hierro, madera ligera, pintadas y doradas, con un banderín de tafetán de tres o cuatro varas; dice que se rompen en el primer choque. Página 90, en el relato de Viena: el gobernador le contó al rey que desde San Esteban solo distinguieron con catalejos las lanzas. [Dalerac, 1700, Internet Archive](https://archive.org/stream/bim_early-english-books-1641-1700_polish-manuscripts-or-t_dalerac-francois-paulin_1700/bim_early-english-books-1641-1700_polish-manuscripts-or-t_dalerac-francois-paulin_1700_djvu.txt)
+- **Las tiendas del gran visir**: La carta está fechada en las tiendas del visir. El rey compara su tamaño con el de Varsovia o Lvov y enumera baños, jardín, fuentes, conejos, gatos y un perico que no pudieron agarrar. La nota 3 identifica al visir como Kara Mustafá. [Carta de Sobieski, 13 de septiembre de 1683, Wilanów](https://wilanow-palac.pl/en/knowledge/letter-of-jan-iii-sobieski-to-maria-kazimiera-13-ix-1683)
+- **La torre que pedía ayuda**: Capítulo V, al final: un grupo llegó a la cumbre del Kahlenberg la mañana del 6 y al anochecer lanzó cohetes en respuesta a los que subían cada noche desde la aguja de San Esteban. El capítulo IV cuenta que el ejército otomano rodeó la ciudad el 14 de julio. [Henry Elliot Malden, 1883, Proyecto Gutenberg](https://www.gutenberg.org/cache/epub/56023/pg56023-images.html)
+
+### Lo que se discute
+
+Las alas: Dalerac, que vio a los húsares, describe una sola ala y en los ayudantes, pero no dice que las trajeran en Viena. Una reseña de De Re Militari (deremilitari.org/REVIEWS/Brzezinski_WingedHussar.htm) dice que no es nada seguro que pelearan con ellas; un portal educativo del gobierno polaco (zpe.gov.pl) dice que sí, para asustar. Por eso aquí se ven pocas. El lugar: según Malden, la caballería polaca salió de los bosques por el lado de Dornbach, al oeste, no del Kahlenberg mismo; además, el cerro que entonces se llamaba Kahlenberg es el Leopoldsberg de hoy (Wien Geschichte Wiki). La hora: Malden pone la carga después de las cuatro o cinco, y Dalerac dice que el rey ya cruzaba el campamento poco después de las seis y media. El tiempo montado: catorce horas en Malden, casi doce en Dalerac. El rey calculó 300 mil otomanos; Malden admite 168 mil como máximo y German History in Documents and Images habla de unos 150 mil (de ahí salen también los 27 mil polacos y 3 mil húsares). Los muertos: se publicó que fueron 40 mil otomanos; Dalerac lo niega y vio muchos menos. Lo de «la carga de caballería más grande de la historia», con 18 mil jinetes, se repite mucho, pero no le hallamos fuente firme. Malden es de 1883 y habla de los otomanos con prejuicio: solo usamos sus datos. El texto del momento en el atlas no tiene error.
+
+### Lo que corrigió la segunda revisión
+
+1) Quité la opinión atribuida a Zdzisław Żygulski: no pude abrir su artículo ni confirmar qué concluye. La cambié por fuentes que sí abren. 2) «Hubo miles de muertos» pasó a «murió mucha gente», porque un relato de la época da cifras mucho más bajas. 3) El viento «como para tumbar», no «casi tiraba»: así lo escribió el rey. 4) Los cohetes de respuesta fueron el 6 de septiembre, no «hacia» el 6. 5) Agregué el dato de las lanzas vistas con catalejo y quité el de la funda de la silla, que era menos claro. 6) El sol: hacia las cinco y media está bajo y al oeste. Quien ve venir la carga mira al noroeste, así que lo tiene a la izquierda y el rey queda a contraluz parcial; agregué luz rebotada en el polvo para que se vean las caras. 7) Agregué el calor, las bardas de piedra y la tienda roja chica, que cuenta Dalerac. 8) Las lanzas van pintadas y doradas, no a rayas. 9) La torre no se vería tan cerca: ahora lo avisa la duda.
+
+### Lo que salió distinto en la imagen
+
+Las lanzas salieron a rayas rojas y blancas: Dalerac las describe pintadas y doradas. Se ven más alas de las que sostiene el relato.
+
+### Lo que no debe salir
+
+- Los dos arcos gigantes de plumas sobre la cabeza en todos los jinetes: un testigo dice una sola ala, y solo en los ayudantes
+- Uniformes de Napoleón, sombreros de tres picos y gorros altos de granadero
+- Karlskirche, Belvedere, el palacio de Schönbrunn de hoy o la rueda de la fortuna del Prater: son posteriores
+- Muralla medieval lisa: Viena tenía baluartes en punta, ya muy dañados
+- Banderas modernas de Polonia, Austria o Turquía
+- Gente otomana con cara de monstruo o de burla
+- Armaduras cerradas de caballero medieval que tapen la cara
+- Mezquitas o minaretes dentro de Viena
+- Fusiles de cartucho o explosiones enormes
+- Nieve, lluvia o campo verde de primavera: fue un día de muchísimo calor
+- Sangre, heridas, cuerpos o caballos caídos

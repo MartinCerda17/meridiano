@@ -610,6 +610,18 @@ body.historical {
   display: block;
   font-size: 11px;
 }
+.hxPuertas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hxPuertas .hxCard img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 820px) {
+  .hxPuertas.hxPuertas {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  }
+}
 .hxCard:hover img,
 .hxCover button:hover img,
 .hxPhoto:hover img {

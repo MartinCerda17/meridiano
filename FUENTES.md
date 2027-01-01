@@ -20,10 +20,10 @@ La colección de 79 áreas y cortes temporales adapta *Historical Basemaps*, de 
 
 ## Escenas de 360 grados
 
-- Cuatro momentos se pueden ver por dentro: el río Onon en 1206, el Foro romano en el 27 a. C., las murallas de Constantinopla en 1453 y la calzada de Tlacopan en 1521. **Son reconstrucciones hechas con inteligencia artificial**, no fotos ni modelos medidos, y la pantalla lo dice siempre.
+- Dieciséis momentos se pueden ver por dentro, desde la huida de Thera, hacia 1600 a. C., hasta la carga de los húsares en Viena, en 1683. **Son reconstrucciones hechas con inteligencia artificial**, no fotos ni modelos medidos, y la pantalla lo dice siempre. Las caras de los personajes también son imaginadas: no son retratos.
 - Cada escena se describió a partir de crónicas, excavaciones y estudios. Los seis puntos de cada una llevan su fuente, y el botón de información separa lo que se sabe de lo que imaginamos.
 - Las citas, lo que se corrigió y lo que todavía se discute están en [fuentes/escenas/LEEME.md](fuentes/escenas/LEEME.md).
-- El humo, el agua, las telas, las aves y el eclipse los anima el navegador. La luna de Constantinopla se ve más grande y más alta de lo que estaba, y su sombra pasa en segundos en vez de más de una hora.
+- El movimiento de la gente y los animales sale de videos cortos hechos con IA a partir de cada imagen. El humo, el agua, las telas, las flechas, las aves y el eclipse los anima el navegador. Nada de eso es un dato: es ambiente. La luna de Constantinopla se ve más grande y más alta de lo que estaba, y su sombra pasa en segundos en vez de más de una hora.
 
 ## Indicadores
 

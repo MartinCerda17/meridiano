@@ -15,6 +15,7 @@ const types = {
   '.txt': 'text/plain; charset=utf-8',
   '.bin': 'application/octet-stream',
   '.m4a': 'audio/mp4',
+  '.mp4': 'video/mp4',
 }
 // Sirve docs/ igual que Pages y solo a esta computadora. Con puerto 0 el sistema elige uno libre.
 export async function serve(port = 0) {

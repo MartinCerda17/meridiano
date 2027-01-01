@@ -18,6 +18,8 @@ let raf = 0, antes = 0, reloj = 0, sucio = true, viva = false, mez = 0, entrada 
 let vuelo = null, eclipse = 0, arrastre = null, inercia = [0, 0], dedos = new Map(), paseo = 0, techo = 56, ancho = 0, completa = false
 // A dónde mira la cámara al terminar de llegar, y los dedos que se apoyaron sobre un letrero.
 let meta = [0, 0]
+// Los videos en ciclo de la escena abierta y el sonido del lugar.
+let videos = [], lazo = null
 const sobre = new Map()
 const $ = (s) => caja.querySelector(s)
 
@@ -49,7 +51,7 @@ function monta() {
     else if (orden === 'cierra') cierra()
     else if (orden === 'info') ficha === 'info' ? cierra() : info()
     else if (orden === 'mueve') anima(!viva)
-    else if (orden === 'sonido') cb.sonido()
+    else if (orden === 'sonido') { cb.sonido(); oye() }
     else if (orden === 'pantalla') pantallaCompleta()
     controles()
   })
@@ -83,7 +85,7 @@ function monta() {
     if (a && Math.hypot(e.clientX - a[0], e.clientY - a[1]) >= 8) jala(e.timeStamp)
   })
   for (const n of ['pointerup', 'pointercancel']) caja.addEventListener(n, (e) => sobre.delete(e.pointerId))
-  document.addEventListener('visibilitychange', pide)
+  document.addEventListener('visibilitychange', () => { corre(); pide() })
   quieto.addEventListener?.('change', () => caja.open && anima(!quieto.matches))
 }
 
@@ -199,7 +201,63 @@ export async function abre(id, base, respuestas) {
   pide()
   const parte = (n, cual) => carga(url(n)).then((m) => { if (mio === turno) { V.pon(cual, m); sucio = true; pide() } })
   parte('-capa', 'capa').catch(() => {})
-  if (V.lado >= 4096) parte('', 'grande').then(() => caja.classList.add('nitida'), () => {})
+  const lista = V.lado >= 4096 ? parte('', 'grande').then(() => caja.classList.add('nitida'), () => {}) : Promise.resolve()
+  // La gente empieza a moverse cuando la imagen ya está: primero se ve, luego vive.
+  videos = []
+  lista.then(() => { if (mio !== turno) return; if (viva) filma(); oye() })
+}
+// Cada zona con video baja su ciclo y su máscara. Quien pidió ahorrar datos o menos movimiento se queda con la imagen.
+function filma() {
+  if (videos.length || !hoy.vida || hoy.espera || navigator.connection?.saveData) return corre()
+  const mio = turno, id = Object.keys(escenas).find((k) => escenas[k] === hoy)
+  videos = hoy.vida.map((zona, i) => {
+    const el = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' }), base = cb.base + id + '-vida' + (i ? i + 1 : '')
+    el.setAttribute('muted', '')
+    el.setAttribute('playsinline', '')
+    Promise.all([fetch(base + '.mp4').then((r) => (r.ok ? r.blob() : Promise.reject(Error('No llegó ' + base)))), carga(base + '.png')]).then(([b, mask]) => {
+      if (mio !== turno) return
+      el.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))
+      V.video(el, mask, zona)
+      corre()
+    }).catch(() => {})
+    return el
+  })
+}
+// El video sigue a la escena: se detiene con ella, y también cuando nadie la ve.
+function corre() {
+  for (const el of videos) if (el.src) viva && !document.hidden && caja.open ? el.play().catch(() => {}) : el.pause()
+  sube()
+}
+function apaga() {
+  calla()
+  for (const el of videos) { el.pause(); if (el.src) URL.revokeObjectURL(el.src); el.removeAttribute('src'); el.load() }
+  videos = []
+}
+// El sonido del lugar: cascos, olas o fuego. Se baja solo si hay sonido, y da la vuelta cada 8 segundos (scripts/vida.mjs).
+export async function oye() {
+  const [reloj, salida] = cb?.oido?.() || []
+  if (!reloj || !hoy?.oye || hoy.espera || lazo || !cb.suena() || !caja?.open || navigator.connection?.saveData) return
+  const mio = turno, id = Object.keys(escenas).find((k) => escenas[k] === hoy), g = (lazo = reloj.createGain())
+  g.gain.value = 0
+  try {
+    const s = reloj.createBufferSource(), r = await fetch(cb.base + id + '-vida.m4a')
+    s.buffer = await reloj.decodeAudioData(await r.arrayBuffer())
+    if (mio !== turno) return
+    Object.assign(s, { loop: true, loopStart: 0.25, loopEnd: 8.25 })
+    s.connect(g).connect(salida)
+    s.start(0, 0.25)
+    g.fuente = s
+    sube()
+  } catch { if (mio === turno) lazo = null }
+}
+// En pausa también se calla.
+const sube = () => lazo?.fuente && lazo.gain.setTargetAtTime(viva ? hoy.oye : 0, lazo.context.currentTime, viva ? 1.2 : 0.3)
+function calla() {
+  const l = lazo
+  lazo = null
+  if (!l?.fuente) return
+  l.gain.setTargetAtTime(0, l.context.currentTime, 0.25)
+  l.fuente.stop(l.context.currentTime + 1.5)
 }
 function planeta(x) {
   const e = x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2
@@ -212,6 +270,7 @@ function limpia() {
   turno++
   cancelAnimationFrame(raf)
   raf = 0
+  apaga()
   V?.adios()
   V = null
   ficha = ''
@@ -220,6 +279,7 @@ function limpia() {
 }
 export function cierraTodo() {
   if (!caja?.open) return
+  calla()
   const mio = ++turno
   // La pantalla completa que se pidió aquí termina aquí.
   if (completa && document.fullscreenElement) document.exitFullscreen()
@@ -276,9 +336,11 @@ function cuadro(ahora) {
   if (viva || !libre || mez < 1 && caja.classList.contains('nitida') || Math.abs(inercia[0]) + Math.abs(inercia[1]) > 0.002) pide()
 }
 function coloca() {
-  const w = lienzo.clientWidth, h = lienzo.clientHeight, usados = []
+  const w = lienzo.clientWidth, h = lienzo.clientHeight, usados = [], e = ficha && $('.esFicha'),
+    // En celular la ficha sale de abajo: lo que tapa no se asoma a medias.
+    piso = e && e.offsetWidth >= w * 0.8 ? e.offsetTop - 24 : h - 30
   caja.querySelectorAll('.esPunto').forEach((b, i) => {
-    const s = V.lugar(hoy.puntos[i].en, w, h), dentro = s && s[0] > -60 && s[0] < w + 60 && s[1] > (ficha ? 88 : techo) && s[1] < h - 30
+    const s = V.lugar(hoy.puntos[i].en, w, h), dentro = s && s[0] > -60 && s[0] < w + 60 && s[1] > (ficha ? 88 : techo) && s[1] < piso
     b.classList.toggle('fuera', !dentro)
     // Un letrero que sale de la vista no se lleva el teclado.
     if (b === document.activeElement && b.classList.contains('fuera')) lienzo.focus({ preventScroll: true })
@@ -307,6 +369,7 @@ function vuela(x, y, fov = V.cam.fov, dura = 900) {
 }
 function anima(x) {
   viva = x
+  x ? filma() : corre()
   sucio = true
   controles()
   pide()
@@ -328,10 +391,10 @@ function ve(n) {
   if (V) apunta()
 }
 const fuentes = (p) => [[p.fuente, p.url], ...(p.otra ? [p.otra] : [])].map(([n, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(n)} ${I(ArrowUpRight, 14)}</a>`).join('')
-// La ficha tapa una parte: lo que se señala queda en el centro de lo que sobra.
+// La ficha tapa una parte: lo que se señala queda en el centro de lo que sobra, y en celular se acerca menos.
 function apunta() {
-  const p = hoy.puntos[punto], f = Math.min(V.lejos, p.fov || 62), e = $('.esFicha'), lado = e.offsetWidth < innerWidth * 0.8, g = f / innerHeight
-  vuela(p.en[0] - (lado ? ((e.offsetLeft + e.offsetWidth) / 2) * g : 0), clamp(p.en[1] - (lado ? 0 : ((innerHeight - e.offsetTop - 60) / 2) * g), -70, 70), f)
+  const p = hoy.puntos[punto], ve = p.ve || p.en, e = $('.esFicha'), lado = e.offsetWidth < innerWidth * 0.8, f = Math.min(V.lejos, (p.fov || 62) * (lado ? 1 : 1.4)), g = f / innerHeight
+  vuela(ve[0] - (lado ? ((e.offsetLeft + e.offsetWidth) / 2) * g : 0), clamp(ve[1] - (lado ? 0 : ((innerHeight - e.offsetTop - 60) / 2) * g), -70, 70), f)
 }
 function info() {
   punto = -1
@@ -379,6 +442,8 @@ function listado() {
 /* Dedo, ratón y teclado */
 function toca() {
   tocó = true
+  // Con la batería baja, el iPhone solo deja correr un video después de un toque.
+  if (viva && videos.some((v) => v.src && v.paused)) corre()
   caja.classList.add('movió')
   // Quien toca antes de tiempo no espera: la llegada termina en un instante y sigue a su dedo.
   if (entrada) { prisa = 8; pide() }
@@ -471,7 +536,7 @@ function tecla(e) {
   }
 }
 // Para las pruebas.
-export const mira = () => ({ cam: { ...V?.cam }, viva, mez, punto, ficha, reloj, lista: !!V?.lista, llegó: !entrada, dibujando: !!raf })
+export const mira = () => ({ cam: { ...V?.cam }, viva, mez, punto, ficha, reloj, lista: !!V?.lista, videos: V?.conVideo ?? 0, corriendo: videos.filter((v) => v.src && !v.paused).length, oye: !!lazo?.fuente, llegó: !entrada, dibujando: !!raf, cara: V && punto >= 0 ? V.lugar(hoy.puntos[punto].ve || hoy.puntos[punto].en, lienzo.clientWidth, lienzo.clientHeight) : null })
 export const pon = (x) => { Object.assign(V.cam, x); entrada = 0; vuelo = null; tocó = true; sucio = true; pide() }
 export const llegada = (x) => { viva = false; entrada = 0; vuelo = null; tocó = true; planeta(x); mez = 1; V.dibuja({ t: 0, mez: 1, vivo: 1, dpr: 1 }); coloca() }
 export const fija = (t) => { viva = false; reloj = t; mez = 1; V.dibuja({ t, mez: 1, vivo: 1, dpr: 1 }); coloca() }

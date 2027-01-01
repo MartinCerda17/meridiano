@@ -101,10 +101,61 @@ async function trabaja(mueve, mini) {
       for (let x = x0; x <= x1; x++) { const e = (x - x0) / (x1 - x0); d[(y * W + x) * 4 + k] = i + (j - i) * e * e * (3 - 2 * e) + (((x * 7 + y * 13) % 5) - 2) * 0.5 }
     }
   }
+  // Las imágenes de gente muy cerca salen dibujadas planas, no como esfera: caras angostas y el horizonte muy arriba.
+  // «plana» dice en qué parte de la altura está el horizonte y a qué latitud llevarlo. Se acomoda sin deformar: cada
+  // figura conserva su forma (proyección conforme, como la de Mercator).
+  const pierde = new Float32Array(H)
+  if (mueve.plana) {
+    const [hor, lat0 = 0, arriba = 0.018, abajo = 0.95] = mueve.plana, merc = (a) => Math.log(Math.tan(Math.PI / 4 + a / 2)),
+      m0 = merc((lat0 * Math.PI) / 180), A = arriba * H, B = abajo * H, R = 0.022 * H, o = new Uint8ClampedArray(d.length)
+    for (let y = 0; y < H; y++) {
+      const a = Math.PI / 2 - ((y + 0.5) * Math.PI) / H, n = Math.max(1, Math.min(5, Math.round(1 / Math.cos(a)))), filas = []
+      for (let j = 0; j < n; j++) {
+        let s = hor * H - (merc(a + (((n - 1) / 2 - j) / n) * (Math.PI / H)) - m0) * (W / 2 / Math.PI)
+        // Más allá de la imagen se sigue con su orilla, cada vez más borrosa. Arriba se toma muy poco, para no repetir una
+        // espada o el sol. Abajo, donde puede haber pies, se borra enseguida.
+        if (s < A) { pierde[y] = (A - s) * 0.35; s = A + R * (1 - Math.exp((s - A) / R)) }
+        if (s > B - 1) { pierde[y] = (s - B + 1) * 3; s = B - 1 - 0.016 * H * (1 - Math.exp((B - 1 - s) / (0.016 * H))) }
+        filas.push(s)
+      }
+      for (let x = 0; x < W * 4; x += 4) for (let k = 0; k < 3; k++) {
+        let v = 0
+        for (const s of filas) { const i = s | 0, f = s - i, q = i * W * 4 + x + k; v += d[q] * (1 - f) + d[q + W * 4] * f }
+        o[y * W * 4 + x + k] = v / n
+      }
+      for (let x = 3; x < W * 4; x += 4) o[y * W * 4 + x] = 255
+    }
+    // El cielo de mero arriba no viene en la imagen. Se inventa con sus mismos tonos: el color de la orilla, cada vez más
+    // parejo, y encima nubes hechas con ruido. Entra poco a poco para que no se note dónde empieza.
+    const fila0 = Math.round(H * (0.5 - (2 * Math.atan(Math.exp(m0 + ((hor - arriba) * H) / (W / 2 / Math.PI))) - Math.PI / 2) / Math.PI)), entra = Math.round(H * 0.035), C = 256, banda = new Float32Array(C * 3), luces = []
+    for (let x = 0; x < W; x++) for (let y = fila0; y < fila0 + entra * 2; y += 3) { const i = (y * W + x) * 4; for (let k = 0; k < 3; k++) banda[((x / W) * C | 0) * 3 + k] += o[i + k] / ((W / C) * Math.ceil((entra * 2) / 3)); if (x % 16 === 0) luces.push([o[i] * 0.3 + o[i + 1] * 0.59 + o[i + 2] * 0.11, o[i], o[i + 1], o[i + 2]]) }
+    luces.sort((a, b) => a[0] - b[0])
+    const medio = (v, k) => v.reduce((t, e) => t + e[k + 1], 0) / v.length, sombra = luces.slice(0, luces.length * 0.22 | 0), brillo = luces.slice(luces.length * 0.78 | 0), tono = [0, 1, 2].map((k) => medio(brillo, k) - medio(sombra, k))
+    const al = (x, y, z) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 }
+    const ruido = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), l = Math.floor(z), s3 = (t) => t * t * (3 - 2 * t), u = s3(x - i), v = s3(y - j), w = s3(z - l), m = (a, b, t) => a + (b - a) * t; return m(m(m(al(i, j, l), al(i + 1, j, l), u), m(al(i, j + 1, l), al(i + 1, j + 1, l), u), v), m(m(al(i, j, l + 1), al(i + 1, j, l + 1), u), m(al(i, j + 1, l + 1), al(i + 1, j + 1, l + 1), u), v), w) }
+    // Bultos redondos con orilla marcada, como los cúmulos, y no una mancha pareja.
+    const nubes = (x, y, z) => { let t = 0, a = 0.5, f = 1; for (let n = 0; n < 7; n++) { const r = ruido(x * f + n * 7, y * f, z * f - n * 3); t += a * (n < 2 ? r : 0.62 - Math.abs(2 * r - 1) * (n % 2 ? 0.5 : -0.5) * 0.9 - (n % 2 ? 0 : 0.24)); a *= 0.52; f *= 2.1 } return t }
+    // Donde algo llega hasta arriba (una lanza, un águila) la entrada es corta; en lo demás baja con orilla irregular.
+    const alto = (mueve.firme || []).filter(([, b, , e]) => 90 - b - e / 2 < ((fila0 + entra * 4.5) / H) * 180), libre = (lon) => Math.min(1, ...alto.map(([a, , c]) => Math.max(0, Math.abs(((lon - a + 540) % 360) - 180) - c / 2) / 14))
+    for (let y = 0; y < fila0 + entra * 4.5; y++) {
+      const lat = Math.PI / 2 - ((y + 0.5) * Math.PI) / H, c = Math.cos(lat), r = Math.min(C / 2, 3 + Math.max(0, fila0 - y) * 0.5) | 0, base = new Float32Array(C * 3)
+      for (let x = 0; x < C; x++) for (let j = -r; j <= r; j++) for (let k = 0; k < 3; k++) base[x * 3 + k] += banda[((x + j + C) % C) * 3 + k] / (2 * r + 1)
+      for (let x = 0; x < W; x++) {
+        // Las nubes se calculan sobre un techo plano, como se ven desde el suelo: más juntas hacia el horizonte.
+        const g = (x / W) * 2 * Math.PI, e = 2.9 / (Math.sin(lat) + 0.25), X = Math.cos(g) * c * e, Z = Math.sin(g) * c * e, baja = y < fila0 - entra * 2 ? 0 : libre((x / W) * 360 - 180) * Math.max(0, ruido(X * 2.3, 8, Z * 2.3) * 0.65 + ruido(X * 6, 3, Z * 6) * 0.35) * 3.5,
+          q = Math.min(1, Math.max(0, (fila0 + entra * (1 + baja) - y) / (entra * 1.15)))
+        if (q <= 0) continue
+        const va = q * q * (3 - 2 * q), w1 = ruido(X * 1.9 + 9, 4, Z * 1.9) - 0.5, n = nubes(X + w1 * 0.16, 1.7, Z - w1 * 0.12), m = Math.max(0, Math.min(1, (n - 0.5) * 2.6)), v = m * m * (3 - 2 * m) * 1.5 - 0.72, i = (y * W + x) * 4, h = (x / W) * C - 0.5, a = Math.floor(h), f = h - a
+        for (let k = 0; k < 3; k++) { const t = base[((a + C) % C) * 3 + k] * (1 - f) + base[((a + 1) % C) * 3 + k] * f + v * tono[k] * 0.72; o[i + k] = o[i + k] * (1 - va) + t * va }
+      }
+      if (y < fila0 + entra) pierde[y] = 0
+    }
+    d.set(o)
+  }
   // 2. Polos: cerca del cenit y del suelo bajo los pies, cada renglón se promedia a lo ancho tanto como se encoge.
   const fila = new Float32Array(W * 3)
   for (let y = 0; y < H; y++) {
-    const lat = Math.abs(90 - ((y + 0.5) * 180) / H), r = Math.min(W / 2 - 1, Math.round(0.9 / Math.cos((lat * Math.PI) / 180) - 2.2))
+    const lat = Math.abs(90 - ((y + 0.5) * 180) / H), r = Math.min(W / 2 - 1, Math.round(Math.max(0.9 / Math.cos((lat * Math.PI) / 180) - 2.2, pierde[y])))
     if (r < 1) continue
     const s = [0, 0, 0], o = y * W * 4
     for (let j = -r; j <= r; j++) for (let k = 0; k < 3; k++) s[k] += d[o + ((j + W) % W) * 4 + k]

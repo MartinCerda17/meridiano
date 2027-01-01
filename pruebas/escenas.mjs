@@ -35,10 +35,21 @@ const contenido = async ({ p }) => {
       assert(/^https:\/\//.test(q.url) && q.fuente, id + ' · ' + q.titulo + ': lleva fuente')
       assert(q.texto.length > 60 && q.texto.length < 330, id + ' · ' + q.titulo + ': ' + q.texto.length + ' letras')
       assert(Math.abs(q.en[0]) <= 180 && Math.abs(q.en[1]) < 75, id + ' · ' + q.titulo + ': se puede mirar')
+      // El botón va en el pecho y la cámara busca la cara: así no se tapa ninguna.
+      if (q.ve) assert(q.ve[1] - q.en[1] >= 8 && Math.abs(q.ve[0] - q.en[0]) <= 6, id + ' · ' + q.titulo + ': el botón queda debajo de la cara')
     }
     const kb = (n) => fs.statSync(`docs/escenas/${id}${n}.webp`).size / 1000
     assert(kb('') < 1800 && kb('-chica') < 120 && kb('-capa') < 60 && kb('-mini') < 90, id + ' pesa de más')
-    total += kb('') + kb('-chica') + kb('-capa') + kb('-mini')
+    // Lo que se mueve: su ciclo, su máscara y su sonido existen y no pesan de más.
+    const va = (n) => (fs.existsSync(`docs/escenas/${id}-vida${n}`) ? fs.statSync(`docs/escenas/${id}-vida${n}`).size / 1000 : 0)
+    e.vida?.forEach((z, i) => {
+      const n = i ? i + 1 : ''
+      if (e.espera) assert(!va(n + '.mp4'), id + ' ya tiene video: quita «espera» de su ficha')
+      else assert(va(n + '.mp4') > 100 && va(n + '.mp4') < 2600 && va(n + '.png') > 0 && va(n + '.png') < 40, id + ': su video llega completo y ligero')
+      total += va(n + '.mp4') + va(n + '.png')
+    })
+    if (e.oye && !e.espera) assert(va('.m4a') > 20 && va('.m4a') < 90, id + ': su sonido llega y pesa poco')
+    total += va('.m4a') + kb('') + kb('-chica') + kb('-capa') + kb('-mini')
   }
   console.log(Object.keys(escenas).length + ' escenas, ' + (total / 1000).toFixed(1) + ' MB entre todas')
 }
@@ -124,8 +135,8 @@ const recorrido = async ({ p, url }) => {
 }
 const boton0 = (p) => p.evaluate(() => document.querySelector('.hxEntra').click())
 // Cada escena abre con su enlace directo y dibuja algo distinto de negro.
-const enlaces = async ({ p, url }) => {
-  for (const [k, id] of Object.entries(indice)) {
+const enlaces = (par) => async ({ p, url }) => {
+  for (const [k, id] of Object.entries(indice).filter((_, i) => i % 2 === par)) {
     const [h, y] = k.split(' ')
     await p.goto('about:blank')
     await p.goto(url + `#historia/${h}/${y}/dentro`)
@@ -146,6 +157,53 @@ const enlaces = async ({ p, url }) => {
     assert(luz[0] > 12 && luz[1] > 40, id + ' se ve: ' + luz)
   }
   console.log('Enlaces directos OK')
+}
+// La gente se mueve: el video llega después de la imagen, se detiene con la pausa y cuando nadie lo ve, y no se baja si se pidió ahorrar datos.
+const vida = async ({ p, url }) => {
+  const pedidos = []
+  p.on('request', (r) => /-vida/.test(r.url()) && pedidos.push(r.url().split('/').pop()))
+  // «Entrar en 360°» enseña todas, por fecha, y cada tarjeta abre la suya.
+  await p.evaluate(() => (location.hash = '#historia'))
+  await p.waitForFunction(() => window.ATLAS_HISTORICO && document.querySelector('[data-do=hxMenu]'), { timeout: 10000 })
+  await p.evaluate(() => document.querySelector('[data-do=hxMenu]').click())
+  await p.waitForFunction(() => [...document.querySelectorAll('.hxFilters button')].some((e) => /360/.test(e.textContent)), { timeout: 10000 })
+  await p.evaluate(() => [...document.querySelectorAll('.hxFilters button')].find((e) => /360/.test(e.textContent)).click())
+  await p.waitForSelector('.hxPuertas .hxCard')
+  assert.equal(await p.$$eval('.hxPuertas .hxCard', (x) => x.length), Object.keys(escenas).length, 'Una tarjeta por escena')
+  await p.evaluate(() => [...document.querySelectorAll('.hxPuertas .hxCard')].find((e) => /Qadesh/.test(e.textContent)).click())
+  await p.waitForFunction(() => window.ESCENA?.mira().corriendo === 1, { timeout: 20000 })
+  await hasta(p, 'El video se pinta', 'm.videos === 1')
+  assert.deepEqual(pedidos.filter((x) => !x.startsWith('qadesh')), [], 'Solo se baja lo de esta escena')
+  await p.mouse.click(700, 400)
+  await hasta(p, 'Se oye el lugar', 'm.oye')
+  // La gente cambia de un momento a otro, aunque nadie toque nada.
+  const foto = () => p.evaluate(async () => { await new Promise(requestAnimationFrame); const c = document.createElement('canvas'); c.width = 64; c.height = 40; const g = c.getContext('2d'); g.drawImage(document.querySelector('#mirador canvas'), 0, 0, 64, 40); return [...g.getImageData(0, 0, 64, 40).data] })
+  await sleep(900)
+  const a = await foto()
+  await sleep(700)
+  const b = await foto(), cambia = a.reduce((n, v, i) => n + (Math.abs(v - b[i]) > 14), 0)
+  assert(!(await mira(p)).ficha && cambia > 250, 'Se nota que se mueve: ' + cambia)
+  await boton(p, 'mueve')
+  await hasta(p, 'La pausa detiene el video', '!m.corriendo && !m.dibujando')
+  await boton(p, 'mueve')
+  await hasta(p, 'Y sigue', 'm.corriendo === 1')
+  const oculta = (x) => p.evaluate((x) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => x }); document.dispatchEvent(new Event('visibilitychange')) }, x)
+  await oculta(true)
+  await hasta(p, 'Con la pestaña escondida no corre', '!m.corriendo && !m.dibujando')
+  await oculta(false)
+  await hasta(p, 'Al volver, sigue', 'm.corriendo === 1')
+  await boton(p, 'sale')
+  await cerrada(p)
+  await hasta(p, 'Al salir no queda nada', '!m.corriendo && !m.oye')
+  // Con ahorro de datos se queda la imagen.
+  await p.goto('about:blank')
+  await p.evaluateOnNewDocument(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }))
+  pedidos.length = 0
+  await p.goto(url + '#historia/egipto/-1274/dentro')
+  await lista(p)
+  await sleep(800)
+  assert.deepEqual(pedidos, [], 'Con ahorro de datos no se baja el video')
+  console.log('Movimiento, sonido del lugar y ahorro OK')
 }
 // Con el dedo, en un celular angosto: nada se sale ni se encima.
 const celular = async ({ p }) => {
@@ -274,9 +332,9 @@ const prisas = async ({ p, url, errors }) => {
   console.log('Tocar antes de tiempo, arrepentirse y pantalla completa OK')
 }
 // En varias pantallas: lo que se explica no queda debajo de la ficha ni del título, y ningún letrero se corta ni tapa el nombre de la escena.
-const pantallas = async ({ p, url }) => {
+const pantallas = (...medidas) => async ({ p, url }) => {
   const una = Object.entries(indice).filter(([, id], i, x) => x.findIndex((e) => e[1] === id) === i)
-  for (const [width, height] of [[1366, 768], [740, 360], [390, 844], [320, 568]]) for (const [k, id] of una) {
+  for (const [width, height] of medidas) for (const [k, id] of una) {
     await p.goto('about:blank')
     await p.setViewport({ width, height, isMobile: width < 800, hasTouch: width < 800 })
     await p.goto(url + '#historia/' + k.replace(' ', '/') + '/dentro')
@@ -285,10 +343,11 @@ const pantallas = async ({ p, url }) => {
     for (let i = 0; i < escenas[id].puntos.length; i++) {
       await p.evaluate((i) => document.querySelectorAll('.esPunto')[i].click(), i)
       await hasta(p, 'Termina de girar', 'm.punto === a[0] && !m.dibujando', i)
-      const mal = await p.evaluate((i) => {
-        const r = document.querySelectorAll('.esPunto')[i].getBoundingClientRect(), x = r.left + 22, y = r.top + 22, e = document.elementFromPoint(x, y)
-        return e?.closest('.esPunto') === document.querySelectorAll('.esPunto')[i] && x > 14 && x < innerWidth - 14 ? '' : [x, y, e?.className].join(' ')
-      }, i)
+      // Lo que se explica, que puede ser una cara, queda a la vista y sin nada encima.
+      const mal = await p.evaluate((ve) => {
+        const [x, y] = ESCENA.mira().cara, e = document.elementFromPoint(x, y)
+        return (ve ? e?.matches('canvas') : e?.closest('.este')) && x > 14 && x < innerWidth - 14 && y > 60 ? '' : [x, y, e?.className].join(' ')
+      }, !!escenas[id].puntos[i].ve)
       assert.equal(mal, '', `${donde}: se ve el punto ${i}`)
     }
     await boton(p, 'cierra')
@@ -303,7 +362,7 @@ const pantallas = async ({ p, url }) => {
       assert.deepEqual(mal, [], `${donde}, mirando a ${x}, ${y}`)
     }
   }
-  console.log('Letreros y fichas completos en cuatro pantallas OK')
+  console.log('Letreros y fichas completos en ' + medidas.join(' y ') + ' OK')
 }
 const innerW = (p) => p.viewport().width
 // Con movimiento reducido la escena espera quieta. Sin 3D quedan los textos con sus fuentes.
@@ -313,7 +372,7 @@ const calma = async ({ p }) => {
   await lista(p)
   await sleep(300)
   const m = await mira(p)
-  assert(!m.viva && !m.dibujando && m.cam.fov < 120, 'Sin llegada ni movimiento: ' + JSON.stringify(m))
+  assert(!m.viva && !m.dibujando && !m.videos && m.cam.fov < 120, 'Sin llegada ni movimiento: ' + JSON.stringify(m))
   await boton(p, 'sale')
   await cerrada(p)
   await p.evaluate(() => {
@@ -332,4 +391,8 @@ const calma = async ({ p }) => {
   await cerrada(p)
   console.log('Movimiento reducido y sin 3D OK')
 }
-await check([1280, 760, sin], contenido, recorrido, enlaces, prisas, [[360, 740, { ...sin, movil: true, dpr: 2 }], celular], [[1000, 700, { ...sin, calma: true }], calma], [[1366, 768, { ...sin, calma: true }], pantallas])
+const quieta = [1366, 768, { ...sin, calma: true }]
+// «node pruebas/escenas.mjs vida» corre solo esa parte.
+const partes = { contenido, recorrido, enlaces: enlaces(0), enlaces2: enlaces(1), prisas, vida, celular: [[360, 740, { ...sin, movil: true, dpr: 2 }], celular], calma: [[1000, 700, { ...sin, calma: true }], calma], grandes: [quieta, pantallas([1366, 768])], acostado: [quieta, pantallas([740, 360])], alto: [quieta, pantallas([390, 844])], angosto: [quieta, pantallas([320, 568])] },
+  pide = process.argv.slice(2)
+await check([1280, 760, sin], ...Object.entries(partes).filter(([n]) => !pide.length || pide.includes(n)).map(([, x]) => x))

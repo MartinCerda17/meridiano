@@ -802,6 +802,9 @@ export function epocas({
     const n = d.trip.findIndex((e) => escenaDe(d, e))
     return n < 0 ? '' : b('hxStep:' + n, I(Rotate3D, 17) + `<span>Aquí puedes entrar<strong>${d.trip[n].title}, ${year(d.trip[n].year)}</strong></span>` + I(ChevronRight, 17), 'hxOther')
   }
+  // Cada escena agrega el sonido del lugar al mismo reloj de la música, en cuanto lo hay.
+  let oido = null
+  S.alSonar((...x) => { oido = x; visor?.oye() })
   async function entra() {
     const id = escenaDe(d, event())
     if (!id || dentro) return
@@ -819,7 +822,7 @@ export function epocas({
       if (dentro !== id || mio !== d.id + step) return
       visor = v
       S.afuera(v.ambiente(id))
-      await v.abre(id, ESCENAS, { base: ESCENAS, sale, atras: () => v.quita() || sale(), suena: () => S.on, sonido: () => S.alterna(), cambia: () => nav('history') })
+      await v.abre(id, ESCENAS, { base: ESCENAS, sale, atras: () => v.quita() || sale(), suena: () => S.on, oido: () => oido, sonido: () => S.alterna(), cambia: () => nav('history') })
       if (dentro === id) G.duerme(true)
       nav('history')
     } catch {
@@ -858,29 +861,32 @@ export function epocas({
     dialog('history', title, body, 'hxDialog ' + cls, sub)
     nav('history')
   }
+  // Todas las escenas de 360 grados, por fecha. Un momento que comparten dos historias sale una sola vez.
+  const puertas = () => [...new Map(atlas.flatMap((a) => a.trip.map((e, i) => [escenaDe(a, e), a, e, i])).filter(([id]) => id).map((x) => [x[0], x])).values()].sort((a, b) => a[2].year - b[2].year)
+  const DENTRO = labels.length
   function list() {
-    const cards = atlas.filter((a) => filter === -1 || filter === a.era)
+    const escenas = filter === DENTRO ? puertas() : null, cards = atlas.filter((a) => filter === -1 || filter === a.era)
     sheet(
       'Imperios y culturas',
-      `<div class="hxFilters">${['Todos', ...labels].map((v, i) => b('hxFilter:' + (i - 1), v, filter === i - 1 ? 'sel' : '')).join('')}<label>${I(Search, 16)}<input type="search" aria-label="Buscar época, lugar o pueblo" placeholder="Buscar en la historia" id="hxQuery"></label></div>
-  <div class="hxCards">${cards.map((a) => b('hxPick:' + a.id, `<img style="object-position:${lens[a.id] || '50% 50%'}" alt="" loading="lazy" src="${mini(a)}"><div><span>${a.name}</span><small>${a.range}</small></div>${a.trip.some((e) => escenaDe(a, e)) ? '<i class="hx360">' + I(Rotate3D, 13) + '360°</i>' : ''}`, 'hxCard')).join('')}</div><p class="hxNo" hidden>Prueba con un nombre, como México o Egipto.</p>`,
+      `<div class="hxFilters">${['Todos', ...labels, 'Entrar en 360°'].map((v, i) => b('hxFilter:' + (i - 1), i - 1 === DENTRO ? I(Rotate3D, 15) + v : v, filter === i - 1 ? 'sel' : '')).join('')}<label>${I(Search, 16)}<input type="search" aria-label="Buscar época, lugar o pueblo" placeholder="Buscar en la historia" id="hxQuery"></label></div>
+  <div class="hxCards${escenas ? ' hxPuertas' : ''}">${escenas ? escenas.map(([id, a, e, i]) => b(`hxVe:${a.id} ${i}`, `<img alt="" loading="lazy" src="${ESCENAS + id}-mini.webp"><div><span>${e.title}</span><small>${date(e)} · ${a.name}</small></div>`, 'hxCard')).join('') : cards.map((a) => b('hxPick:' + a.id, `<img style="object-position:${lens[a.id] || '50% 50%'}" alt="" loading="lazy" src="${mini(a)}"><div><span>${a.name}</span><small>${a.range}</small></div>${a.trip.some((e) => escenaDe(a, e)) ? '<i class="hx360">' + I(Rotate3D, 13) + '360°</i>' : ''}`, 'hxCard')).join('')}</div><p class="hxNo" hidden>Prueba con un nombre, como México o Egipto.</p>`,
       'hxCollection',
-      atlas.length + ' recorridos · ' + total + ' hitos · Elige una historia para cambiar el globo.',
+      escenas ? escenas.length + ' momentos para verlos por dentro. Son reconstrucciones hechas con IA.' : atlas.length + ' recorridos · ' + total + ' hitos · Elige una historia para cambiar el globo.',
     )
     $('hxQuery').oninput = (ev) => {
       const q = normalize(ev.target.value)
       const group = [...$('shade').querySelectorAll('.hxCard')]
       group.forEach((el, i) => {
-        const a = cards[i]
+        const a = escenas ? escenas[i][1] : cards[i]
         el.hidden = !normalize(
-          [
+          (escenas ? [a.name, alias[a.id], escenas[i][2].title, escenas[i][2].site, escenas[i][2].year] : [
             a.name,
             a.range,
             ...(a.cities || []).map((c) => c[0]),
             alias[a.id],
             a.subtitle,
             ...a.trip.flatMap((e) => [e.title, e.site, e.year]),
-          ].join(' '),
+          ]).join(' '),
         ).includes(q)
       })
       $('shade').querySelector('.hxNo').hidden = group.some((el) => !el.hidden)
@@ -1062,6 +1068,11 @@ export function epocas({
     } else if (cmd === 'hxFilter') {
       filter = +arg
       list()
+    } else if (cmd === 'hxVe') {
+      // De la lista directo adentro: primero se abre su historia en ese momento, para volver ahí al salir.
+      const [id, n] = arg.split(' ')
+      open(item(id), +n)
+      entra()
     } else if (cmd === 'hxPick') open(item(arg))
     else if (cmd === 'hxOther') {
       const story = item(arg)
