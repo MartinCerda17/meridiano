@@ -625,7 +625,7 @@ export function epocas({
       icon('minus', ZoomOut, 'Alejar', '', 17) +
       '</div>' +
       icon('center', Globe2, 'Vista del territorio completo', 'glass', 18) +
-      icon('screen', document.fullscreenElement ? Minimize : Maximize, 'Pantalla completa', 'glass', 16)
+      icon('screen', document.fullscreenElement ? Minimize : Maximize, document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa', 'glass', 16)
     corner.innerHTML =
       '<canvas aria-label="Planisferio de referencia. Toca otra región para girar el globo." id="hxWorld" width="420" height="210"></canvas>'
     world.active ? world.chart() : mapLegend()

@@ -54,10 +54,21 @@ await check([1280, 800], async ({ p }) => {
   await p.waitForFunction(() => document.querySelector('#hxBig').textContent === '1300 a. C.')
   await press('hxNext')
   assert.equal((await look()).year, -1274)
+  // Los corchetes hacen lo mismo aunque el teclado los tenga en otra tecla: en uno en español se escriben con Alt.
+  const bracket = (key, extra) => p.evaluate((key, extra) => document.body.dispatchEvent(new KeyboardEvent('keydown', { key, code: 'BracketLeft', bubbles: true, cancelable: true, ...extra })), key, extra)
+  await bracket('[', { altKey: true })
+  const before = (await look()).year
+  assert(before < -1274, '«[» no regresó')
+  await bracket('´')
+  assert.equal((await look()).year, before)
+  await bracket(']')
+  assert.equal((await look()).year, -1274)
   await press('hxPlay')
   await p.waitForFunction(() => qa.past.look().year > -1274, { timeout: 9000 })
   await press('hxPlay')
   assert.equal((await look()).playing, false)
+  // El enlace que se copia es el del año que quedó en pantalla.
+  assert.equal(await hash(), '#historia/mundo/' + (await look()).year)
   await press('hxYear:1500')
   assert.equal(await hash(), '#historia/mundo/1500')
   await sleep(1300)

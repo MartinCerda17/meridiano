@@ -87,6 +87,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
         .then((b) => {
           halo(d, b)
           sheets[d.id] = b
+          wake()
           return new Promise((ok) => setTimeout(ok, 8))
         })
         .catch(() => delete sheets[d.id])
@@ -549,8 +550,11 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
       if (before > IMPACT && ma <= IMPACT && !blast) blast = { t: 0.75, p: place(crater, IMPACT), hit: false }
       if (ma <= 0) play(false)
     }
-    if (view) draw(dt)
-    if (!document.hidden && !(reduce && !trip && !playing && !blast)) raf = requestAnimationFrame(tick)
+    // Con menos movimiento nada aparece poco a poco: todo llega de una vez y ya no se dibuja más. La segunda
+    // pasada los reparte con el tamaño que les tocó en la primera.
+    if (view && reduce) draw(9)
+    if (view) draw(reduce ? 9 : dt)
+    if (!document.hidden && !(reduce && !trip && !playing)) raf = requestAnimationFrame(tick)
   }
   function dotmark(u, v, r, fill, line) {
     ctx.beginPath()
@@ -644,6 +648,8 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
       m.solo = solo
       m.text = view.measure(short(m.d), '560 ' + (phone ? 10 : 11.5) + 'px Inter', '0px')
       m.tag = Math.max(m.w * 0.92, m.text + 10)
+      // Lo que ocupa a cada lado, con su paseo y mire a donde mire.
+      m.reach = Math.max(m.w * Math.max(m.d.foot[0], 1 - m.d.foot[0]) + 8, m.text / 2) + 4
       shown.push(m)
     }
     // Cuando hay muchos a la vista se dibujan un poco más chicos, para que quepan.
@@ -653,7 +659,7 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     const named = []
     for (const m of [...shown].sort((p, q) => q.d.length - p.d.length)) {
       const at = [m.u + m.dx, m.v + m.dy, m.text / 2 + 2],
-        fits = !named.some((q) => Math.abs(at[0] - q[0]) < at[2] + q[2] && Math.abs(at[1] - q[1]) < 13)
+        fits = !named.some((q) => Math.abs(at[0] - q[0]) < at[2] + q[2] + 4 && Math.abs(at[1] - q[1]) < (phone ? 14 : 16))
       if (fits) named.push(at)
       m.name = (m.name ?? 0) + (fits - (m.name ?? 0)) * (1 - Math.exp(-dt * 8))
     }
@@ -687,6 +693,18 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     }
     sparks = sparks.filter((p) => p.life > 0)
     ctx.globalAlpha = 1
+  }
+  // Los botones sobre el mapa. Se miden de vez en cuando, porque cambian de tamaño con la pantalla.
+  let walls = [],
+    measured = 0
+  function fence() {
+    if (performance.now() - measured < 600) return walls
+    measured = performance.now()
+    const o = document.getElementById('view').getBoundingClientRect()
+    return (walls = [...document.querySelectorAll('#tools > *, #zoom')]
+      .map((e) => e.getBoundingClientRect())
+      .filter((q) => q.width)
+      .map((q) => [q.left - o.left, q.top - o.top, q.right - o.left, q.bottom - o.top]))
   }
   // Los fósiles de una misma región se reparten alrededor de su punto.
   function spread(shown, w, h, dt) {
@@ -723,7 +741,15 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
           }
         }
       for (const p of next) {
-        p.x = clamp(p.x, p.m.w * 0.5 + 4, w - p.m.w * 0.5 - 4)
+        // Nadie se para debajo de un botón: sale por donde esté más cerca.
+        for (const [l, t, right, bottom] of fence()) {
+          const side = right - p.x + p.m.tag / 2,
+            down = t < h / 2 ? bottom - p.y + p.m.h * 0.78 : p.y + 17 - t
+          if (side <= 0 || down <= 0 || p.x + p.m.tag / 2 < l || (t < h / 2 ? p.y + 17 < t : p.y - p.m.h * 0.78 > bottom)) continue
+          if (side < down) p.x += side
+          else p.y += t < h / 2 ? down : -down
+        }
+        p.x = clamp(p.x, p.m.reach, w - p.m.reach)
         p.y = clamp(p.y, p.m.h * 0.8, h - 26)
       }
     }
@@ -796,12 +822,12 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
       m.h,
     )
     ctx.restore()
-    m.at = u
   }
+  // El nombre no se pasea con el animal: así nunca alcanza al de junto.
   function name(m) {
-    if (!m.at || !m.box || m.name < 0.03) return
+    if (!m.box || !m.born || m.name < 0.03) return
     ctx.globalAlpha = m.a * m.born * m.name
-    label(short(m.d), m.at, m.v + m.dy + 9, view.w < 520 ? 10 : 11.5)
+    label(short(m.d), m.u + m.dx, m.v + m.dy + 9, view.w < 520 ? 10 : 11.5)
   }
   // Lugares de un nombre alrededor de su punto, del mejor al menos bueno: abajo, derecha, izquierda, arriba y los de en medio.
   // Los últimos seis quedan más lejos y solo los usa el sitio elegido, que ya resalta por sí mismo.
@@ -898,10 +924,11 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
   }
   function boom(dt, x, y, R, w, h) {
     const f = blast
-    f.t += reduce ? 9 : dt
     const [u, v, z] = view.xy(f.p),
       fall = 1.15,
       seen = z > 0
+    // Con menos movimiento se queda quieta la imagen del golpe, con sus ondas.
+    f.t = reduce && !playing ? fall + 1.2 : f.t + dt
     if (f.t < fall && seen) {
       const k = (f.t / fall) ** 1.7,
         sx = u + (w * 0.42 + 120) * (1 - k),
@@ -1137,6 +1164,15 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     country,
     escape,
     controls,
+    // La lista, sin nada corriendo y, si se pide, en el presente. La usa la guía antes de cada paso.
+    calm(today) {
+      play(false)
+      trip = blast = game = null
+      if (id || from || !panel.querySelector('.dnGrid')) home()
+      if (today && ma > 0) travel(0, 1400)
+      free = false
+      follow(900)
+    },
     center() {
       const d = byID[id]
       if (d) G.aim(...place(d.sites[spot]), 1.75)
@@ -1155,6 +1191,9 @@ export function dinosaurs({ G, $, I, b, icon, esc, ext, flag, close, write, nav,
     // Para las pruebas.
     look: () => ({
       ...{ id, ma, trip: !!trip, blast: !!blast, game, animals, guess, doors },
+      // Lo que ocupa cada nombre que se lee y hasta dónde llega cada figura.
+      tags: animals.filter((m) => m.box && !m.solo && m.name > 0.5).map((m) => [short(m.d), m.u + m.dx - m.text / 2, m.v + m.dy + 2, m.u + m.dx + m.text / 2, m.v + m.dy + 16]),
+      edge: animals.filter((m) => m.box && !m.solo).map((m) => [short(m.d), m.box[0], m.box[2]]),
       ready: Object.values(sheets).filter(Boolean).length,
       at: blast?.p,
       sites: byID[id]?.sites.map(({ 2: name, at, box }) => ({ name, at, box })) || [],

@@ -272,6 +272,12 @@
     display: none;
   }
 }
+/* En un celular acostado no caben los botones de acercar: se hace con los dedos, como en Dinosaurios. */
+@media (min-width: 821px) and (max-height: 540px) {
+  .trading #zoom {
+    display: none;
+  }
+}
 @media (max-width: 820px) {
   .trading #view,
   .trading:has(.trDetail) #view {

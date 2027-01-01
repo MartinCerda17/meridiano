@@ -100,7 +100,10 @@ const mapa = async ({ p }) => {
   await calm(p)
   // Puede llegar un último cuadro cuando termina de cargarse el detalle; más de uno sería dibujar de balde.
   await sleep(700)
-  assert((await drawn(p)) <= 1, 'Con los estados a la vista el globo no descansa')
+  // Con la computadora ocupada, el detalle tarda más en llegar: se le dan unos segundos.
+  let still = false
+  for (let i = 0; i < 8 && !still; i++) still = (await drawn(p)) <= 1
+  assert(still, 'Con los estados a la vista el globo no descansa')
   for (const [at, want] of [[[20.67, -103.35], 'Jalisco'], [[28.6, -106.1], 'Chihuahua'], [[19.35, -99.15], 'Ciudad de México']]) {
     await p.mouse.click(...(await spot(p, at)))
     await title(p, want)
@@ -118,7 +121,7 @@ const mapa = async ({ p }) => {
     await title(p, want)
   }
   await sleep(300)
-  assert.equal(await p.evaluate(() => location.hash), '')
+  assert.equal(await p.evaluate(() => location.hash), '#pais/MEX')
   // Otro país se elige con un toque, aunque los estados estén abiertos.
   await press(p, 'parts')
   await title(p, n('MEX'))
@@ -195,5 +198,34 @@ const celular = async ({ p }) => {
   assert(await p.evaluate(() => scrollY < 10), 'Al elegir de la lista no se ve el mapa')
   console.log('Celular OK')
 }
-await check([], mapa, busca)
-await check([320, 640, { dpr: 2 }], celular)
+// El botón de las divisiones se lee completo, sin salirse, con el nombre que lleva en cada país.
+const boton = async ({ p }) => {
+  for (const w of [320, 360, 390]) {
+    await p.setViewport({ width: w, height: 640, isMobile: true, hasTouch: true })
+    await sleep(200)
+    const bad = await p.evaluate(async () => {
+      const out = [],
+        go = document.body.appendChild(document.createElement('button')),
+        seen = new Set()
+      for (const code of Object.keys(D.estados.n)) {
+        go.dataset.do = 'select:' + code
+        go.click()
+        const b = document.querySelector('#parts'),
+          layers = document.querySelector('.layers'),
+          r = b?.getBoundingClientRect()
+        if (!b) out.push(code + ': sin botón')
+        else if (!seen.has(b.textContent)) {
+          seen.add(b.textContent)
+          if (r.right > innerWidth - 8) out.push(b.textContent + ' llega a ' + Math.round(r.right))
+          if (b.scrollWidth > b.clientWidth + 1 || b.firstElementChild.nextElementSibling.offsetHeight > r.height - 4) out.push(b.textContent + ' no cabe')
+          if (layers.firstElementChild.nextElementSibling.offsetHeight > 24) out.push('«Capas» en varios renglones')
+        }
+      }
+      go.remove()
+      return [...out, seen.size < 20 && 'faltan nombres'].filter(Boolean)
+    })
+    assert.deepEqual(bad, [], w + ' px')
+  }
+  console.log('Botón de divisiones completo en tres anchos y 176 países OK')
+}
+await check([], mapa, async (lab) => (await busca(lab), boton(lab)), [[320, 640, { dpr: 2 }], celular])

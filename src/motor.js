@@ -445,7 +445,9 @@ export function motor(canvas) {
     trazo,
     glow,
     world,
-    fresh = false
+    fresh = false,
+    // La parte del mundo guardado que tiene imagen: con menos calidad no se usa completo.
+    part = 1
   function size(w, h, dpr) {
     const cw = Math.max(1, Math.round(w * dpr)),
       ch = Math.max(1, Math.round(h * dpr))
@@ -524,12 +526,13 @@ export function motor(canvas) {
     })
     quad()
     fresh = !direct
-    if (!direct && !keep) show(q)
+    part = q
+    if (!direct && !keep) show()
   }
-  function show(q = 1) {
+  function show() {
     onto(null, W, H)
     gl.disable(gl.BLEND)
-    copy({ src: world, S: [W, H], k: q })
+    copy({ src: world, S: [W, H], k: part })
     quad()
   }
 

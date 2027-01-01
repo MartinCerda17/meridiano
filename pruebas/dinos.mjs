@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import { check, sleep } from './base.mjs'
+import { check, drawn, sleep } from './base.mjs'
 import { plates, times, owner } from '../src/placas-datos.js'
 // Datos: rangos, colecciones y rotaciones frente a respuestas guardadas de GPlates Web Service.
 const list = JSON.parse(fs.readFileSync('datos/dinosaurios.json'))
@@ -134,6 +134,30 @@ const tamaños = async ({ p }) => {
     await click('explore')
     await sleep(150)
   }
+  // En cualquier época, el año no toca los nombres de los periodos ni ellos entre sí.
+  await click('dinos')
+  await sleep(900)
+  for (const w of [821, 880, 991, 1024, 1100, 1190, 1221, 1366, 1536, 1920]) {
+    await p.setViewport({ width: w, height: 768 })
+    await p.waitForFunction((w) => innerWidth === w, {}, w)
+    await sleep(60)
+    const bad = await p.evaluate(() => {
+      const range = document.querySelector('#eraRange'),
+        ink = (e) => {
+          const g = document.createRange()
+          g.selectNodeContents(e)
+          return g.getBoundingClientRect()
+        },
+        hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1
+      return [213, 150, 66, 20].flatMap((ma) => {
+        range.value = ma
+        range.oninput({ target: range })
+        const all = [document.querySelector('#eraBig'), ...document.querySelectorAll('.eraBand span')].map((e) => [e.textContent.trim(), ink(e)]).filter(([, q]) => q.width)
+        return all.flatMap(([t, a], i) => all.slice(i + 1).filter(([, b]) => hit(a, b)).map(([u]) => t + ' y ' + u))
+      })
+    })
+    assert.deepEqual(bad, [], 'La barra de los años se encima a ' + w + ' px')
+  }
   console.log('Siete tamaños de pantalla sin choques OK')
 }
 // En el globo, ningún punto tapa el nombre de un sitio, los nombres no se enciman y el del sitio elegido siempre se lee.
@@ -168,6 +192,48 @@ const nombres = async ({ p, url }) => {
   }
   console.log('Nombres de los sitios legibles en ' + seen + ' mapas OK')
 }
+// Los 32 a la vez: ningún nombre toca a otro, ninguna figura se corta y nadie queda debajo de un botón.
+const todos = async ({ p }) => {
+  const { click } = hand(p)
+  for (const [w, h] of [[1366, 768], [1024, 768], [768, 1024], [390, 844], [320, 568]]) {
+    await p.setViewport({ width: w, height: h })
+    await click('dinos')
+    await sleep(3600)
+    // Se mira en tres momentos, porque caminan.
+    for (let i = 0; i < 3; i++) {
+      const bad = await p.evaluate(() => {
+        const { tags, edge } = qa.dinos.look(),
+          wide = document.querySelector('#view').clientWidth,
+          o = document.querySelector('#view').getBoundingClientRect(),
+          walls = [...document.querySelectorAll('#tools > *, #zoom')].map((e) => e.getBoundingClientRect()).filter((q) => q.width).map((q) => ['un botón', q.left - o.left, q.top - o.top, q.right - o.left, q.bottom - o.top]),
+          cross = (a, b) => a[1] < b[3] && a[3] > b[1] && a[2] < b[4] && a[4] > b[2]
+        return [
+          tags.length < 14 && 'solo se leen ' + tags.length,
+          ...tags.flatMap((a, i) => [...tags.slice(i + 1), ...walls].filter((b) => cross(a, b)).map((b) => a[0] + ' sobre ' + b[0])),
+          ...tags.filter((a) => a[1] < 0 || a[3] > wide).map((a) => a[0] + ' cortado'),
+          ...edge.filter((a) => a[1] < -4 || a[2] > wide + 4).map((a) => 'la figura de ' + a[0] + ' se corta'),
+        ].filter(Boolean)
+      })
+      assert.deepEqual(bad, [], w + '×' + h)
+      await sleep(700)
+    }
+    // La barra de los años no se parte ni toca el borde.
+    if (w === 1366)
+      for (const ma of [20, 66, 150]) {
+        const lines = await p.evaluate((ma) => {
+          const r = document.querySelector('#eraRange')
+          r.value = ma
+          r.oninput({ target: r })
+          const [a, b, c] = ['#eraBig', '#eraSub', '#eras'].map((s) => document.querySelector(s).getBoundingClientRect())
+          return [a.height < 28, a.top - c.top > 12, c.bottom - b.bottom > 12]
+        }, ma)
+        assert.deepEqual(lines, [true, true, true], 'El año no cabe en su lugar: ' + ma)
+      }
+    await click('explore')
+    await sleep(200)
+  }
+  console.log('Los 32 en el mapa, legibles y completos en cinco pantallas OK')
+}
 // Lo primero que alguien toca puede ser el asteroide, antes de que llegue el mapa antiguo.
 const prisa = async ({ p }) => {
   const { click } = hand(p)
@@ -177,4 +243,38 @@ const prisa = async ({ p }) => {
   const { at } = await p.evaluate(() => qa.dinos.look())
   assert(Math.hypot(at[0] - 25.28, at[1] + 61.96) < 0.5, 'El asteroide cae en ' + at)
 }
-await check([], fichas, juego, tamaños, nombres, prisa)
+// Con menos movimiento todo aparece de una vez: los 32 con su figura, el golpe quieto y nada que siga dibujando.
+const quietos = async ({ p }) => {
+  const { click, look } = hand(p),
+    // Cuánto hay pintado encima del globo.
+    ink = () =>
+      p.evaluate(() => {
+        const c = document.querySelector('#fauna'),
+          { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height)
+        let n = 0
+        for (let i = 3; i < data.length; i += 4) n += data[i] > 40
+        return n / (data.length / 4)
+      })
+  await click('dinos')
+  await p.waitForFunction(() => qa.dinos.look().ready === 32 && !qa.G.moving(), { timeout: 15000 })
+  await sleep(300)
+  assert((await p.evaluate(() => qa.dinos.look().tags.length)) >= 14, 'Con menos movimiento no salen los nombres')
+  const all = await ink()
+  assert(all > 0.04, 'Con menos movimiento no salen las figuras: ' + all)
+  await click('dnImpact')
+  await p.waitForFunction(() => qa.dinos.look().blast && !qa.G.moving(), { timeout: 9000 })
+  await sleep(600)
+  const hit = await ink()
+  assert(hit > 0.2, 'Con menos movimiento no se ve el golpe: ' + hit)
+  assert.equal(await drawn(p), 0)
+  assert.equal(await ink(), hit)
+  await p.evaluate(() => {
+    const r = document.querySelector('#eraRange')
+    r.value = 200
+    r.oninput({ target: r })
+  })
+  await sleep(300)
+  assert(!(await look()).blast, 'El golpe se quedó en otra época')
+  console.log('Con menos movimiento OK', { figuras: +all.toFixed(3), golpe: +hit.toFixed(3) })
+}
+await check([], fichas, juego, tamaños, nombres, todos, prisa, [[390, 844, { movil: true, calma: true }], quietos])

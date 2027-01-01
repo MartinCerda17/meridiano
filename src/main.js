@@ -6,7 +6,9 @@ import { studyRound } from './estudiar.js'
 import { globe } from './globo.js'
 import { showModel, stop, thumbnails } from './objetos.js'
 import { regreso } from './comun/regreso.js'
-import { seen, sky } from './salto.js'
+import { ICONO } from './comun/guia.js'
+import { recorrido } from './guia.js'
+import { inside, room, seen, sky } from './salto.js'
 import { pieces } from './piezas.js'
 import { divided, howMany, divisions, directory as places, frame } from './estados.js'
 import {
@@ -179,11 +181,16 @@ const card = $('panel'),
   shade = $('shade'),
   pop = $('popover')
 let G,
+  guide,
   trading,
   dinos,
   past,
   modal = '',
   historyStack = [],
+  // Cuántos países ha abierto la persona, por donde sea.
+  picks = 0,
+  // Y si el país que se ve lo escogió ella: entonces la dirección dice cuál.
+  chosen = false,
   view3,
   toastTimer
 function toast(txt) {
@@ -232,8 +239,11 @@ const music = sound(
   () => toast('No se pudo abrir la grabación'),
 )
 function top() {
+  // El encabezado se dibuja completo otra vez: el botón que tenía el foco lo conserva.
+  const held = $('top').contains(document.activeElement) && document.activeElement.className
   $('top').innerHTML =
-    b('home', logo + '<span>Meridiano</span>', 'brand', 'Meridiano · Inicio') +
+    // Como en las otras salas, el nombre lleva de regreso al museo. «Explorar» es el inicio del atlas.
+    `<a class="brand" href="${room('museo')}" title="Volver al Museo de Mundos">${logo}<span>Meridiano</span></a>` +
     '<nav>' +
     [
       ['explore', Earth, 'Explorar'],
@@ -256,13 +266,16 @@ function top() {
       'search',
       'Buscar país o recurso',
     ) +
+    // Con «data-do» el toque pasaría por act(): la guía se atiende aparte.
+    '<button type="button" data-guia="boton" class="savedBtn guideBtn" title="Guía" aria-label="Guía: cómo usar Meridiano">' + ICONO + '<span>Guía</span></button>' +
     icon('sound', music.on ? Volume2 : VolumeX, music.on ? 'Quitar la música' : 'Poner música', 'savedBtn soundBtn', 20) +
     icon('saved', Bookmark, 'Guardados', 'savedBtn' + (state.saved.length ? ' marked' : ''), 20) +
     '</div>'
+  if (held) $('top').getElementsByClassName(held)[0]?.focus({ preventScroll: true })
 }
 function tools() {
   $('tools').innerHTML =
-    b('layers', I(Layers, 17) + '<span>Capas del mapa</span>' + I(ChevronDown, 15), 'glass layers') +
+    b('layers', I(Layers, 17) + '<span>Capas<span class="largo"> del mapa</span></span>' + I(ChevronDown, 15), 'glass layers', 'Capas del mapa') +
     icon('random', Shuffle, 'Descubrir un país al azar', 'glass surprise', 17)
   pill()
   $('zoom').innerHTML =
@@ -271,7 +284,7 @@ function tools() {
     icon('minus', Minus, 'Alejar', '', 19) +
     '</div>' +
     icon('center', LocateFixed, 'Centrar selección', 'glass', 18) +
-    icon('screen', document.fullscreenElement ? Minimize : Maximize, 'Pantalla completa', 'glass', 17)
+    icon('screen', document.fullscreenElement ? Minimize : Maximize, document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa', 'glass', 17)
   $('hint').innerHTML =
     I(Hand, 15) + 'Arrastra para girar<i></i>' + I(Mouse, 15) + 'Desplaza para acercar'
   if (!$('info'))
@@ -279,7 +292,7 @@ function tools() {
       'beforeend',
       '<div id="info">' + b('about', I(Info, 15) + '<span>Fuentes y método</span>') + '</div>' +
         b('sky', I(Rocket, 16) + '<span>Salir al espacio</span>', 'glass', 'Salir al espacio').replace('<button', '<button id="salir"') +
-        '<div id="pista" role="status"></div>',
+        '<div id="pista" role="status"></div><i id="escena"></i>',
     )
 }
 // Botón sobre el mapa para entrar a los estados del país elegido.
@@ -691,6 +704,9 @@ function geoInfo(c) {
 }
 function select(code, zoom = false) {
   if (!C[code]) return
+  picks++
+  chosen = true
+  guide?.noInvita()
   trading?.leave()
   close()
   closeParts()
@@ -789,7 +805,8 @@ function close() {
 const section = () => (past?.active ? 'history' : trading?.active ? 'commerce' : dinos?.active ? 'dinos' : 'explore')
 // Cierra lo que esté más arriba: primero las ventanas, después la sección y al final la ficha del país.
 function escape() {
-  if (!pop.hidden) pop.hidden = true
+  if (guide.capas) guide.cierra()
+  else if (!pop.hidden) pop.hidden = true
   else if (historyStack.length) historyStack.pop()()
   else if (modal) close()
   else if (past.active) act('explore')
@@ -805,14 +822,22 @@ const depth = () =>
   (section() === 'explore' ? 0 : 1) +
   (dinos?.active && dinos.deep ? 1 : 0) +
   (state.c ? 1 : 0) +
-  (onParts() ? (state.part >= 0 ? 2 : 1) : 0)
+  (onParts() ? (state.part >= 0 ? 2 : 1) : 0) +
+  (guide?.capas ?? 0)
 const track = regreso({
   capas: depth,
-  donde: () => address,
+  encima: () => guide?.capas ?? 0,
+  donde: () => address || (state.c && (chosen || state.c !== C.CHL) && section() === 'explore' ? 'pais/' + state.c.id : ''),
+  sube: () => guide.abre(),
   cierra: (n) => {
     for (let i = 0; i < 20 && depth() > n; i++) escape()
   },
   ve: (to) => {
+    // «#guia» abre la hoja sobre lo que ya se ve, así que la dirección sigue siendo la de antes.
+    if (to === 'guia') {
+      write(address && '#' + address)
+      return help()
+    }
     address = to
     if (restore()) return
     if (trading.active || dinos.active || past.active) act('explore')
@@ -830,6 +855,8 @@ function write(hash) {
 for (const type of ['click', 'pointerup', 'keyup', 'change']) window.addEventListener(type, track)
 function nav(name) {
   track()
+  // Quien ya abrió algo no necesita la invitación encima.
+  if (modal || name !== 'explore') guide?.noInvita()
   for (let el of qa('nav button')) el.classList.toggle('active', el.dataset.do === name)
 }
 function dialog(name, title, content, cls = '', sub = '') {
@@ -1858,6 +1885,7 @@ function act(cmd, arg, el) {
     case 'home':
       layer('')
       select('CHL')
+      chosen = false
       break
     case 'explore':
       close()
@@ -1944,6 +1972,7 @@ function act(cmd, arg, el) {
       full()
       break
     case 'tab':
+      guide?.noInvita()
       if (onParts()) G.go(state.c.id)
       closeParts()
       state.tab = arg
@@ -2062,14 +2091,16 @@ document.addEventListener('click', (e) => {
     close()
     return
   }
+  if (e.target.closest('[data-guia="boton"]')) return help()
   const el = e.target.closest('[data-do]')
   if (!el) return
   const [cmd, arg = ''] = el.dataset.do.split(':')
   act(cmd, arg, el)
 })
 document.addEventListener('keydown', (e) => {
-  if (past.active && !modal && !e.target.closest('button,input,select,a') && !e.ctrlKey && !e.altKey && !e.metaKey){
-    const action={Space:'hxPlay',BracketLeft:'hxPrev',BracketRight:'hxNext'}[e.code]
+  if (past.active && !modal && !e.target.closest('button,input,select,a') && !e.ctrlKey && !e.metaKey && (!e.altKey || '[]'.includes(e.key))){
+    // Los corchetes se buscan por lo que escriben: en un teclado en español están en otra tecla y piden Alt.
+    const action={' ':'hxPlay','[':'hxPrev',']':'hxNext'}[e.key]
     if(action){e.preventDefault();if(!e.repeat)past.handle(action);return}
   }
   if (
@@ -2087,16 +2118,12 @@ document.addEventListener('keydown', (e) => {
     escape()
     return
   }
-  if (
-    ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') ||
-    (e.key === '/' && !e.target.closest('input,select'))
-  ) {
-    e.preventDefault()
-    act('search')
-  }
-  if (modal && e.key === 'Tab') {
+  // Las flechas, + y − mueven el globo sin tener que darle clic antes. Dentro de una ficha o una lista hacen lo suyo.
+  const loose = e.target === document.body || e.target.closest('nav, #tools, #zoom, .guiaT')
+  if (loose && !modal && !e.ctrlKey && !e.altKey && !e.metaKey) $('labels').onkeydown(e)
+  if (modal && e.key === 'Tab' && !e.defaultPrevented) {
     let items = qa(
-      '#shade button,#shade input,#shade select,#shade [tabindex="0"],#shade a,#shade summary',
+      '#shade button,#shade input,#shade select,#shade [tabindex="0"],#shade a,#shade summary,.guiaT.ve button',
     )
     if (e.shiftKey && document.activeElement === items[0]) {
       e.preventDefault()
@@ -2107,6 +2134,17 @@ document.addEventListener('keydown', (e) => {
     }
   }
 })
+// Buscar con el teclado funciona desde cualquier lugar, también con el foco en la tarjeta de la guía, que se queda
+// con las demás teclas.
+window.addEventListener(
+  'keydown',
+  (e) => {
+    if (guide?.hoja || !(e.key === '/' ? !e.target.closest('input,select') : (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) return
+    e.preventDefault()
+    act('search')
+  },
+  true,
+)
 document.addEventListener('fullscreenchange', () => {
   tools()
   if (trading?.active) trading.controls()
@@ -2171,7 +2209,8 @@ function farStars() {
   deep = true
 }
 G.beyond({
-  puede: () => section() === 'explore' && !modal && pop.hidden,
+  // En el recorrido nadie sale volando por tocar − de más.
+  puede: () => section() === 'explore' && !modal && pop.hidden && !guide.capas,
   suelta: () => space.leave(),
   estira(k) {
     const far = $('lejos'),
@@ -2190,6 +2229,83 @@ G.beyond({
   },
 })
 for (const type of ['pointerenter', 'focus', 'pointerdown']) $('salir').addEventListener(type, () => space.prepare())
+// ---------- La guía
+// Cada paso del recorrido deja aquí la sala como la necesita, venga de donde venga.
+// Espera a que la cámara termine, y a lo que haga falta, sin pasar de tres segundos.
+const settled = (ready = () => true, ms = 3000) =>
+  new Promise((ok) => {
+    const end = performance.now() + ms,
+      look = () => ((!G.moving() && ready()) || performance.now() > end ? ok() : setTimeout(look, 60))
+    setTimeout(look, 60)
+  })
+function plain() {
+  if (section() !== 'explore' || modal || !pop.hidden) act('explore')
+  if (onParts()) act('tab', 'Resumen')
+  if (innerWidth <= 820) window.scrollTo(0, 0)
+}
+guide = recorrido({
+  hands: G.hands,
+  home() {
+    plain()
+    if (state.layer || state.c !== C.CHL) act('home')
+    else G.reset()
+    chosen = false
+    return settled()
+  },
+  wide() {
+    plain()
+    const { lat, lon, zoom } = G.state()
+    if (zoom > 1.3) G.aim(lat, lon, 1)
+    return settled()
+  },
+  explore: () => (plain(), settled()),
+  america() {
+    plain()
+    if (!state.c) select('CHL')
+    G.aim(18, -96, 1, 900)
+    return settled()
+  },
+  divided() {
+    plain()
+    if (!state.c || !divided(state.c.id)) select('MEX')
+    return settled()
+  },
+  age(today) {
+    if (modal) close()
+    if (!dinos.active) act('dinos')
+    dinos.calm(today)
+    return settled(() => G.aged && !dinos.look().trip)
+  },
+  hannibal() {
+    if (!past.active) plain()
+    past.restore('#historia/cartago/-218')
+    track()
+    return settled(() => q('#hxRuta [data-do=hxRepite]') || G.still)
+  },
+  picks: () => picks,
+  parts: () => onParts() && !!state.divs,
+  dinos: () => dinos.active,
+  years: () => dinos.look().ma,
+  blast: () => !!q('#panel .meteor'),
+  marching: () => past.active && past.look().marcha.corre,
+  stop: () => $('hxRange')?.value ?? null,
+  search: () => modal === 'search',
+  ruta: room,
+  pdf: inside('museo', ''),
+  calla: () => music.corta(),
+  puede: () => section() === 'explore' && !modal && !onParts() && pop.hidden && !music.habla && !G.away && !G.moving(),
+  cambia() {
+    track()
+    // Si el botón que la abrió ya se volvió a dibujar, el foco regresa al nuevo.
+    if (!guide.capas && document.activeElement === document.body) q('[data-guia="boton"]').focus({ preventScroll: true })
+  },
+})
+function help() {
+  pop.hidden = true
+  past.pause()
+  trading.pause()
+  guide.abre()
+}
 // Cada modo limpia la dirección al salir, así que se conserva la que pidió el usuario.
 function restore() {
   const hash = location.hash
@@ -2219,22 +2335,40 @@ function restore() {
     old.leave()
     write(hash)
   }
+  const nation = /^#pais\/([A-Z]{3})$/.exec(hash)
+  if (nation && C[nation[1]]) {
+    if (dinos.active) dinos.leave()
+    write('')
+    select(nation[1])
+    return true
+  }
   const place = /^#estados\/([A-Z]{3})(?:\/([a-z0-9-]+))?$/.exec(hash)
   if (place && divided(place[1])) {
     for (const s of [trading, dinos]) if (s.active) s.leave()
     openParts(place[1], place[2])
     return true
   }
-  return dinos.restore() || trading.restore()
+  if (dinos.restore() || trading.restore()) return true
+  // Una dirección que nadie reconoce no se queda: taparía la del país que se escoja después.
+  if (hash && hash !== '#pruebas') write('')
+  return false
 }
+const asked = location.hash
+if (asked === '#guia') write('')
 restore()
 track()
+// Primero se anota la sala en el historial y después la hoja: así «atrás» cierra la hoja y no la sala.
+if (asked === '#guia') setTimeout(help)
+// La invitación es para quien llega a la puerta, no para quien trae la dirección de algo.
+if (!asked) seen(() => G.photo.then(() => guide.invita()))
 const tested = location.hash === '#pruebas' || location.search === '?pruebas'
 seen(() => setTimeout(music.saluda, 900, 'saludo', 'meridiano'))
 if (tested)
   window.qa = {
+    act,
     music,
     G,
+    guide,
     C,
     R,
     state,

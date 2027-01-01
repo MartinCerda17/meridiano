@@ -1,11 +1,12 @@
 // «Atrás» cierra lo que está abierto, una capa a la vez, y solo sale del atlas cuando ya no queda nada.
 import assert from 'node:assert/strict'
-import { launch } from './base.mjs'
+import { launch, sola } from './base.mjs'
 const { browser, url, errors, close } = await launch(390, 844),
   wait = (n) => new Promise((r) => setTimeout(r, n)),
   p = await browser.newPage(),
   before = 'data:text/html,<title>antes</title>antes'
 await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
+await p.evaluateOnNewDocument(sola)
 p.on('pageerror', (e) => errors.push('página: ' + e.message))
 // Qué se ve: la sección, la ficha del país, la ventana y la dirección.
 const see = () =>
@@ -90,12 +91,48 @@ try {
   await back(/^explore$/, 'atrás de comercio')
   // Sin nada abierto, un solo «atrás» regresa a la página anterior.
   await back(/^antes$/, 'salir del atlas')
+  // Un país escogido tiene su dirección, y al llegar con ella se abre ese país.
+  await p.goto(url + '#pais/JPN')
+  await ready()
+  await wait(1200)
+  const which = () => p.evaluate(() => [document.querySelector('.countryName h1')?.textContent.trim(), location.hash])
+  assert.deepEqual(await which(), ['Japón', '#pais/JPN'])
+  await p.evaluate(() => (location.hash = '#pais/BRA'))
+  await wait(900)
+  assert.deepEqual(await which(), ['Brasil', '#pais/BRA'])
+  await tap('resources')
+  await tap('close')
+  assert.equal((await which())[1], '#pais/BRA')
+  await tap('closeCountry')
+  assert.equal(await p.evaluate(() => location.hash), '', 'quedó la dirección de un país cerrado')
+  // Una dirección que no existe no se queda pegada al país que se escoge después.
+  for (const hash of ['#pais/ZZZ', '#estados/ZZZ', '#nada']) {
+    await p.goto(before)
+    await p.goto(url + hash)
+    await ready()
+    await wait(700)
+    assert.equal(await p.evaluate(() => location.hash), '', 'se quedó ' + hash)
+    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.do = 'select:JPN'; document.body.append(b); b.click(); b.remove() })
+    await wait(700)
+    assert.deepEqual(await which(), ['Japón', '#pais/JPN'], 'después de ' + hash)
+  }
+  // También cuando el país se escoge en Comparar.
+  await p.goto(before)
+  await p.goto(url)
+  await ready()
+  await wait(500)
+  await tap('compare')
+  await p.select('#sel1', 'JPN')
+  await wait(400)
+  await tap('close')
+  assert.deepEqual(await which(), ['Japón', '#pais/JPN'], 'escogido en Comparar')
+  await p.goto(before)
   // Quien llega con un enlace directo y solo lo mira, sale de una vez.
-  for (const hash of ['#historia/mexica/1519', '#dinos/triceratops']) {
+  for (const hash of ['#historia/mexica/1519', '#dinos/triceratops', '#pais/JPN']) {
     await p.goto(url + hash)
     await ready()
     await wait(1200)
-    await is(/^(history|dinos)$/, 'enlace ' + hash)
+    await is(/^(history|dinos|explore)$/, 'enlace ' + hash)
     await back(/^antes$/, 'atrás del enlace ' + hash)
   }
   assert.deepEqual(errors, [])

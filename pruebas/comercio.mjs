@@ -46,7 +46,7 @@ async function value(expected) {
   await click('explore')
   await wait('.hero')
   assert(!(await p.$('.trHeader')))
-  await click('home')
+  await p.evaluate(() => qa.act('home')), await new Promise((r) => setTimeout(r, 150))
   await click('res:lithium')
   await click('worldTrade:283691')
   await wait('.trRow')
@@ -96,6 +96,16 @@ async function value(expected) {
     )
     assert.deepEqual(overflow, [], width + 'px · ' + overflow)
   }
+  // En un celular acostado, los botones del mapa no se enciman.
+  await p.setViewport({ width: 844, height: 390, deviceScaleFactor: 1 })
+  await sleep(100)
+  assert(
+    await p.evaluate(() => {
+      const [a, b] = ['#zoom', '#tools'].map((s) => document.querySelector(s).getBoundingClientRect())
+      return !a.width || a.top >= b.bottom || a.left >= b.right
+    }),
+    'Los botones de acercar tapan los de arriba',
+  )
   await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 })
   await click('trBack')
   await search('trCountries', 'Chile', 'trCountry:CHL')

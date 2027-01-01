@@ -33,7 +33,7 @@ Los territorios son aproximaciones. La fecha del suceso y la época del contorno
 - Pulsa ▶ para recorrer 228 millones de años en menos de medio minuto.
 - Toca la llama en la línea del tiempo para ver el asteroide que cayó en Yucatán.
 - Juega **¿Dónde lo encontraron?** Son cinco rondas y cada una da hasta tres estrellas.
-- **Verlo vivo en 3D** abre el animal en [Mesozoico](https://martincerda17.github.io/mesozoico/).
+- **Fauna** te pone frente al animal y **Ambiente** te lleva a su valle, los dos en [Mesozoico](https://martincerda17.github.io/mesozoico/). Fauna sale en los que ya viven ahí.
 
 Consulta las [fuentes y límites](FUENTES.md#mundo-de-dinosaurios).
 
@@ -87,7 +87,7 @@ npm run build
 npm run abrir
 ```
 
-`npm test` corre diecisiete pruebas en paralelo y tarda alrededor de minuto y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
+`npm test` corre veinte pruebas en paralelo y tarda unos dos minutos y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
 
 | Prueba | Qué comprueba |
 | --- | --- |
@@ -95,7 +95,9 @@ npm run abrir
 | `atlas`, `estudio`, `comercio`, `historia` | Países, capas, piezas 3D, preguntas y línea del tiempo del comercio |
 | `imperios`, `siglos`, `dinos` | Los 30 recorridos, el mundo en un año y los dinosaurios |
 | `culturas`, `marcha` | Fuentes, fechas, ciudades y campañas de cada relato; que la marcha corra, se pause, termine y no destelle, y que un enlace directo encuadre su mapa |
-| `sonido`, `calma` | Música, voz y botón de silencio, y que los puntos de destino respiren despacio |
+| `guia` | El recorrido de bienvenida en seis pantallas, haciendo cada paso con ratón, dedo o teclado; tocar de más o irse a medio paso; las teclas de la tabla «Cómo se maneja» y el aviso sin WebGL 2 |
+| `estados`, `salto` | Los 176 países con sus divisiones, y el paso a las otras salas |
+| `sonido`, `calma` | Música, voz y botón de silencio, y que nada en el globo destelle ni se parta |
 | `regreso` | Que «atrás» cierre ventanas, fichas y secciones antes de salir del atlas |
 | `peso`, `archivo` | Tamaño del sitio, fluidez, reposo del globo y apertura con doble clic |
 

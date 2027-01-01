@@ -7,13 +7,14 @@ Atlas 3D en español: países, recursos, comercio, imperios y dinosaurios sobre 
 - Trabaja en esta carpeta. No hagas copias, versiones paralelas ni respaldos.
 - No hagas commit, no publiques y no gastes créditos sin permiso de quien mantiene el museo, cada vez.
 - Edita `src`, nunca `docs/index.html`. Después: `npm run build`, `npm test` y mirar capturas en computadora y celular.
+- Si cambió algo que se ve, se cuenta o se maneja, pon al día la Guía y el Cuaderno: `npm run guias`, en `../MuseoDeMundos`. Ahí mismo, `GUIAS.md` dice qué corregir a mano.
 - Ocupa poco y gasta poco: genera con código antes que agregar archivos, carga lo pesado cuando se pida y no dibujes si nada cambia.
 - Cada dato lleva una fuente que se pueda abrir. Lo imaginado se aclara en pantalla.
 - Textos en español de México, de tú y con frases cortas.
 
 ## Lo propio de esta sala
 
-- `npm test` corre diecinueve pruebas en minuto y medio. Para algunas: `npm test -- imperios sonido`.
+- `npm test` corre veinte pruebas en unos dos minutos y medio. Para algunas: `npm test -- imperios sonido`.
 - El globo es un motor propio en WebGL 2, en `src/motor.js`. three.js solo se carga al abrir un objeto en 3D.
 - `src/epocas.js` es la interfaz de Historia y `src/caidas.js` cuenta cómo terminó cada imperio, con sus fuentes. `src/arcos.js` dibuja rutas y destinos: sus círculos respiran despacio, sin destellos.
 - `src/marcha.js` cuenta cómo crece un territorio: `rutas.js` calcula caminos y tinta, `figuras.js` dibuja la gente y los barcos, y `campanas.js` guarda las campañas reales con su fuente (`'imperio añoAnterior añoSiguiente'`). Lo supuesto lleva `ilustra`.
@@ -21,6 +22,8 @@ Atlas 3D en español: países, recursos, comercio, imperios y dinosaurios sobre 
 - `src/salto.js` es el paso a Espacio y a Mesozoico. `datos/valles.json` debe coincidir con `../Mesozoico/src/valles.js`: lo revisa `npm test -- salto`.
 - Los estados y provincias son un archivo por país en `docs/estados`, que se baja al entrar a verlos. `fuentes/estados.json` guarda los contornos y `datos/estados.json`, los nombres, avisos y fuentes: para corregir un nombre basta ese archivo y `npm run build`. `src/estados.js` los lee, `src/globo.js` los pinta (`divide`, `choose`, `fit`) y `src/main.js` arma su ficha. `npm test -- estados`.
 - `src/comun` (música, voz y botón «atrás») es una copia de Botánica. Se cambia allá y se reparte con `npm run motor`.
+- **La guía**: los pasos del recorrido están en `src/guia.js`, y lo que cada uno prepara y mide, al final de `src/main.js`. Si cambias un botón que señala, corre `npm test -- guia` y mira las capturas. `src/dedo.css` guarda los tamaños para tocar en celular y tableta.
+- El nombre de la sala lleva al museo, como en las otras tres; «Explorar» es el inicio del atlas. Las flechas, + y − mueven el globo desde que se llega, sin darle clic.
 - Una sección cambia su dirección con `write`, de `src/main.js`, nunca con `history` directamente. Lo que se abre encima se cuenta en `depth` y se cierra en `escape`; de ahí sale lo que hace «atrás».
 - Lo que hay en `docs` se genera, incluidos los datos de comercio. `datos` y `scripts` son el origen.
 - Topes: 2.6 MB la primera visita, 600 MB el sitio y nada de dibujo en reposo.

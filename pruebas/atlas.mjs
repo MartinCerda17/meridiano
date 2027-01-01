@@ -23,7 +23,7 @@ const fichas = async ({ p }) => {
     [-35, -65, 'ARG'],
     [19.43, -99.13, 'MEX'],
   ]) {
-    await click('home')
+    await p.evaluate(() => qa.act('home')), await new Promise((r) => setTimeout(r, 150))
     await calm()
     const [x, y] = await p.evaluate(
       (at) => {
@@ -39,7 +39,7 @@ const fichas = async ({ p }) => {
     await sleep(120)
     assert.equal(await current(), id)
   }
-  await click('home')
+  await p.evaluate(() => qa.act('home')), await new Promise((r) => setTimeout(r, 150))
   await calm()
   await shot('inicio')
   await click('res:lithium')
@@ -53,7 +53,7 @@ const fichas = async ({ p }) => {
   await click('select:AUS')
   await calm()
   assert.equal(await current(), 'AUS')
-  await click('home')
+  await p.evaluate(() => qa.act('home')), await new Promise((r) => setTimeout(r, 150))
   await click('save:CHL')
   await click('saved')
   await click('select:CHL')
@@ -123,7 +123,7 @@ const giro = async ({ p }) => {
   assert.equal(await drawn(p), 0, 'El globo sigue dibujando sin necesidad')
   console.log('Giro, acercamiento y reposo OK')
 
-  await click('home')
+  await p.evaluate(() => qa.act('home')), await new Promise((r) => setTimeout(r, 150))
   await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
   await sleep(300)
   await click('res:copper')

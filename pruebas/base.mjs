@@ -2,7 +2,8 @@ import puppeteer from 'puppeteer-core'
 import { serve } from '../scripts/servidor.mjs'
 // Abre el atlas en Chrome sin ventana. La dirección sale de MERIDIANO_URL (un sitio publicado o un
 // archivo local «file:») o, si no se indica, de un servidor temporal con el contenido de docs/.
-export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = process.env.MERIDIANO_URL } = {}) {
+// «movil» usa el dedo; «guia» deja que salga la invitación; «calma» pide menos movimiento, y «entra» es la dirección.
+export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = process.env.MERIDIANO_URL, movil = false, guia = false, calma = false, entra = '#pruebas' } = {}) {
   const local = where ? null : await serve(),
     url = where || local.url
   const browser = await puppeteer.launch({
@@ -27,11 +28,13 @@ export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = pr
   const errors = []
   let p
   // Una hoja nueva con el atlas abierto. «errors» junta lo que falle en cualquiera.
-  async function open(hash = '#pruebas') {
+  async function open(hash = entra) {
     p = await browser.newPage()
     // Las pruebas entran sin bienvenida; de que suene una sola vez se encarga «visita», en la portada.
-    await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('museo:saludos', 'no') } catch { /* sin memoria */ } })
-    await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr })
+    // Tampoco sale la invitación al recorrido, que se prueba en «guia».
+    await p.evaluateOnNewDocument(sola, guia)
+    if (calma) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+    await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr, isMobile: movil, hasTouch: movil })
     p.on('pageerror', (e) => errors.push('página: ' + e.message))
     p.on('response', (r) => r.status() >= 400 && errors.push(r.status() + ' ' + r.url().slice(-80)))
     p.on('console', (m) => m.type() === 'error' && errors.push('consola: ' + m.text().slice(0, 200)))
@@ -54,6 +57,12 @@ export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = pr
     },
   }
 }
+export const sola = (guia) => {
+  try {
+    sessionStorage.setItem('museo:saludos', 'no')
+    if (!guia) localStorage.setItem('museo:guia', '{"no":1}')
+  } catch { /* sin memoria */ }
+}
 // Cuadros que dibuja el globo en seis décimas de segundo.
 export const drawn = (p) =>
   p.evaluate(async () => {
@@ -63,11 +72,15 @@ export const drawn = (p) =>
   })
 export const sleep = (t) => new Promise((f) => setTimeout(f, t))
 // Corre las partes de una prueba, cada una en su propio navegador. Muestra lo que falló y siempre cierra.
+// Al terminar sale del programa: lo que se escriba después ya no corre. Una parte con otra pantalla va como [opciones, parte].
 export async function check(options, ...parts) {
   const t = Date.now()
+  // Cada navegador deja su propio cierre para el final.
+  process.setMaxListeners(parts.length + 5)
   const done = await Promise.all(
-    parts.map(async (run) => {
-      const lab = await launch(...options)
+    parts.map(async (part) => {
+      const [own, run] = Array.isArray(part) ? part : [options, part],
+        lab = await launch(...own)
       try {
         await run(lab)
         if (lab.errors.length) throw Error('Errores en la página:\n' + [...new Set(lab.errors)].join('\n'))

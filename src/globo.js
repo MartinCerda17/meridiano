@@ -1135,6 +1135,9 @@ export function globe(select, renderLegend) {
     R = base * zoom
   }
   const ptr = new Map()
+  // Cuántos grados giró y cuánto acercó la persona. Los vuelos de la cámara no cuentan: así lo sabe la guía.
+  const hands = { turn: 0, near: 0 }
+  const closer = (from, to) => (hands.near += Math.max(0, Math.log(to / from)))
   let scale = 0,
     pinch = false
   out.addEventListener('pointerdown', (e) => {
@@ -1163,6 +1166,7 @@ export function globe(select, renderLegend) {
         const [a, b] = ptr.values(),
           box = out.getBoundingClientRect(),
           want = scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+        closer(zoom, clamp(want, FAR, 18))
         magnify(clamp(want, FAR, 18), (a.clientX + b.clientX) / 2 - box.left, (a.clientY + b.clientY) / 2 - box.top)
         // Con dos dedos la liga sigue la distancia entre ellos, de ida y de vuelta.
         if (want < FAR || strain) pull(Math.max(0, Math.log(FAR / want)) - strain, 1e6)
@@ -1179,6 +1183,7 @@ export function globe(select, renderLegend) {
         dv = dy / R / rad
       lon += du
       lat += dv
+      hands.turn += Math.abs(du) + Math.abs(dv)
       vel = [clamp(0.6 * vel[0] + (0.4 * du) / dt, -0.3, 0.3), clamp(0.6 * vel[1] + (0.4 * dv) / dt, -0.18, 0.18)]
       drag.x = e.clientX
       drag.y = e.clientY
@@ -1257,6 +1262,7 @@ export function globe(select, renderLegend) {
         pull(Math.log(FAR / want))
         if (trip) return
       } else if (strain) relax()
+      closer(glide?.to ?? zoom, clamp(want, FAR, 18))
       fly = guide = null
       vel = [0, 0]
       clear()
@@ -1279,6 +1285,7 @@ export function globe(select, renderLegend) {
       return
     }
     if (strain) relax()
+    if (dir > 0) closer(1, 1.44)
     aim(lat, lon, (fly ? fly.to : zoom) * (dir > 0 ? 1.44 : 1 / 1.44), 250)
   }
   out.onkeydown = (e) => {
@@ -1287,6 +1294,7 @@ export function globe(select, renderLegend) {
     if (e.key.startsWith('Arrow')) {
       e.preventDefault()
       const k = 16 / zoom
+      hands.turn += k
       aim(
         lat + (e.key === 'ArrowDown' ? -k : e.key === 'ArrowUp' ? k : 0),
         lon + (e.key === 'ArrowLeft' ? -k : e.key === 'ArrowRight' ? k : 0),
@@ -1456,6 +1464,9 @@ export function globe(select, renderLegend) {
     },
     state: () => ({ lat, lon, zoom, R, w, h, quality, liga: now.liga, listo: now.listo }),
     moving,
+    // Con «reducir movimiento» no hay vuelos ni marchas.
+    still: reduce,
+    hands,
     // Cuadros dibujados: en reposo no debe aumentar.
     frames: () => frames,
   }

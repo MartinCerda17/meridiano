@@ -401,7 +401,8 @@ export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, 
       el.setAttribute('aria-label', el.title)
     }
     cancelAnimationFrame(raf)
-    if (!v) return
+    // Al detenerse, la dirección pasa a la del año que se ve: es la que copia el botón de enlace.
+    if (!v) return link()
     if (y >= TO) set(FROM)
     p = pos(y)
     before = performance.now()
@@ -427,7 +428,6 @@ export function centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, 
       }
       if (p >= pos(TO)) {
         play(false)
-        link()
         return
       }
     }

@@ -1,13 +1,14 @@
 // El paso a las otras salas del museo, sin pantalla de carga: la sala se prepara desde que alguien da señales
 // de ir allá, un velo cubre el cambio de página y «atrás» encuentra todo como estaba.
-const FOLDER = { espacio: 'Espacio', mesozoico: 'Mesozoico' },
+const FOLDER = { museo: 'MuseoDeMundos', espacio: 'Espacio', mesozoico: 'Mesozoico', botanica: 'Botanica', meridiano: 'Meridiano' },
   SITE = 'https://martincerda17.github.io/',
   local = location.protocol === 'file:',
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 // En el museo publicado las salas son vecinas. Con doble clic son carpetas hermanas, y desde un servidor
 // de esta sala sola se va a la publicada.
 const next = /\/meridiano\/(index\.html)?$/.test(location.pathname),
-  folder = (name) => (local ? '../../' + FOLDER[name] + '/docs/' : next ? '../' + name + '/' : SITE + name + '/')
+  // La portada vive en la raíz del museo.
+  folder = (name) => (local ? '../../' + FOLDER[name] + '/docs/' : (next ? '../' : SITE) + (name === 'museo' ? '' : name + '/'))
 export const room = (name, hash = '') => folder(name) + (local ? 'index.html' : '') + (hash && '#' + hash)
 export const inside = (name, file) => folder(name) + file
 
