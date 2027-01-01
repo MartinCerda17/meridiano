@@ -14,6 +14,16 @@
   .historical .hxHelp {
     width: 44px;
   }
+  /* «Máximo» lleva palabra: con el ancho de un icono se cortaba. */
+  .trading .glass.density[data-do='trPeak'] {
+    width: auto;
+  }
+  .trLeader {
+    min-height: 40px;
+  }
+  .trading #trLeaders {
+    min-height: 156px;
+  }
   .zoomGroup button {
     width: 100%;
     height: 44px;

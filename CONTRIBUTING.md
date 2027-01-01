@@ -22,7 +22,7 @@ Al proponer código propio aceptas que se distribuya con la licencia MIT del pro
 
 ## Que siga ligero
 
-GitHub Pages admite sitios de hasta 1 GB y este pesa cerca de 450 MB. La prueba `peso` falla si el sitio pasa de 600 MB, si la primera visita baja más de 2.6 MB, si una acción congela la pantalla más de una décima de segundo o si el globo sigue dibujando cuando nada se mueve.
+GitHub Pages admite sitios de hasta 1 GB y este pesa cerca de 180 MB. La prueba `peso` falla si el sitio pasa de 250 MB, si la primera visita baja más de 2.6 MB, si una acción congela la pantalla más de una décima de segundo o si el globo sigue dibujando cuando nada se mueve.
 
 - Guarda las imágenes en WebP y al tamaño en que se muestran.
 - Descarga lo pesado cuando haga falta, con `piece()` de [carga.js](src/carga.js), y no en la portada.

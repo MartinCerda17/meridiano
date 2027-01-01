@@ -12,7 +12,7 @@ const MB = 1e6,
     .filter(([, s]) => s.isFile()),
   total = files.reduce((n, [, s]) => n + s.size, 0)
 // GitHub Pages admite sitios de hasta 1 GB.
-assert(total < 600 * MB, 'El sitio pesa ' + (total / MB).toFixed(0) + ' MB')
+assert(total < 250 * MB, 'El sitio pesa ' + (total / MB).toFixed(0) + ' MB')
 const large = files.filter(([f, s]) => s.size > 3 * MB && !f.startsWith('docs/flujos/'))
 assert.deepEqual(large.map(([f]) => f), [], 'Archivos demasiado grandes')
 

@@ -122,6 +122,8 @@
   font-size: 12.5px;
   font-weight: 500;
   margin-top: 3px;
+  /* Un texto largo ocupa dos renglones: si ensanchara la caja, las barras se moverían bajo el dedo. */
+  max-width: 137px;
 }
 #tmBars {
   display: flex;
@@ -214,7 +216,8 @@
 }
 @media (min-width: 821px) and (max-width: 1220px) {
   .trading #hint {
-    top: 80px;
+    top: auto;
+    bottom: 14px;
     right: 18px;
     font-size: 10px;
   }
@@ -230,7 +233,7 @@
     height: 35px;
   }
   .tmReadout {
-    min-width: 77px;
+    min-width: 84px;
   }
   #tmYear {
     font-size: 20px;
@@ -245,6 +248,7 @@
   }
   #tmValue {
     font-size: 10.5px;
+    max-width: 84px;
   }
   .tmBar {
     font-size: 9px;
@@ -264,9 +268,6 @@
   }
   .tmStep {
     width: 15px;
-  }
-  .tmReadout {
-    min-width: 63px;
   }
   .trading #hint {
     display: none;
@@ -396,7 +397,7 @@
   }
   #tmValue {
     font-size: 10px;
-    max-width: 64px;
+    max-width: 72px;
   }
   .tmBar {
     font-size: 9px;

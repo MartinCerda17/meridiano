@@ -44,13 +44,13 @@ Consulta las [fuentes y límites](FUENTES.md#mundo-de-dinosaurios).
 
 La línea del tiempo permite arrastrar entre años, avanzar de uno en uno, repetir la serie y cambiar la velocidad entre 0.5× y 2×. La barra espaciadora reproduce o pausa cuando el foco está en el globo. Las barras muestran el valor anual en USD corrientes. El porcentaje indica la variación con respecto al año anterior. Los controles sobre el mapa permiten activar el giro automático, pausar las estelas y elegir entre 7, 15 y 30 intercambios. Al arrastrar el globo recuperas el control de la cámara.
 
-Abre **Comercio**, selecciona una economía y cambia entre **Exporta** e **Importa**. Busca por producto o por sus seis dígitos del Sistema Armonizado. La vista **Todo el mundo** reúne los intercambios globales. Toca una flecha o un socio para ver el valor exacto y consultar los demás productos entre esas dos economías. El botón de enlace comparte la selección.
+Abre **Comercio**, selecciona una economía y cambia entre **Exporta** e **Importa**. Busca por producto o por sus seis dígitos del Sistema Armonizado. La vista **Todo el mundo** reúne los intercambios globales. Toca una flecha o un socio para ver su monto redondeado (≈) y los productos principales entre esas dos economías. El botón de enlace comparte la selección.
 
 - [¿A dónde van los aguacates de México?](https://martincerda17.github.io/meridiano/#comercio/MEX/080440/exp)
 - [¿Qué parte de los carbonatos de litio de Chile se exporta a China?](https://martincerda17.github.io/meridiano/#comercio/CHL/283691/exp/CHL-CHN)
 - [¿Quién compra y vende procesadores y controladores?](https://martincerda17.github.io/meridiano/#comercio/MUNDO/854231/exp)
 
-La edición cubre 226 economías o zonas de 2017 a 2024. Hay 5,069 categorías comparables en los ocho años y 5,606 en el catálogo de 2024. Las series de categorías nuevas o redefinidas se limitan al periodo comparable. Un hueco indica que no hay un registro para esa selección. Las flechas de la lista indican cuántos puestos ganó o perdió el socio frente al año anterior dentro de los primeros cien lugares. Las flechas indican relaciones comerciales entre economías. Los trayectos reales pueden ser distintos. [CEPII, BACI 202601](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37), actualización del 30 de enero de 2026, [Etalab 2.0](https://github.com/etalab/licence-ouverte/blob/master/open-licence.md). Consulta las [fuentes y límites](FUENTES.md#comercio-en-el-globo).
+La edición cubre 226 economías o zonas de 2017 a 2024. Hay 5,069 categorías comparables en los ocho años y 5,606 en el catálogo de 2024. Las series de categorías nuevas o redefinidas se limitan al periodo comparable. Un hueco indica que no hay un registro para esa selección o que la pareja no se enlista por ser muy pequeña. La pantalla dice «Sin registro» cuando es seguro y «Muy pequeño o sin registro» cuando no se puede saber. Las flechas de la lista indican cuántos puestos, cuando menos, ganó o perdió el socio frente al año anterior. Un guion en lugar del puesto avisa que alguno de los que no se enlistan podría ir antes. Las flechas indican relaciones comerciales entre economías. Los trayectos reales pueden ser distintos. [CEPII, BACI 202601](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37), actualización del 30 de enero de 2026, [Etalab 2.0](https://github.com/etalab/licence-ouverte/blob/master/open-licence.md). Consulta las [fuentes y límites](FUENTES.md#comercio-en-el-globo).
 
 ## Tres recorridos
 
@@ -76,7 +76,7 @@ Descarga el repositorio completo y conserva entera la carpeta `docs/`. Con doble
 
 Para consultar también Comercio, abre **Abrir Meridiano.command** en una Mac o ejecuta `npm run abrir` en cualquier sistema. Ambos necesitan [Node.js 22](https://nodejs.org) o posterior. Hace falta porque el navegador impide que una página abierta con doble clic lea los bloques de datos.
 
-La carpeta `docs/` ocupa cerca de 460 MB y casi todo son los ocho años de comercio. En el sitio web, la primera visita baja unos 2 MB y cada consulta descarga solo los bloques que necesita. Los países guardados se conservan en el navegador.
+La carpeta `docs/` ocupa cerca de 180 MB y dos tercios son los ocho años de comercio. En el sitio web, la primera visita baja unos 2 MB y cada consulta descarga solo los bloques que necesita. Los países guardados se conservan en el navegador.
 
 ## Desarrollo
 

@@ -30,7 +30,7 @@ Atlas 3D en español: países, recursos, comercio, imperios y dinosaurios sobre 
 - El nombre de la sala lleva al museo, como en las otras tres; «Explorar» es el inicio del atlas. Las flechas, + y − mueven el globo desde que se llega, sin darle clic.
 - Una sección cambia su dirección con `write`, de `src/main.js`, nunca con `history` directamente. Lo que se abre encima se cuenta en `depth` y se cierra en `escape`; de ahí sale lo que hace «atrás».
 - Lo que hay en `docs` se genera, incluidos los datos de comercio. `datos` y `scripts` son el origen.
-- Topes: 2.6 MB la primera visita, 600 MB el sitio y nada de dibujo en reposo.
+- Topes: 2.6 MB la primera visita, 250 MB el sitio y nada de dibujo en reposo.
 - Comercio necesita servidor: `npm run abrir`. Lo demás abre con doble clic.
 - Con `#pruebas` en la dirección aparece `window.qa`, que usan las pruebas.
 - Los criterios de los datos están en [CONTRIBUTING.md](CONTRIBUTING.md) y las fuentes en [FUENTES.md](FUENTES.md).

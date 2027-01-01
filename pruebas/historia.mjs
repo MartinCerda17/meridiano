@@ -1,7 +1,8 @@
 // La línea del tiempo de Comercio: años, velocidad, ciclo, giro y cambios de clasificación.
 import assert from 'node:assert/strict'
 import { check, sleep } from './base.mjs'
-const amounts = [200981565, 137408835, 95168393, 160481259, 389742639, 5990750125, 3725883444, 2026662114]
+// Redondeados como se publican: cuatro cifras desde cien millones, tres desde un millón.
+const amounts = [201000000, 137400000, 95200000, 160500000, 389700000, 5991000000, 3726000000, 2027000000]
 
 await check([1280, 800], async ({ p, url }) => {
   const click = (x) => p.click('[data-do="' + x + '"]')
@@ -25,7 +26,7 @@ await check([1280, 800], async ({ p, url }) => {
     const [route, year, value] = await read()
     assert(route.includes('CHL-CHN'))
     assert.equal(year, String(y))
-    assert.equal(value, amounts[y - 2017].toLocaleString('es-MX') + ' USD')
+    assert.equal(value, '≈\u00a0' + amounts[y - 2017].toLocaleString('es-MX') + ' USD')
   }
   assert.equal((await read())[3], 'false')
   await click('trYear:2023')

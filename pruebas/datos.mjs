@@ -1,3 +1,5 @@
+import { EDICION, indice } from '../src/flujos.js'
+import { regla } from '../src/codec.js'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
@@ -85,7 +87,10 @@ for (const a of atlas) {
   })
 }
 // Comercio: el índice comprimido frente a los catálogos de cada año.
-const index = JSON.parse(gunzipSync(readFileSync('docs/flujos/indice.bin'))),
+const crudo = new Uint8Array(readFileSync('docs/flujos/' + EDICION + '/indice.bin')),
+  largo = new DataView(crudo.buffer, crudo.byteOffset).getUint32(0, true),
+  index = indice(new Uint8Array(gunzipSync(crudo.subarray(4, 4 + largo)))).mundo(crudo.subarray(4 + largo)),
+  { redondea } = regla(index.reglas.mundo),
   codes = index.codes.match(/.{6}/g),
   at = new Map(codes.map((c, i) => [c, i]))
 assert.deepEqual(index.ids, json('datos/comercio.json').ids)
@@ -93,7 +98,7 @@ assert.deepEqual(index.breaks, json('datos/cambios.json'))
 for (let y = 2017; y <= 2024; y++)
   for (const [code, name, , , , usd] of json('datos/' + (y === 2024 ? 'comercio' : 'serie' + y) + '.json').products) {
     const i = at.get(code)
-    assert.equal(index.world[i][y - 2017], usd, code + ' ' + y)
+    assert.equal(index.world[i][y - 2017], redondea(usd), code + ' ' + y)
     if (name) assert.equal((y < 2022 && index.old[i]) || index.names[i], name, code)
   }
 console.log(all.length, 'fichas,', Object.keys(R).length, 'temas,', total, 'observaciones,', atlas.length, 'historias y', codes.length, 'productos verificados.')

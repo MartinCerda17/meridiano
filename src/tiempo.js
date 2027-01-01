@@ -11,18 +11,31 @@ export function timeline({ $, b, I, icon, onSelect, cancel }) {
     values = [],
     clock,
     drag = false,
-    generation = 0
-  const currency = (v) => (v ? '$' + compact(v, 2) : 'Sin registro')
+    generation = 0,
+    // Cómo se escribe un monto, cuánto puede moverse por su redondeo y qué se dice de un año sin monto.
+    modo = {
+      breve: (v) => '$' + compact(v, 2),
+      exacto: (v) => fmt(v, 0) + ' USD',
+      holgura: () => 0,
+      hueco: () => 'Sin registro',
+    }
   const percent = (current, prior) => {
     if (!prior || !current) return ''
-    const pct = Math.round((current / prior - 1) * 1000) / 10 || 0
+    // Si el cambio cabe en el redondeo no se sabe ni hacia dónde fue: no se escribe.
+    const duda = (current / prior) * (modo.holgura(current) + modo.holgura(prior)) * 100,
+      real = (current / prior - 1) * 100
+    if (duda && Math.abs(current - prior) <= current * modo.holgura(current) + prior * modo.holgura(prior)) return ''
+    const fijo = (n) => !duda || fmt(real - duda, n) === fmt(real + duda, n),
+      decimales = fijo(1) ? 1 : 0,
+      pct = +real.toFixed(decimales) || 0
     return (
       '<span class="' +
       (pct < 0 ? 'loss' : pct > 0 ? 'gain' : '') +
       '">' +
+      (fijo(decimales) ? '' : '≈\u00a0') +
       (pct > 0 ? '+' : '') +
-      fmt(pct, 1) +
-      ' %</span>'
+      fmt(pct, decimales) +
+      '\u00a0%</span>'
     )
   }
   const playback = () => I(playing ? Pause : Play, 19, true)
@@ -93,11 +106,11 @@ export function timeline({ $, b, I, icon, onSelect, cancel }) {
       prev = values[pos - 1]
     $('tmYear').innerHTML = year + percent(v, prev)
     $('tmYear').title = prev && v ? 'Variación respecto a ' + years[pos - 1] : ''
-    $('tmValue').textContent = v === undefined ? 'Cargando…' : v === false ? 'Reintentar' : currency(v)
-    $('tmValue').title = v ? fmt(v, 0) + ' USD' : ''
+    $('tmValue').textContent = v === undefined ? 'Cargando…' : v === false ? 'Reintentar' : v ? modo.breve(v) : modo.hueco(year)
+    $('tmValue').title = v ? modo.exacto(v) : ''
     box.setAttribute(
       'aria-label',
-      'Comercio en ' + year + ' · ' + (v ? fmt(v, 0) + ' USD' : 'Sin cifra disponible'),
+      'Comercio en ' + year + ' · ' + (v ? modo.exacto(v) : v === null ? modo.hueco(year) : 'Sin cifra disponible'),
     )
     const max = Math.max(1, ...values.filter(Number.isFinite))
     for (const [i, el] of Array.from($('tmBars').children).entries()) {
@@ -107,12 +120,12 @@ export function timeline({ $, b, I, icon, onSelect, cancel }) {
         y +
         ' · ' +
         (n
-          ? fmt(n, 0) + ' USD'
+          ? modo.exacto(n)
           : n === undefined
             ? 'Cargando…'
             : n === false
               ? 'Reintentar'
-              : 'Sin registro')
+              : modo.hueco(y))
       el.title = label
       el.setAttribute('aria-label', label)
       el.setAttribute('aria-pressed', String(y === year))
@@ -148,9 +161,10 @@ export function timeline({ $, b, I, icon, onSelect, cancel }) {
     box.hidden = true
     box.replaceChildren()
   }
-  function set(current, nums) {
+  function set(current, nums, cambios) {
     year = current
     values = nums
+    modo = { ...modo, ...cambios }
     draw()
   }
   function action(cmd, arg) {

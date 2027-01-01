@@ -170,12 +170,41 @@ export function commerce({
       )
     return terms.get(year)
   }
-  const money = (v) => '$' + compact(v, 2)
-  const exact = (v) => fmt(v, 0) + ' USD'
-  const share = (v, t) => (v / t < 0.0005 ? '&lt;0.05 %' : fmt((v / t) * 100, 1) + ' %')
+  // La edición ligera guarda los montos redondeados y lo dice en cada cifra.
+  const cerca = () => (archive?.corte ? '≈\u00a0' : '')
+  const money = (v) => cerca() + '$' + compact(v, 2)
+  const exact = (v) => cerca() + fmt(v, 0) + ' USD'
+  // Una lista para sacar partes: cuánto suma y cuánto puede moverse esa suma por el redondeo de sus montos. Unos
+  // suben y otros bajan, así que el margen se suma en cuadratura: contra los datos exactos falla una décima de
+  // cada 17 mil. El total de la fuente lo acota más; «fino» es su margen si trae más cifras que los montos.
+  const conjunto = (montos, real, fino = archive.holgura(real)) => {
+    let t = 0,
+      margen = 0
+    for (const v of montos) {
+      t += v
+      margen += (v * archive.holgura(v)) ** 2
+    }
+    return { t, margen, error: real ? Math.abs(t - real) + real * fino : Math.sqrt(margen) }
+  }
+  // Qué parte de la lista es «v». Se calculan la menor y la mayor posibles: el decimal sale si las dos lo
+  // comparten, y si ni el entero es seguro, lleva ≈.
+  const share = (v, { t, margen, error }) => {
+    const p = (v / t) * 100,
+      e = v * archive.holgura(v),
+      resto = t - v,
+      vaiven = Math.sqrt(Math.max(margen - e * e, 0)),
+      menor = Math.max((v - e) / (v - e + resto + vaiven), (v - e) / (t + error)),
+      mayor = Math.min((v + e) / (v + e + Math.max(resto - vaiven, 0)), (v + e) / (t - error)),
+      fijo = (n) => fmt(menor * 100, n) === fmt(mayor * 100, n)
+    if (v === t) return '100\u00a0%'
+    if (p < 0.05 && mayor < 0.0005) return '&lt;0.05\u00a0%'
+    if (!archive.corte || fijo(1)) return fmt(p, 1) + '\u00a0%'
+    if (p < 0.5 || p >= 99.5) return (p < 1 ? '&lt;1' : '&gt;99') + '\u00a0%'
+    return (fijo(0) ? '' : '≈\u00a0') + fmt(p, 0) + '\u00a0%'
+  }
   const emblem = (c) => (c?.iso ? flag(c) : I(Globe, 20))
   const world = 'MUNDO'
-  map = arcs(G, places, (row) => focus(row))
+  map = arcs(G, places, (row) => focus(row), (v) => exact(v))
   let active = false,
     id = world,
     product = null,
@@ -183,6 +212,8 @@ export function commerce({
     pair = null,
     rows = [],
     total = 0,
+    otros = { n: 0, v: 0 },
+    suma, // lo enlistado más lo que no: contra esto se sacan las partes
     seq = 0,
     page = 0
   const main = () => places[ids.indexOf(id)] || C[id]
@@ -190,7 +221,7 @@ export function commerce({
   const direction = () => (id === world ? 'Comercio mundial' : imp ? 'Importaciones' : 'Exportaciones')
   const sourceURL = 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
   const source = () =>
-    `<p class="trSource">${ext(['CEPII · BACI 202601', sourceURL])} · 30 ene 2026 · ${ext(['Etalab 2.0', 'https://github.com/etalab/licence-ouverte/blob/master/open-licence.md'])}<br>Mercancías en USD corrientes, valor FOB. Datos revisables. La variación compara con el año anterior. El grosor refleja el valor en dólares. Cada arco une socios comerciales y representa el sentido del intercambio. El recorrido físico puede variar.</p>`
+    `<p class="trSource">${ext(['CEPII · BACI 202601', sourceURL])} · 30 ene 2026 · ${ext(['Etalab 2.0', 'https://github.com/etalab/licence-ouverte/blob/master/open-licence.md'])}<br>Mercancías en USD corrientes, valor FOB. Datos revisables. La variación compara con el año anterior. El grosor refleja el valor en dólares. Cada arco une socios comerciales y representa el sentido del intercambio. El recorrido físico puede variar.${archive?.corte ? ' Los montos van redondeados (≈): 3,473,359,932 se guarda como 3,473,000,000. No se enlistan los intercambios muy pequeños: los que ningún año llegaron a 100 mil dólares ni al 5 % de lo que alguno de los dos países comercia de ese producto, salvo los diez productos principales de cada pareja. Entre dos países salen los productos principales y todos los que algún año llegaron a un millón. Lo demás se cuenta y se suma aparte.' : ''}</p>`
   let spinning = false
   function orbit(v) {
     spinning = v
@@ -410,6 +441,9 @@ export function commerce({
     if (!f?.rows) return
     return route ? (f.rows.find((r) => match(r, route))?.v ?? null) : f.total || null
   }
+  // Una pareja que no se enlista pudo comerciar poco: no es lo mismo que no tener registro.
+  const apartada = (y) => !!(product && selectedRoute && frames.get(y)?.oculta?.(selectedRoute.a, selectedRoute.b))
+  const hueco = (y) => (apartada(y) ? 'Muy pequeño o sin registro' : 'Sin registro')
   function peak() {
     return Math.max(
       1,
@@ -423,6 +457,12 @@ export function commerce({
       time.set(
         year,
         years.map((y) => amountAt(y, selectedRoute)),
+        {
+          breve: (v) => money(v).replace('mil M', 'mil\u00a0M'),
+          exacto: exact,
+          holgura: selectedRoute || product ? archive.holgura : () => 0,
+          hueco,
+        },
       )
     }
   }
@@ -436,6 +476,8 @@ export function commerce({
       product = archive.item(y, code) || null
       rows = f.rows
       total = f.total
+      otros = f.otros
+      suma = conjunto([...rows.map((r) => r.v), otros.v], total, product ? undefined : 5e-6)
       pair = selectedRoute
         ? rows.find((r) => match(r, selectedRoute)) || { ...selectedRoute, v: null }
         : null
@@ -471,7 +513,7 @@ export function commerce({
       id === world ? esc(places[r.a].name) + ' → ' + esc(places[r.b].name) : esc(other(r).name)
     return b(
       'trRow:' + n,
-      `<span class="trRank">${rankHtml(r, n)}</span>${emblem(id === world ? places[r.a] : other(r))}<span class="trName">${name}<span class="trBar"><i style="width:${(100 * r.v) / rows[0].v}%"></i></span></span><span class="trVal">${money(r.v)}<small>${share(r.v, total)}</small></span>${I(ChevronRight, 14)}`,
+      `<span class="trRank">${rankHtml(r)}</span>${emblem(id === world ? places[r.a] : other(r))}<span class="trName">${name}<span class="trBar"><i style="width:${(100 * r.v) / rows[0].v}%"></i></span></span><span class="trVal">${money(r.v)}<small>${share(r.v, suma)}</small></span>${I(ChevronRight, 14)}`,
       'trRow',
       places[r.a].name + ' → ' + places[r.b].name + ' · ' + exact(r.v),
     )
@@ -489,29 +531,47 @@ export function commerce({
     return `<div class="trDetail">
       ${b('trBack', I(ArrowLeft, 15) + 'Todos los intercambios', 'goldlink')}
       <div class="trPair">${partner(a, 'exp')}${b('trReverse', I(ArrowRight, 18) + '<small>Invertir</small>', 'tmReverse', 'Intercambiar exportador e importador')}${partner(dest, 'imp')}</div>
-      <div class="trAmount">${v ? exact(v) : 'Sin registro en ' + year}</div><p>${v ? share(v, total) + ' de ' + (id === world ? 'las exportaciones mundiales' : (imp ? 'lo que importó ' : 'lo que exportó ') + esc(label())) + (product ? ' de este producto' : '') + '.' : 'El par sigue seleccionado. La fuente no reporta este flujo para el año elegido.'}</p>
+      <div class="trAmount">${v ? exact(v) : hueco(year) + ' en ' + year}</div><p>${v ? share(v, suma) + ' de ' + (id === world ? 'las exportaciones mundiales' : (imp ? 'lo que importó ' : 'lo que exportó ') + esc(label())) + (product ? ' de este producto' : '') + '.' : hueco(year) !== 'Sin registro' ? 'Esta pareja nunca llegó a 100 mil dólares en un año con este producto. Si hubo algo en ' + year + ', se cuenta en el total.' : 'El par sigue seleccionado. La fuente no reporta este flujo para el año elegido.'}</p>
       ${b('trPairProducts', I(PackageOpen, 17) + 'Productos entre ambos países' + I(ChevronRight, 15), 'primary')}
       ${id === world ? '' : b('trMirror', I(ArrowRightLeft, 16) + 'Ver ' + (imp ? 'exportaciones de ' : 'importaciones de ') + esc(other(pair).name), 'trMirror')}
       </div>`
   }
+  // Entre qué lugares está cada socio en un año. Los montos iguales empatan, y uno que no se enlista podría ir
+  // antes de los más chicos: nunca llegan a 100 mil dólares ni al 5 % del total. A esos no se les da un número.
+  function lugares(f) {
+    const lugar = new Map(),
+      filas = f?.rows || [],
+      fuera = f?.otros?.n || 0,
+      mayor = (v) => v * (1 + archive.holgura(v)),
+      tope = fuera ? Math.min(1e5, mayor(f.total) * 0.05, mayor(f.otros.v)) : 0
+    for (let i = 0, j; i < filas.length; i = j) {
+      const firme = filas[i].v * (1 - archive.holgura(filas[i].v)) > tope
+      for (j = i; j < filas.length && filas[j].v === filas[i].v; ) j++
+      for (let n = i; n < j; n++)
+        lugar.set(filas[n].a * 256 + filas[n].b, { firme, alto: i, bajo: j - 1 + (firme ? 0 : fuera) })
+    }
+    return lugar
+  }
+  // La flecha cuenta los puestos que se movió con seguridad.
   function markChanges(updateList = true) {
-    const prior = frames.get(year - 1)?.rows
-    const ranks = new Map(prior?.slice(0, 100).map((r, n) => [r.a * 256 + r.b, n]) || [])
-    for (const [n, r] of rows.slice(0, 100).entries()) {
-      const old = ranks.get(r.a * 256 + r.b)
-      r.jump = old === undefined ? 0 : old - n
+    const ahora = lugares({ rows, total, otros }),
+      antes = lugares(frames.get(year - 1))
+    for (const r of rows) {
+      const key = r.a * 256 + r.b,
+        x = ahora.get(key),
+        z = antes.get(key)
+      r.place = x.firme ? x.alto + 1 : 0
+      r.jump = !z || !x.firme ? 0 : z.alto > x.bajo ? z.alto - x.bajo : Math.min(z.bajo - x.alto, 0)
     }
     if (!updateList) return
     for (const el of panel.querySelectorAll('.trRow')) {
-      const n = Number(el.dataset.do.slice(6)),
-        r = rows[n]
-      if (r) el.querySelector('.trRank').innerHTML = rankHtml(r, n)
+      const r = rows[Number(el.dataset.do.slice(6))]
+      if (r) el.querySelector('.trRank').innerHTML = rankHtml(r)
     }
   }
-  function rankHtml(r, n) {
+  function rankHtml(r) {
     return (
-      n +
-      1 +
+      (r.place || '<span title="Sin lugar: alguno que no se enlista podría ir antes">–</span>') +
       (r.jump
         ? '<small title="Puestos respecto al año anterior" class="' +
           (r.jump > 0 ? 'gain' : 'loss') +
@@ -550,7 +610,7 @@ export function commerce({
         ? detail()
         : rows.length
           ? `<div class="trTotal"><div><small>${direction()} · USD</small><strong title="${exact(total)}">${money(total)}</strong></div>
-      ${b('trFind', I(ListFilter, 16) + heading + ' (' + fmt(rows.length, 0) + ')', 'trFind')}</div>
+      ${b('trFind', I(ListFilter, 16) + heading + ' (' + fmt(rows.length + otros.n, 0) + ')', 'trFind')}</div>
       ${product ? '' : '<div id="trLeaders"></div>'}<div class="trCaption">${shown.length === 1 ? '1 flujo en el globo' : shown.length + ' flujos en el globo'} · Selecciona uno para verlo en detalle</div>
       <div id="trList"></div>`
           : `<p class="trMessage">Sin intercambios registrados para esta selección en ${year}. Prueba con otro producto, país o sentido.</p>${b('trCountry:MUNDO', 'Ver este producto en el mundo', 'secondary')}`
@@ -606,6 +666,18 @@ export function commerce({
       if (box.isConnected) box.innerHTML = b('trProducts', 'Consultar principales productos', 'goldlink')
     }
   }
+  // Los que no se enlistan: cuántos son y cuánto suman.
+  const socios = () => (id === world ? ['intercambio', 'intercambios'] : imp ? ['origen', 'orígenes'] : ['destino', 'destinos'])
+  const sueltos = (guion) => {
+    const [uno, varios] = socios()
+    return !otros.n
+      ? ''
+      : '<p class="trNote">' +
+          (otros.n === 1 ? 'Otro ' + uno + ' que no se enlista: ' : 'Otros ' + fmt(otros.n, 0) + ' ' + varios + ' que no se enlistan suman ') +
+          money(otros.v) + ' (' + share(otros.v, suma) + ').' +
+          (guion && rows.some((r) => !r.place) ? ' Con\u00a0–, no se sabe su lugar exacto.' : '') +
+          '</p>'
+  }
   function more() {
     $('trMore')?.remove()
     const end = page + 20
@@ -617,7 +689,7 @@ export function commerce({
         .join('') +
         (rows.length > end
           ? '<div id="trMore">' + b('trMore', 'Ver más ' + I(ChevronDown, 15), 'goldlink') + '</div>'
-          : ''),
+          : sueltos(true)),
     )
     for (const el of $('trList').querySelectorAll('.trRow:not([data-key])')) {
       const r = rows[Number(el.dataset.do.split(':')[1])]
@@ -632,7 +704,7 @@ export function commerce({
     page = end
   }
 
-  function picker(title, sub, placeholder, choices, action, match, first = '') {
+  function picker(title, sub, placeholder, choices, action, match, first = '', nada = '') {
     dialog(
       'commerce',
       title,
@@ -669,7 +741,11 @@ export function commerce({
         $('trNext').onclick = () => draw(false)
       }
       if (!list.children.length)
-        list.innerHTML = '<p class="empty">No hay coincidencias. Prueba con otro término.</p>'
+        list.innerHTML = nada
+          ? '<p class="empty">No está entre los que se enlistan. Puede no tener registro o ser uno de los pequeños.</p>'
+          : '<p class="empty">No hay coincidencias. Prueba con otro término.</p>'
+      // Lo que no se enlista se dice al final de la lista, y arriba si es muy larga.
+      if (filtered.length <= limit) list.insertAdjacentHTML('beforeend', nada)
     }
     input.oninput = () => draw()
     input.onkeydown = (e) => {
@@ -711,6 +787,8 @@ export function commerce({
               normalize(places[r.a].name + ' ' + places[r.b].name).includes(term)
           : matches(other(r), term)
       },
+      rows.length > 35 ? sueltos() : '',
+      sueltos(),
     )
   }
   async function choose(bilateral) {
@@ -722,28 +800,41 @@ export function commerce({
     dialog('commerce', 'Productos', '<p class="trMessage">Cargando productos…</p>', 'mediumD')
     const body = $('shade').querySelector('.dbody')
     try {
-      const data = bilateral
-        ? await archive.between(year, pair.a, pair.b)
-        : idx === -1
-          ? products.map((p, n) => [n, p[3]])
-          : await archive.products(year, idx, imp)
+      const [data, todo] = await Promise.all([
+        bilateral
+          ? archive.between(year, pair.a, pair.b)
+          : idx === -1
+            ? products.map((p, n) => [n, p[3]])
+            : archive.products(year, idx, imp),
+        bilateral ? archive.pareja(year, pair.a, pair.b) : archive.entero(year, idx, imp),
+      ])
       if (seq !== ticket || !body.isConnected) return
       const choices = [...data].sort((a, b) => b[1] - a[1])
-      const count = choices.length
-      if (!bilateral && idx !== -1) {
+      const otros = data.otros?.n ? data.otros : { n: 0, v: 0 },
+        count = choices.length + otros.n
+      // Los que faltan en la lista también se pueden buscar y abrir.
+      if (idx !== -1 || bilateral) {
         const seen = new Set(data.map(([i]) => i))
         for (let i = 0; i < products.length; i++) if (!seen.has(i)) choices.push([i, null])
       }
       const cmd = bilateral ? 'trPairProduct:' : 'trProduct:'
-      const sum = data.reduce((s, [, v]) => s + v, 0)
+      const sum = conjunto([...data.map(([, v]) => v), otros.v], todo, bilateral ? undefined : 5e-6),
+        falta = bilateral && otros.n ? 'Consultar' : 'Sin registro'
+      const faltan = otros.n
+        ? '<p class="trNote">Se enlistan los principales. ' +
+          (otros.n === 1 ? 'Falta un producto: ' : 'Otros ' + fmt(otros.n, 0) + ' productos suman ') +
+          money(otros.v) + ' (' + share(otros.v, sum) + ').' +
+          (bilateral ? ' Los muy pequeños no traen su monto.' : '') +
+          '</p>'
+        : ''
       const option = ([i, v]) => {
         const p = products[i],
           desc = p ? short(p) : 'Todos los productos'
         return b(
           cmd + (p ? p[0] : 'todos'),
-          `<span><strong>${esc(desc)}</strong><small>${p ? 'SA ' + p[0] : 'Suma de las partidas'}${p && p[1] !== desc ? ' · ' + esc(p[1]) : ''}</small></span><span class="trVal">${v ? money(v) : 'Sin registro'}${v ? '<small>' + share(v, sum) + '</small>' : ''}</span>${I(ChevronRight, 15)}`,
+          `<span><strong>${esc(desc)}</strong><small>${p ? 'SA ' + p[0] : 'Suma de las partidas'}${p && p[1] !== desc ? ' · ' + esc(p[1]) : ''}</small></span><span class="trVal">${v ? money(i < 0 ? todo || v : v) : falta}${v ? '<small>' + share(v, sum) + '</small>' : ''}</span>${I(ChevronRight, 15)}`,
           'trOption',
-          desc + (v ? ' · ' + (bilateral ? '≈ ' + money(v) : exact(v)) : ''),
+          desc + (v ? ' · ' + exact(i < 0 ? todo || v : v) : ''),
         )
       }
       picker(
@@ -753,7 +844,7 @@ export function commerce({
         choices,
         option,
         ([i], term) => term.split(/\s+/).every((word) => productTerms()[i].includes(word)),
-        option([-1, sum]),
+        option([-1, sum.t]) + faltan,
       )
     } catch (e) {
       if (body.isConnected) {
@@ -793,7 +884,7 @@ export function commerce({
             (amountAt(y, route) || 0) > (amountAt(best, route) || 0) ? y : best,
           )
           if (amountAt(highest, route)) time.action('trYear', highest)
-          else toast('Sin registros en el periodo')
+          else toast(years.some(apartada) ? 'Muy pequeño o sin registro en todo el periodo' : 'Sin registros en el periodo')
         } catch {
           toast('No se pudo consultar toda la serie. Vuelve a intentarlo.')
         }

@@ -17,7 +17,7 @@ function orientation(path, isolated) {
   return [...place(path(0.5).map((u, n) => u * Math.cos(offset) + normal[n] * Math.sin(offset))), zoom]
 }
 
-export function arcs(G, places, onRoute) {
+export function arcs(G, places, onRoute, monto) {
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches,
     paths = [],
     tags = [],
@@ -43,7 +43,7 @@ export function arcs(G, places, onRoute) {
         path = route(from.p, to.p),
         ratio = Math.sqrt(row.v / max),
         before = previous.find((l) => l.row.a === row.a && l.row.b === row.b)
-      row.tip = from.name + ' → ' + to.name + ' · ' + row.v.toLocaleString('es-MX') + ' USD'
+      row.tip = from.name + ' → ' + to.name + ' · ' + monto(row.v)
       const points = []
       for (let n = 0; n <= STEPS; n++) {
         const t = n / STEPS,

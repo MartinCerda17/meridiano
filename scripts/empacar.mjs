@@ -1,7 +1,7 @@
 // Une los ocho años de BACI en los bloques que descarga el atlas.
 //   node scripts/empacar.mjs ../insumos/bloques
 // El primer argumento es la carpeta que genera comercio.py; el segundo, opcional, la de salida.
-// Lee pN, bN, cN y total de cada año, y escribe docs/flujos con el formato descrito en src/flujos.js.
+// Lee pN, bN, cN y total de cada año, y escribe los bloques exactos que después aligera aligerar.mjs.
 import fs from 'node:fs'
 import { gunzipSync, deflateSync, gzipSync } from 'node:zlib'
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'
@@ -9,7 +9,7 @@ import { YEARS, SIZE } from '../src/flujos.js'
 
 const PRECISION = 10 // bits del índice inverso: error menor a 0.05 %
 const LIMIT = { p: 72000, b: 88000 } // tamaño a partir del cual se abre otro archivo
-const [source, out = 'docs/flujos', meta = 'datos'] = isMainThread ? process.argv.slice(2) : workerData.args
+const [source, out = '../insumos/exactos', meta = 'datos'] = isMainThread ? process.argv.slice(2) : workerData.args
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const tables = YEARS.map((y) => json(meta + '/' + (y === 2024 ? 'comercio' : 'serie' + y) + '.json'))
 const codes = [...new Set(tables.flatMap((t) => t.products.map((p) => p[0])))].sort()

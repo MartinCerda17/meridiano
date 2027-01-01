@@ -1608,7 +1608,7 @@ function about() {
       link('CEPII · BACI HS22', 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37') +
       ' · Versión 202601, actualizada el 30 de enero de 2026 · ' +
       link('Etalab 2.0', 'https://github.com/etalab/licence-ouverte/blob/master/open-licence.md') +
-      '. Gaulier y Zignago (2010), CEPII WP 2010-23. Los flujos suman mercancías de 2017 a 2024 a valor FOB en dólares corrientes. Se utiliza el SA 2017 hasta 2021 y el SA 2022 desde 2022. Se interrumpe la serie si la clasificación cambia de alcance, según las tablas de la Organización Mundial de Aduanas. BACI concilia lo declarado por ambos socios. Los arcos unen puntos de referencia y pueden incluir reexportaciones. Las cifras son revisables. El grupo 490 aproxima el comercio de Taiwán. Nombres en español adaptados de ' +
+      '. Gaulier y Zignago (2010), CEPII WP 2010-23. Los flujos suman mercancías de 2017 a 2024 a valor FOB en dólares corrientes. Se utiliza el SA 2017 hasta 2021 y el SA 2022 desde 2022. Se interrumpe la serie si la clasificación cambia de alcance, según las tablas de la Organización Mundial de Aduanas. BACI concilia lo declarado por ambos socios. Los arcos unen puntos de referencia y pueden incluir reexportaciones. Las cifras son revisables. Los montos se guardan redondeados y los intercambios muy pequeños (0.16 % del valor) se suman como «otros». El grupo 490 aproxima el comercio de Taiwán. Nombres en español adaptados de ' +
       link(
         'MDIC de Brasil, Comex Stat',
         'https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta',
