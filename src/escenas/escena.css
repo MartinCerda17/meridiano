@@ -1,0 +1,76 @@
+#mirador { --tono: #f3c478; position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: #fff; background: #05080d; font: 400 15px/1.5 Inter, system-ui, sans-serif; overscroll-behavior: contain; }
+#mirador[open] { display: block; animation: esEntra .5s ease-out; }
+#mirador::backdrop { background: #05080d; overflow: hidden; overscroll-behavior: contain; }
+#mirador.ida { opacity: 0; transition: opacity .25s ease-in; }
+@keyframes esEntra { from { opacity: 0 } }
+#mirador canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; opacity: 0; transition: opacity .6s; outline: none; }
+#mirador canvas:active { cursor: grabbing; }
+#mirador.lista canvas { opacity: 1; }
+#mirador.teclas canvas:focus-visible { outline: 3px solid var(--tono); outline-offset: -3px; }
+#mirador button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#mirador :is(button, a):focus-visible, #mirador h2:focus-visible { outline: 2px solid var(--tono); outline-offset: 3px; }
+#mirador h2:focus { outline: none; }
+#mirador svg { flex: none; }
+.esAlto { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 34px max(18px, env(safe-area-inset-left)); background: linear-gradient(#05080dc9, #05080d7d 55%, #05080d00); pointer-events: none; }
+.esAlto > * { pointer-events: auto; }
+#mirador .esSale { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 14px; border-radius: 23px; background: #fff; color: #141a22; font-weight: 600; }
+#mirador .esSale:hover { background: var(--tono); }
+.esNombre { min-width: 0; flex: 1; pointer-events: none; text-shadow: 0 1px 10px #0009; }
+.esNombre h1 { margin: 0; font: 400 clamp(20px, 2.1vw, 30px)/1.12 'Source Serif 4', Georgia, serif; text-wrap: balance; }
+.esNombre p { margin: 2px 0 0; font-size: 13.5px; color: #e9edf2; }
+.esBotones { display: flex; gap: 8px; }
+.esBotones button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #0b1017b8 !important; }
+.esBotones button:hover, .esBotones button[aria-pressed='true'] { background: #fff !important; color: #141a22 !important; }
+.esRosa { position: absolute; left: 50%; top: max(20px, env(safe-area-inset-top)); width: 200px; height: 34px; margin-left: -100px; overflow: hidden; pointer-events: none; mask: linear-gradient(90deg, #0000, #000 28% 72%, #0000); }
+.esRosa > div { position: absolute; left: 50%; top: 0; }
+.esRosa :is(b, i) { position: absolute; top: 0; width: 30px; margin-left: -15px; text-align: center; font: 600 15px/22px Inter, sans-serif; text-shadow: 0 1px 6px #000c; }
+.esRosa b.m { font-size: 11.5px; font-weight: 500; color: #dfe5eb; }
+.esRosa i::after { content: ''; position: absolute; left: 12px; top: 25px; width: 6px; height: 6px; border-radius: 50%; background: var(--tono); box-shadow: 0 0 0 1px #0007; }
+.esPuntos { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .7s; }
+.llegó .esPuntos { opacity: 1; }
+#mirador .esPunto { touch-action: none; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; pointer-events: auto; will-change: transform; }
+.esPunto i { position: absolute; inset: 0; }
+.esPunto i::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #ffffff4d, 0 1px 8px #000a; transition: inset .2s, background .2s; }
+.esPunto span { position: absolute; left: 38px; top: 50%; translate: 0 -50%; width: max-content; max-width: 44vw; text-align: left; text-wrap: balance; padding: 6px 12px; border-radius: 16px; background: #0b1017cc; font-size: 13.5px; font-weight: 550; line-height: 1.25; }
+#mirador .esPunto:hover i::before, #mirador .esPunto.este i::before { inset: 11px; background: var(--tono); }
+#mirador .esPunto.corto:not(:hover, :focus-visible) span { display: none; }
+.esPunto.izq span { left: auto; right: 38px; }
+.leyendo .esPunto:not(.este) span { display: none; }
+#mirador .esPunto.fuera { visibility: hidden; }
+#mirador:not(.llegó) .esPunto { pointer-events: none; }
+.esFicha { position: absolute; left: max(22px, env(safe-area-inset-left)); bottom: 58px; width: min(400px, 36vw); max-height: calc(100dvh - 170px); overflow: auto; padding: 22px 24px 18px; border-radius: 20px; background: #0c121aeb; box-shadow: 0 18px 50px #0007; animation: esSube .35s cubic-bezier(.2, .8, .3, 1); scrollbar-width: thin; }
+@keyframes esSube { from { opacity: 0; transform: translateY(14px) } }
+.esFicha h2 { margin: 0 34px 8px 0; font: 400 25px/1.15 'Source Serif 4', Georgia, serif; text-wrap: balance; }
+.esFicha h3 { margin: 16px 0 3px; font-size: 14px; font-weight: 600; color: var(--tono); }
+.esFicha p { margin: 0 0 12px; color: #eef1f5; font-size: 15.5px; line-height: 1.55; }
+.esFicha p.esCuenta { margin-bottom: 4px; font-size: 13px; color: var(--tono); font-variant-numeric: tabular-nums; }
+.esFicha p.esDuda { padding-top: 11px; border-top: 1px solid #ffffff24; font-size: 14px; color: #cfd7e0; }
+.esFicha a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: var(--tono); font-size: 14px; text-underline-offset: 3px; }
+#mirador .esX { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+#mirador .esX:hover { background: #ffffff1f; }
+.esPasa { position: sticky; bottom: -18px; display: flex; justify-content: space-between; margin: 8px -24px -18px; padding: 10px 24px 18px; background: linear-gradient(#0c121a00, #0c121a 26%); }
+#mirador .esPasa button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 46px; height: 46px; border-radius: 23px; background: #ffffff17; }
+#mirador .esPasa button:last-child { padding: 0 14px 0 20px; background: var(--tono); color: #141a22; font-weight: 600; }
+.esBajo { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 26px max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: linear-gradient(#05080d00, #05080d94); pointer-events: none; font-size: 13.5px; text-shadow: 0 1px 6px #000c; }
+.esBajo p { margin: 0; }
+.esIA { display: flex; align-items: center; gap: 7px; }
+.esPista { transition: opacity .6s; }
+.movió .esPista, .leyendo .esPista { opacity: 0; }
+.esEspera { position: absolute; left: 50%; top: 50%; margin: 0; translate: -50% -50%; text-align: center; max-width: 84vw; pointer-events: none; transition: opacity .3s, visibility .3s; }
+.lista .esEspera { opacity: 0; visibility: hidden; }
+.sin3d .esFicha { left: 50%; translate: -50%; width: min(640px, 92vw); }
+.sin3d .esEspera { top: 92px; }
+@media (max-width: 1080px) { .esRosa { top: auto; bottom: 14px; } .leyendo .esRosa { display: none; } .esPista { display: none; } }
+@media (max-width: 820px), (max-height: 480px) {
+  .esAlto { gap: 10px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); align-items: flex-start; flex-wrap: wrap; }
+  .esSale span { display: none; } #mirador .esSale { width: 46px; padding: 0; justify-content: center; }
+  .esNombre { order: 3; flex: 1 0 100%; } .esBotones { margin-left: auto; }
+  .esRosa { top: auto; bottom: 46px; }
+  .esFicha { left: 0; right: 0; bottom: 0; width: auto; max-height: 54dvh; border-radius: 22px 22px 0 0; padding: 18px 20px 0; }
+  .esPasa { bottom: 0; margin: 8px -20px 0; padding: 10px 20px max(16px, env(safe-area-inset-bottom)); }
+  .leyendo .esBajo, .leyendo .esNombre { visibility: hidden; }
+  .esIA { margin: 0 auto !important; }
+}
+@media (max-height: 480px) and (min-width: 560px) { .leyendo .esPunto span { display: none; } .esNombre { order: 0; flex: 1; } .esFicha { left: max(70px, calc(env(safe-area-inset-left) + 62px)); right: auto; width: min(390px, 50vw); max-height: 100dvh; border-radius: 22px 22px 0 0; } .esRosa { left: 74%; bottom: 6px; } .esIA { margin: 0 !important; } }
+@media (max-width: 380px) { .esBajo { font-size: 12px; padding-inline: 10px; } .esIA { white-space: nowrap; } .esNombre p { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { #mirador, #mirador *, #mirador *::before { animation: none !important; transition: none !important; } }

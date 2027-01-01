@@ -1098,8 +1098,9 @@ export function globe(select, renderLegend) {
     }
     if (moving() || easing || settling || motion?.on || scenario?.busy(t)) wake()
   }
+  let dormido = false
   function wake() {
-    if (raf) return
+    if (raf || dormido) return
     if (performance.now() - prev > 60) prev = performance.now() - 8
     raf = requestAnimationFrame(tick)
   }
@@ -1464,6 +1465,15 @@ export function globe(select, renderLegend) {
     },
     state: () => ({ lat, lon, zoom, R, w, h, quality, liga: now.liga, listo: now.listo }),
     moving,
+    // Algo opaco lo tapa por completo: no dibuja nada hasta que se quite.
+    duerme(si) {
+      if (dormido === si) return
+      dormido = si
+      if (si) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      } else paint()
+    },
     // Con «reducir movimiento» no hay vuelos ni marchas.
     still: reduce,
     hands,

@@ -17,6 +17,7 @@ Gira la Tierra, elige uno de los 30 recorridos y pulsa ▶ para viajar desde el 
 - Cuatro historias combinan contornos de una colección histórica con zonas aproximadas: [Alejandro Magno](https://martincerda17.github.io/meridiano/#historia/alejandro/-326), el [califato omeya](https://martincerda17.github.io/meridiano/#historia/omeya/711), los [mogoles de la India](https://martincerda17.github.io/meridiano/#historia/mogoles/1632) y el [Imperio jemer](https://martincerda17.github.io/meridiano/#historia/jemer/1113). La pantalla dice cuál es cuál.
 - Toca **El mundo en el año…** para ver juntos todos los que existían en una fecha. Arrastra la regla desde 3500 a. C. hasta 2000, o empieza en [1500](https://martincerda17.github.io/meridiano/#historia/mundo/1500).
 - Abre [Tenochtitlan en 1521](https://martincerda17.github.io/meridiano/#historia/mexica/1521) y usa **Otra mirada** para pasar al relato español del mismo año. Prueba también [Constantinopla en 1453](https://martincerda17.github.io/meridiano/#historia/romano/1453).
+- Si un momento dice **Entra a 1521**, ábrelo: se ve por dentro, en 360°. Hay cuatro escenas: el [río Onon en 1206](https://martincerda17.github.io/meridiano/#historia/mongol/1206/dentro), el [Foro romano en 27 a. C.](https://martincerda17.github.io/meridiano/#historia/romano/-27/dentro), [Constantinopla en 1453](https://martincerda17.github.io/meridiano/#historia/otomano/1453/dentro) y [Tenochtitlan en 1521](https://martincerda17.github.io/meridiano/#historia/mexica/1521/dentro). Son reconstrucciones hechas con IA a partir de [estas fuentes](fuentes/escenas/LEEME.md).
 - En **Vida** encontrarás comida, inventos, lenguas, costumbres, formas de gobierno y cambios políticos. En **Armas** puedes girar un objeto de estudio en 3D y explorar conquistas y resistencias.
 - **La caída** cuenta cómo terminó cada imperio, con sus fuentes a la mano. Las catorce primeras también se escuchan; las otras dieciséis todavía no.
 - **Museo** incluye 59 imágenes ampliables con enlaces a las fichas de las colecciones. Doce culturas aún no tienen fotografías: ahí se dice en qué museo están sus piezas. El botón de enlace de la cabecera permite compartir una parada con tu clase.
@@ -87,7 +88,7 @@ npm run build
 npm run abrir
 ```
 
-`npm test` corre veinte pruebas en paralelo y tarda unos dos minutos y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
+`npm test` corre veintiuna pruebas en paralelo y tarda unos dos minutos y medio. Las de navegador necesitan Chrome. Si está en una ubicación diferente, indica la ruta al ejecutable en `CHROME_PATH`. Para correr solo algunas, escribe sus nombres, por ejemplo `npm test -- datos flujos`.
 
 | Prueba | Qué comprueba |
 | --- | --- |

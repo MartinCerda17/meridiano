@@ -3,7 +3,7 @@
 //   npm test                 todas
 //   npm test -- datos mapa   solo las que se nombran
 import { spawn } from 'node:child_process'
-const all = ['datos', 'guia', 'flujos', 'mapa', 'peso', 'dinos', 'calma', 'atlas', 'estados', 'historia', 'imperios', 'siglos', 'culturas', 'marcha', 'sonido', 'estudio', 'comercio', 'regreso', 'salto', 'archivo']
+const all = ['datos', 'guia', 'flujos', 'mapa', 'peso', 'dinos', 'calma', 'atlas', 'estados', 'historia', 'imperios', 'siglos', 'culturas', 'marcha', 'escenas', 'sonido', 'estudio', 'comercio', 'regreso', 'salto', 'archivo']
 const names = process.argv.slice(2),
   wanted = names.length ? names : all,
   queue = wanted.filter((n) => n !== 'peso'),

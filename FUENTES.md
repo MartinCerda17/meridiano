@@ -18,6 +18,13 @@ Los 30 objetos en 3D, [catorce](src/vitrina.js) y [dieciséis](src/vitrina-cultu
 
 La colección de 79 áreas y cortes temporales adapta *Historical Basemaps*, de A. Ourednik y colaboradores. Se distribuyen la [colección](docs/epocas/tierras.js) y su [script](scripts/epocas.py) bajo [GPL v3](docs/epocas/GPL.txt). Las 70 zonas de los relatos de culturas.js no vienen de esa colección: se dibujaron a mano en [zonas.js](src/zonas.js). Todas las áreas de esos relatos se comprobaron contra la ubicación de 116 ciudades y sitios. Consulta [fuentes, método, modificaciones y limitaciones de los mapas](CARTOGRAFIA.md).
 
+## Escenas de 360 grados
+
+- Cuatro momentos se pueden ver por dentro: el río Onon en 1206, el Foro romano en el 27 a. C., las murallas de Constantinopla en 1453 y la calzada de Tlacopan en 1521. **Son reconstrucciones hechas con inteligencia artificial**, no fotos ni modelos medidos, y la pantalla lo dice siempre.
+- Cada escena se describió a partir de crónicas, excavaciones y estudios. Los seis puntos de cada una llevan su fuente, y el botón de información separa lo que se sabe de lo que imaginamos.
+- Las citas, lo que se corrigió y lo que todavía se discute están en [fuentes/escenas/LEEME.md](fuentes/escenas/LEEME.md).
+- El humo, el agua, las telas, las aves y el eclipse los anima el navegador. La luna de Constantinopla se ve más grande y más alta de lo que estaba, y su sombra pasa en segundos en vez de más de una hora.
+
 ## Indicadores
 
 El portal usa una copia procesada de las series entre 2000 y 2025. La ficha muestra el último dato de cada serie. Las líneas unen observaciones disponibles, con huecos en la tabla cuando falta un año. El comparador busca el último año común para cada par de países. Las capas estadísticas generales usan 2024. Las fuentes pueden revisar cifras históricas y las observaciones recientes pueden ser estimaciones.

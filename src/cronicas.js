@@ -84,8 +84,8 @@ story(
       'La asamblea del Onon',
       'Una asamblea reconoce a Temuyín como Gengis Kan. Su autoridad une grupos de la estepa que antes competían entre sí.',
       'Río Onon',
-      48.96,
-      111.48,
+      48.604,
+      110.772,
     ],
     [
       1215,

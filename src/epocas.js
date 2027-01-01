@@ -7,7 +7,8 @@ import { campañas } from './campanas.js'
 import { encuadre, suelo } from './rutas.js'
 import { marchas } from './marcha.js'
 import { land } from './globo.js'
-import { later } from './carga.js'
+import { later, piece } from './carga.js'
+import escenas from './escenas/indice.js'
 import { territories, campaign, load, notes, region, zonal } from './territorios.js'
 import { centuries } from './siglos.js'
 import {
@@ -45,6 +46,7 @@ import {
   Sunset,
   Footprints,
   Utensils,
+  ArrowRight,
 } from 'lucide'
 const year = (y) => Math.abs(y) + (y < 0 ? ' a. C.' : '')
 const date = (e) => (e.approx ? 'c. ' : '') + year(e.year)
@@ -66,6 +68,10 @@ const tabs = ['Viaje', 'Vida', 'Armas', 'Museo', 'La caída'],
 const labels = ['Imperios y reinos', 'Culturas y civilizaciones']
 const colors = ['#ffb558', '#59ddc7', '#cf99ff', '#78bdff']
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+// Las escenas de 360 grados pesan, así que se piden solo al entrar. Con doble clic el navegador no deja usar
+// imágenes locales en 3D: en ese caso vienen del sitio publicado.
+const ESCENAS = (location.protocol === 'file:' ? 'https://martincerda17.github.io/meridiano/' : '') + 'escenas/'
+const escenaDe = (d, e) => escenas[d.id + ' ' + e.year]
 const cover = { mongol: 7, inca: 0, romano: 0, grecia: 0, espanol: 0 }
 const lens = {
   mongol: '6% 40%',
@@ -188,11 +194,15 @@ export function epocas({
     pendiente = false,
     pronto
   const event = () => d.trip[step]
+  // Escena de 360 grados abierta, y las miniaturas que ya llegaron para la burbuja del globo.
+  let dentro = '',
+    visor = null
+  const burbujas = {}
   // Las zonas de una cultura comparten color; varios contornos de un imperio se distinguen.
   const color = (i = 0, e = event()) => (e.geo.length > 1 && !zonal(e.geo[0]) ? colors[i] : d.color)
   const parts = (e = event()) => e.geo.map((id, i) => [id, color(i, e)])
   const spot = (e) => [e.lat, e.lon]
-  const url = () => write('#historia/' + d.id + '/' + event().year)
+  const url = () => write('#historia/' + d.id + '/' + event().year + (dentro ? '/dentro' : ''))
   const roots = () => {
     const { geo } = event()
     if (!geo.length) return `<span style="--h:${d.color}">Solo se señala el lugar del hito</span>`
@@ -335,11 +345,57 @@ export function epocas({
       targets.push({ x: u, y: v, box, step: i, tip: date(a) + ' · ' + a.title })
       used.push([u - 6, v - 6, 12, 12])
     }
+    asoma({ xy, w, h, sprite, stamp, used })
     if (desfile.activa) rótulo()
     const puestos = new Set(),
       entra = lugares({ c, xy, w, h, sprite, stamp, measure, used, puestos })
     if (d.cities) ciudades({ xy, w, h, sprite, stamp, measure, used, puestos })
     return entra
+  }
+  // Sobre el lugar del hito se asoma su escena: una burbuja que se puede tocar.
+  function asoma({ xy, w, h, sprite, stamp, used }) {
+    const id = escenaDe(d, event())
+    if (!id || dentro || desfile.corre) return
+    const img = (burbujas[id] ??= Object.assign(new Image(), { src: ESCENAS + id + '-mini.webp', onload: () => active && G.paint() }))
+    if (!img.complete || !img.naturalWidth) return
+    const t = targets.find((t) => t.step === step)
+    if (!t) return
+    const D = w < 580 ? 62 : 84,
+      box = t.box || [t.x - 6, t.y - 6, 12, 12],
+      spot = [
+        [t.x - D / 2, Math.min(box[1], t.y - 10) - D - 8],
+        [t.x - D / 2, Math.max(box[1] + box[3], t.y + 10) + 8],
+        [box[0] + box[2] + 8, t.y - D / 2],
+        [box[0] - D - 8, t.y - D / 2],
+      ].find(([x, y]) => x > 4 && x + D < w - 4 && y > 52 && y + D < h - 6)
+    if (!spot) return
+    stamp(
+      sprite('escena' + id + D, D, D, (k) => {
+        k.save()
+        k.beginPath()
+        k.arc(D / 2, D / 2, D / 2 - 3, 0, 7)
+        k.clip()
+        const s = Math.max(D / img.naturalWidth, D / img.naturalHeight) * 1.02
+        k.drawImage(img, (D - img.naturalWidth * s) / 2, (D - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s)
+        k.restore()
+        k.lineWidth = 3
+        k.strokeStyle = '#fff5d9'
+        k.beginPath()
+        k.arc(D / 2, D / 2, D / 2 - 2.5, 0, 7)
+        k.stroke()
+        k.font = '650 11px Inter'
+        k.textAlign = 'center'
+        k.fillStyle = '#071323e0'
+        k.beginPath()
+        k.roundRect(D / 2 - 19, D - 21, 38, 17, 8.5)
+        k.fill()
+        k.fillStyle = '#fff'
+        k.fillText('360°', D / 2 + 1, D - 8.5)
+      }),
+      ...spot,
+    )
+    targets.unshift({ x: -99, y: -99, box: [...spot, D, D], step, escena: true, tip: 'Entrar a la escena' })
+    used.push([...spot, D, D])
   }
   // Ciudades principales de los relatos de culturas.js.
   function ciudades({ xy, w, h, sprite, stamp, measure, used, puestos }) {
@@ -707,6 +763,7 @@ export function epocas({
     const pane = [
       `<div class="hxStage"><div class="hxSmall">${date(e)} · Hito ${step + 1} de ${d.trip.length}</div><h2>${e.title}</h2><p>${e.text}</p>${cita(e.fuente)}
      ${b('hxLocate', I(MapPin, 15) + e.site + I(LocateFixed, 15), 'hxText')}</div>
+     ${asomate()}
      <div class="hxLegend" id="hxLegend">${roots()}</div>
      ${conocidas(step).length ? `<p class="hxFine hxCamino">Recorrido en el mapa: ${conocidas(step).map((c) => `<a target="_blank" rel="noopener" href="${c.fuente[1]}">${c.nombre}</a>`).join('; ').replace(/\.<\/a>$/, '</a>')}. ${conocidas(step).some((c) => c.ilustra) ? 'El camino es ilustrativo.' : 'El trazo entre lugares es aproximado.'}</p>` : ''}
      <div class="hxPair">${b('hxAll', I(Route, 16) + 'Cronología', 'hxAction') + b('hxPeak', I(Globe2, 16) + 'Territorio', 'hxAction')}</div>
@@ -733,6 +790,53 @@ export function epocas({
    <div class="hxBody">${pane}<div class="hxBottom">${b('hxInfo', I(Info, 14) + 'Fuentes y mapas', 'hxText') + b('hxMenu', 'Otros viajes' + I(ChevronRight, 14), 'hxText')}</div></div>`
     panel.scrollTop = 0
   }
+  // La puerta a la escena de este hito. Si la historia tiene una en otro año, se ofrece ir ahí.
+  function asomate() {
+    const id = escenaDe(d, event())
+    if (id)
+      return b(
+        'hxEntra',
+        `<img alt="" src="${ESCENAS + id}-mini.webp"><span><small>${I(Rotate3D, 15)}Escena de 360°</small><strong>Entra a ${date(event())}</strong></span>${I(ArrowRight, 20)}`,
+        'hxEntra',
+      )
+    const n = d.trip.findIndex((e) => escenaDe(d, e))
+    return n < 0 ? '' : b('hxStep:' + n, I(Rotate3D, 17) + `<span>Aquí puedes entrar<strong>${d.trip[n].title}, ${year(d.trip[n].year)}</strong></span>` + I(ChevronRight, 17), 'hxOther')
+  }
+  async function entra() {
+    const id = escenaDe(d, event())
+    if (!id || dentro) return
+    pause()
+    desfile.termina()
+    rótulo()
+    boton()
+    close()
+    dentro = id
+    url()
+    const mio = d.id + step
+    if (!reduced) G.aim(event().lat, event().lon, 15, 900)
+    try {
+      const [v] = await Promise.all([piece('ESCENA'), new Promise((r) => setTimeout(r, reduced ? 0 : 620))])
+      if (dentro !== id || mio !== d.id + step) return
+      visor = v
+      S.afuera(v.ambiente(id))
+      await v.abre(id, ESCENAS, { base: ESCENAS, sale, atras: () => v.quita() || sale(), suena: () => S.on, sonido: () => S.alterna(), cambia: () => nav('history') })
+      if (dentro === id) G.duerme(true)
+      nav('history')
+    } catch {
+      toast('No se pudo abrir la escena. Revisa tu conexión y vuelve a intentarlo.')
+      sale()
+    }
+  }
+  function sale() {
+    if (!dentro) return
+    dentro = ''
+    G.duerme(false)
+    visor?.cierraTodo()
+    S.afuera({})
+    url()
+    nav('history')
+    frame()
+  }
   // Piezas en otros museos. Las que ya tienen fotografía no se repiten.
   const visitas = (list) => list.map(([name, where, url]) => `<a class="hxPieza" target="_blank" rel="noopener" href="${url}">${I(Landmark, 16)}<span><strong>${name}</strong>${where}</span>${I(ChevronRight, 15)}</a>`).join('')
   const parte = (name, k) => `<h3>${name}</h3><p>${d[k]}</p>${cita(d.fuentes?.[k])}`
@@ -749,6 +853,8 @@ export function epocas({
     pause()
     // Detrás de una ficha no se cuenta nada: el mapa salta al resultado.
     desfile.termina()
+    rótulo()
+    boton()
     dialog('history', title, body, 'hxDialog ' + cls, sub)
     nav('history')
   }
@@ -757,7 +863,7 @@ export function epocas({
     sheet(
       'Imperios y culturas',
       `<div class="hxFilters">${['Todos', ...labels].map((v, i) => b('hxFilter:' + (i - 1), v, filter === i - 1 ? 'sel' : '')).join('')}<label>${I(Search, 16)}<input type="search" aria-label="Buscar época, lugar o pueblo" placeholder="Buscar en la historia" id="hxQuery"></label></div>
-  <div class="hxCards">${cards.map((a) => b('hxPick:' + a.id, `<img style="object-position:${lens[a.id] || '50% 50%'}" alt="" loading="lazy" src="${mini(a)}"><div><span>${a.name}</span><small>${a.range}</small></div>`, 'hxCard')).join('')}</div><p class="hxNo" hidden>Prueba con un nombre, como México o Egipto.</p>`,
+  <div class="hxCards">${cards.map((a) => b('hxPick:' + a.id, `<img style="object-position:${lens[a.id] || '50% 50%'}" alt="" loading="lazy" src="${mini(a)}"><div><span>${a.name}</span><small>${a.range}</small></div>${a.trip.some((e) => escenaDe(a, e)) ? '<i class="hx360">' + I(Rotate3D, 13) + '360°</i>' : ''}`, 'hxCard')).join('')}</div><p class="hxNo" hidden>Prueba con un nombre, como México o Egipto.</p>`,
       'hxCollection',
       atlas.length + ' recorridos · ' + total + ' hitos · Elige una historia para cambiar el globo.',
     )
@@ -824,6 +930,7 @@ export function epocas({
     } else cambia()
   }
   function open(a, n) {
+    sale()
     pause()
     close()
     if (world.active) {
@@ -848,7 +955,7 @@ export function epocas({
     transition()
     if (innerWidth <= 820) window.scrollTo(0, 0)
   }
-  const overlay = () => G.overlay(project, hit, (target) => handle('hxStep', target.step))
+  const overlay = () => G.overlay(project, hit, (target) => (target.escena ? handle('hxEntra') : handle('hxStep', target.step)))
   function enter(a = atlas[0], n = -1) {
     active = true
     layer('')
@@ -876,6 +983,7 @@ export function epocas({
   }
   function leave() {
     if (!active) return
+    sale()
     pause()
     S.calla()
     world.leave()
@@ -903,6 +1011,7 @@ export function epocas({
   }
   const world = centuries({ G, $, I, b, icon, atlas, lands, march, chart, mini, lens, year, date, open, write })
   function showWorld(year) {
+    sale()
     close()
     clearTimeout(pronto)
     desfile.quita()
@@ -911,6 +1020,8 @@ export function epocas({
     controls()
   }
   function handle(cmd, arg = '') {
+    // Si se pide otra cosa mientras la escena se prepara, se deja de esperar.
+    if (dentro && cmd !== 'hxEntra') sale()
     if (cmd === 'hxWorldMap') {
       pause()
       if (world.active) open(d, step)
@@ -944,7 +1055,8 @@ export function epocas({
       return
     }
     pause()
-    if (cmd === 'hxMenu') {
+    if (cmd === 'hxEntra') entra()
+    else if (cmd === 'hxMenu') {
       filter = -1
       list()
     } else if (cmd === 'hxFilter') {
@@ -1026,6 +1138,11 @@ export function epocas({
       return active
     },
     look: () => ({ ...world.look(), marcha: desfile.look() }),
+    // La escena de 360 grados cuenta como capas encima de la historia: ella misma y la ficha que tenga abierta.
+    get capas() {
+      return dentro ? Math.max(1, visor?.capas() ?? 1) : 0
+    },
+    sube: () => visor?.quita() || sale(),
     get desfile() {
       return desfile
     },
@@ -1033,7 +1150,7 @@ export function epocas({
       return lands
     },
     restore(hash) {
-      const [, id, year] = hash.split('/')
+      const [, id, year, puerta] = hash.split('/')
       if (id === 'mundo') {
         if (!active) enter(d, step)
         showWorld(/^-?\d+$/.test(year) ? +year : 1500)
@@ -1043,6 +1160,7 @@ export function epocas({
         n = a.trip.findIndex((e) => e.year === Number(year))
       if (active) open(a, n)
       else enter(a, n)
+      if (puerta === 'dentro') entra()
       if (id === 'civilizaciones') {
         filter = 1
         list()

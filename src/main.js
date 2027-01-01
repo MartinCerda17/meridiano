@@ -806,6 +806,7 @@ const section = () => (past?.active ? 'history' : trading?.active ? 'commerce' :
 // Cierra lo que esté más arriba: primero las ventanas, después la sección y al final la ficha del país.
 function escape() {
   if (guide.capas) guide.cierra()
+  else if (past.capas) past.sube()
   else if (!pop.hidden) pop.hidden = true
   else if (historyStack.length) historyStack.pop()()
   else if (modal) close()
@@ -820,6 +821,7 @@ function escape() {
 const depth = () =>
   (modal ? 1 + historyStack.length : 0) +
   (section() === 'explore' ? 0 : 1) +
+  (past?.capas ?? 0) +
   (dinos?.active && dinos.deep ? 1 : 0) +
   (state.c ? 1 : 0) +
   (onParts() ? (state.part >= 0 ? 2 : 1) : 0) +
@@ -2098,7 +2100,7 @@ document.addEventListener('click', (e) => {
   act(cmd, arg, el)
 })
 document.addEventListener('keydown', (e) => {
-  if (past.active && !modal && !e.target.closest('button,input,select,a') && !e.ctrlKey && !e.metaKey && (!e.altKey || '[]'.includes(e.key))){
+  if (past.active && !past.capas && !modal && !e.target.closest('button,input,select,a') && !e.ctrlKey && !e.metaKey && (!e.altKey || '[]'.includes(e.key))){
     // Los corchetes se buscan por lo que escriben: en un teclado en español están en otra tecla y piden Alt.
     const action={' ':'hxPlay','[':'hxPrev',']':'hxNext'}[e.key]
     if(action){e.preventDefault();if(!e.repeat)past.handle(action);return}
@@ -2114,6 +2116,9 @@ document.addEventListener('keydown', (e) => {
     if (!e.repeat) trading.play()
     return
   }
+  // La escena de 360 grados atiende su propio teclado, y Escape le llega por su ventana.
+  // Mientras se prepara todavía no hay ventana, y Escape la cancela.
+  if (past.capas && document.querySelector('#mirador')?.open) return
   if (e.key === 'Escape') {
     escape()
     return
@@ -2139,7 +2144,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener(
   'keydown',
   (e) => {
-    if (guide?.hoja || !(e.key === '/' ? !e.target.closest('input,select') : (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) return
+    if (guide?.hoja || past?.capas || !(e.key === '/' ? !e.target.closest('input,select') : (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) return
     e.preventDefault()
     act('search')
   },

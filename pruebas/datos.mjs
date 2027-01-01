@@ -18,7 +18,7 @@ const linked = new Map(
   [...(html + text('docs/atlas/datos.js')).matchAll(/((?:atlas|epocas)\/[a-z]+\.js)\?v=([0-9a-f]{8})/g)].map((m) => [m[1], m[2]]),
 )
 assert.deepEqual([...linked.keys()].sort(), [
-  ...['app', 'datos', 'objetos', 'placas', 'tierra'].map((k) => 'atlas/' + k + '.js'),
+  ...['app', 'datos', 'escena', 'objetos', 'placas', 'tierra'].map((k) => 'atlas/' + k + '.js'),
   'epocas/tierras.js',
 ])
 for (const [file, mark] of linked)

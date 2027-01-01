@@ -6,9 +6,10 @@
 //   atlas/tierra.js       fotografía y relieve del planeta
 //   atlas/placas.js       reparto de placas tectónicas (Dinosaurios)
 //   atlas/objetos.js      modelos 3D con three.js (Recursos e Historia)
+//   atlas/escena.js       el visor de las escenas de 360 grados (Historia)
 //
-// Comercio (flujos/), Historia (epocas/), Dinosaurios (dinos/) y los estados de cada país (estados/)
-// tienen sus propias carpetas.
+// Comercio (flujos/), Historia (epocas/ y escenas/), Dinosaurios (dinos/) y los estados de cada país (estados/)
+// tienen sus propias carpetas. Las escenas se preparan aparte, con scripts/escenas.mjs.
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
@@ -72,6 +73,7 @@ const pieces = {
   ),
   PLACAS: write('placas.js', 'window.PLACAS=' + parsed(plateMap(geo, numbers))),
   OBJETOS: write('objetos.js', await bundle({ entryPoints: ['src/modelos.js'], globalName: 'OBJETOS' })),
+  ESCENA: write('escena.js', await bundle({ entryPoints: ['src/escenas/visor.js'], globalName: 'ESCENA', loader: { '.css': 'text' } })),
 }
 const data = write(
   'datos.js',

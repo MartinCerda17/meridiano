@@ -1460,3 +1460,79 @@ button.hxNextUp:hover {
     display: none;
   }
 }
+
+/* La puerta a una escena de 360 grados */
+.hxEntra {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 172px;
+  margin: 14px 0 20px;
+  padding: 16px 18px;
+  overflow: hidden;
+  border-radius: 18px;
+  text-align: left;
+  color: #fff;
+}
+.hxEntra img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hxEntra::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#08111e00 30%, #08111ed9);
+}
+.hxEntra > :is(span, svg) {
+  position: relative;
+  z-index: 1;
+}
+.hxEntra small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #fff;
+}
+.hxEntra strong {
+  display: block;
+  margin-top: 2px;
+  font:
+    400 25px/1.1 Serif,
+    Georgia,
+    serif;
+}
+.hxEntra > svg {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--epoch, var(--gold));
+  color: #111b27;
+}
+.hxEntra:hover img {
+  transform: scale(1.06);
+}
+.hxCard {
+  position: relative;
+}
+.hxCard .hx360 {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 11px;
+  background: #071323d9;
+  color: #fff;
+  font: 600 11.5px/1.2 Inter, sans-serif;
+}
