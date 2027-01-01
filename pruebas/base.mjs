@@ -1,5 +1,8 @@
 import puppeteer from 'puppeteer-core'
+import { rmSync } from 'node:fs'
 import { serve } from '../scripts/servidor.mjs'
+// Si la prueba tarda de más y la detienen, también cierra y limpia.
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => process.exit(1))
 // Abre el atlas en Chrome sin ventana. La dirección sale de MERIDIANO_URL (un sitio publicado o un
 // archivo local «file:») o, si no se indica, de un servidor temporal con el contenido de docs/.
 // «movil» usa el dedo; «guia» deja que salga la invitación; «calma» pide menos movimiento, y «entra» es la dirección.
@@ -19,10 +22,14 @@ export async function launch(w = 1440, h = 900, { dpr = 1, args = [], where = pr
   })
   // Pase lo que pase con la prueba, el navegador se cierra con ella: él y sus procesos auxiliares, que son su mismo grupo.
   const proceso = browser.process()
+  // El perfil temporal de Chrome pesa unos 20 MB y, al cerrarlo a la fuerza, nadie lo borraría.
+  const perfil = proceso.spawnargs.find((a) => a.startsWith('--user-data-dir='))?.slice(16)
+  const limpia = () => { try { if (/puppeteer_dev_chrome_profile/.test(perfil)) rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 60 }) } catch { /* si Chrome aún lo ocupa, el sistema lo borra después */ } }
   const mata = () => {
     try { process.kill(-proceso.pid, 'SIGKILL') } catch { proceso.kill('SIGKILL') }
     // Sus tuberías abiertas no dejarían terminar la prueba.
     proceso.stdout?.destroy(); proceso.stderr?.destroy()
+    limpia()
   }
   process.on('exit', mata)
   const errors = []
