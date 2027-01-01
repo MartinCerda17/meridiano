@@ -138,7 +138,6 @@ export default {
     imagina: 'Nadie anotó la hora ni en qué edificio se reunieron. No se conoce el acabado de la Curia ni qué tan avanzada iba la basílica de atrás. Las distancias están simplificadas y la gente es inventada.',
   },
   thera: {
-    espera: 1,
     vida: [[-20, 9.0, 262, 147.38]],
     titulo: 'La huida de Thera',
     lugar: 'Puerto de Akrotiri, isla de Thera (hoy Santorini)',
@@ -165,6 +164,7 @@ export default {
     ],
     sabe: 'Antes de la gran erupción hubo temblores y una explosión más chica que cubrió el sur de la isla de ceniza. En Akrotiri no hay cuerpos y faltan casi todos los metales. La erupción grande tuvo cuatro fases: una lluvia de piedra pómez, oleadas de gas y ceniza, flujos de roca y ceniza menos calientes y, al final, nubes ardientes. La ciudad quedó sepultada.',
     imagina: 'Nadie escribió cómo fue la salida. No sabemos el día, cuántos barcos hubo ni si salieron con prisa o con calma. Elegimos la explosión de aviso porque en la grande habría sido casi imposible estar aquí. El puerto es inventado: no se sabe bien cómo ni dónde estaba. La ropa, los peinados y los barcos se inspiran en sus pinturas. Todas las caras son imaginadas y no se conoce el nombre de nadie.',
+    oye: 0.8,
   },
   qadesh: {
     vida: [[10.8, -7, 230, 129.4]],
@@ -369,7 +369,7 @@ export default {
     imagina: 'Las caras, los gestos y la ropa exacta de cada persona son imaginados: no conocemos retratos de Hulagu hechos en vida. También inventamos la hora, el clima, el tipo de catapulta, las carretas y la forma de la torre. Todo está más junto que en la realidad. No mostramos la matanza que vino después, pero sí ocurrió.',
   },
   encuentro: {
-    espera: 1,
+    vidaCrf: 29,
     vida: [[10, 0.0, 300, 168.75]],
     titulo: 'Moctezuma sale al encuentro',
     lugar: 'Calzada de Iztapalapa, México-Tenochtitlan',
@@ -394,6 +394,7 @@ export default {
     ],
     sabe: 'La fecha, la calzada, el palio, las sandalias, los señores descalzos, los collares y las flores salen de tres relatos: la carta de Cortés, de 1520; el libro de Bernal Díaz, que iba con él; y lo que los nahuas le contaron a Sahagún.',
     imagina: 'Todas las caras son imaginadas; la de Moctezuma sigue lo que escribió Bernal. También son nuestros la diadema, los dibujos de las mantas, la hora y el lugar de cada persona. El lago, los volcanes y el templo se ven más cerca de lo real: Cortés cuenta una calle con casas grandes a los dos lados. Juntamos en un instante cosas que pasaron una tras otra. Después vino la guerra, y en menos de dos años la ciudad cayó.',
+    oye: 0.7,
   },
   panipat: {
     vidaCrf: 32,
@@ -427,7 +428,7 @@ export default {
     imagina: 'Las caras son imaginadas: los retratos de Babur que se conocen se pintaron después de su muerte. También inventamos los colores de la ropa, los adornos de los elefantes, los arqueros que llevan encima, la forma de los cañones, el tambor y cuántos se ven. Los elefantes están más cerca de las carretas de lo que cuenta Babur. Murieron miles de personas y aquí no se muestra.',
   },
   cajamarca: {
-    espera: 1,
+    vidaCrf: 27,
     vida: [[-10, -5.4, 290, 163.12]],
     titulo: 'Atahualpa entra a la plaza',
     lugar: 'Cajamarca, Perú',
@@ -453,6 +454,7 @@ export default {
     ],
     sabe: 'El día, la plaza, la litera, las túnicas de cuadros y los españoles escondidos salen de Xerez y Hernando Pizarro, que estuvieron ahí, y de Pedro Pizarro, que lo escribió en 1571. Lo que siguió no se ve: los españoles atacaron por sorpresa, capturaron a Atahualpa y mataron a unas dos mil personas, según Xerez. Hernando Pizarro admite que casi no traían armas.',
     imagina: 'Todas las caras son imaginadas; la de Atahualpa sigue lo que escribió Xerez. También son nuestros los dibujos de su túnica, el sol de oro, los estandartes, las nubes y el lugar de cada quien. Los tres relatos son de españoles: no tenemos uno escrito ese día por la gente de Atahualpa.',
+    oye: 0.7,
   },
   viena: {
     vidaCrf: 30,
